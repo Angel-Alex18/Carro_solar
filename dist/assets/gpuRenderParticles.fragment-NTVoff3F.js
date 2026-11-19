@@ -1,4 +1,4 @@
-import{t as e}from"./shaderStore-D-XQlhUT.js";import{t}from"./objectIdFunctions-BVlIOB7s.js";import{n,t as r}from"./meshBlendTagFragmentOutput-_RPduT3k.js";import{B as i,L as a,R as o,V as s,W as c,X as l,Z as u,rt as d,s as f,z as p}from"./index-CmL5hoyB.js";var m=`gpuRenderParticlesPixelShader`,h=`var diffuseSamplerSampler: sampler;var diffuseSampler: texture_2d<f32>;varying vUV: vec2f;varying vColor: vec4f;
+import{t as e}from"./shaderStore-D-XQlhUT.js";import{t}from"./objectIdFunctions-BVlIOB7s.js";import{n,t as r}from"./meshBlendTagFragmentOutput-_RPduT3k.js";import{B as i,L as a,R as o,V as s,W as c,X as l,Z as u,rt as d,s as f,z as p}from"./index-Bz-rRkM8.js";var m=`gpuRenderParticlesPixelShader`,h=`var diffuseSamplerSampler: sampler;var diffuseSampler: texture_2d<f32>;varying vUV: vec2f;varying vColor: vec4f;
 #ifdef PREPASS
 uniform geometryZeroAlphaDiscard: f32;
 #ifdef PREPASS_POSITION

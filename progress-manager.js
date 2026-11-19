@@ -136,6 +136,9 @@ export class ProgressManager {
       const debeEstarMontada = idsMontadas.has(p.id);
       if (debeEstarMontada) {
         p.montado = true;
+        if (physics && typeof physics.updateAssembledAeroPart === "function") {
+          physics.updateAssembledAeroPart(p.id, p.deltaCdA || 0, 0);
+        }
         if (p.nodo) {
           p.nodo.parent = carChassisBody;
           p.nodo.position.copyFrom(p.posRelativaAlCarro);
@@ -143,6 +146,9 @@ export class ProgressManager {
         }
       } else {
         p.montado = false;
+        if (physics && typeof physics.removeAssembledAeroPart === "function") {
+          physics.removeAssembledAeroPart(p.id);
+        }
         if (p.nodo) {
           p.nodo.parent = null;
           p.nodo.position.copyFrom(p.posAlmacen);

@@ -1,4 +1,4 @@
-import{t as e}from"./shaderStore-D-XQlhUT.js";import{t}from"./objectIdFunctions-Cm7JSzc2.js";import{A as n,F as r,M as i,O as a,Tt as o,b as s,c,et as l,j as u,tt as d}from"./index-CmL5hoyB.js";var f=`gaussianSplattingPixelShader`,p=`#include<clipPlaneFragmentDeclaration>
+import{t as e}from"./shaderStore-D-XQlhUT.js";import{t}from"./objectIdFunctions-Cm7JSzc2.js";import{A as n,F as r,M as i,O as a,Tt as o,b as s,c,et as l,j as u,tt as d}from"./index-Bz-rRkM8.js";var f=`gaussianSplattingPixelShader`,p=`#include<clipPlaneFragmentDeclaration>
 #include<logDepthDeclaration>
 #include<fogFragmentDeclaration>
 #define PREPASS_CUSTOM_VARYINGS

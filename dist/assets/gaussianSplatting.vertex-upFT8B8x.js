@@ -1,4 +1,4 @@
-import{t as e}from"./shaderStore-D-XQlhUT.js";import{t}from"./meshUboDeclaration-BATNZvmb.js";import{t as n}from"./sceneUboDeclaration-B96Tfx7b.js";import{G as r,H as i,J as a,T as o,U as s,W as c,Y as l,rt as u,w as d}from"./index-CmL5hoyB.js";var f=`gaussianSplattingVertexShader`,p=`#include<sceneUboDeclaration>
+import{t as e}from"./shaderStore-D-XQlhUT.js";import{t}from"./meshUboDeclaration-BATNZvmb.js";import{t as n}from"./sceneUboDeclaration-B96Tfx7b.js";import{G as r,H as i,J as a,T as o,U as s,W as c,Y as l,rt as u,w as d}from"./index-Bz-rRkM8.js";var f=`gaussianSplattingVertexShader`,p=`#include<sceneUboDeclaration>
 #include<meshUboDeclaration>
 #include<helperFunctions>
 #include<clipPlaneVertexDeclaration>

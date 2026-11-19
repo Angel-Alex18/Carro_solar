@@ -1,4 +1,4 @@
-import{t as e}from"./shaderStore-D-XQlhUT.js";import{$ as t,Ct as n,Q as r,St as i,_t as a,bt as o,gt as s,ht as c,vt as l,wt as u,xt as d,yt as f}from"./index-CmL5hoyB.js";var p=`selectionVertexShader`,m=`attribute vec3 position;
+import{t as e}from"./shaderStore-D-XQlhUT.js";import{$ as t,Ct as n,Q as r,St as i,_t as a,bt as o,gt as s,ht as c,vt as l,wt as u,xt as d,yt as f}from"./index-Bz-rRkM8.js";var p=`selectionVertexShader`,m=`attribute vec3 position;
 #ifdef INSTANCES
 attribute float instanceSelectionId;
 #endif

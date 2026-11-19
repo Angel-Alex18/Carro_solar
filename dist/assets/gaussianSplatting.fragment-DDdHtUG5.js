@@ -1,4 +1,4 @@
-import{t as e}from"./shaderStore-D-XQlhUT.js";import{t}from"./objectIdFunctions-BVlIOB7s.js";import{n,t as r}from"./meshBlendTagFragmentOutput-_RPduT3k.js";import{L as i,R as a,W as o,X as s,Z as c,mt as l,s as u,x as d,z as f}from"./index-CmL5hoyB.js";var p=`gaussianSplattingPixelShader`,m=`#include<clipPlaneFragmentDeclaration>
+import{t as e}from"./shaderStore-D-XQlhUT.js";import{t}from"./objectIdFunctions-BVlIOB7s.js";import{n,t as r}from"./meshBlendTagFragmentOutput-_RPduT3k.js";import{L as i,R as a,W as o,X as s,Z as c,mt as l,s as u,x as d,z as f}from"./index-Bz-rRkM8.js";var p=`gaussianSplattingPixelShader`,m=`#include<clipPlaneFragmentDeclaration>
 #include<logDepthDeclaration>
 #include<fogFragmentDeclaration>
 #define PREPASS_CUSTOM_VARYINGS

@@ -588,6 +588,9 @@ const createScene = () => {
       null,
       () => {
         p.montado = true;
+        if (physics && typeof physics.updateAssembledAeroPart === "function") {
+          physics.updateAssembledAeroPart(p.id, p.deltaCdA || 0, 0);
+        }
         animando = false;
         highlightLayer.addMesh(p.nodo.getChildMeshes ? p.nodo.getChildMeshes()[0] : p.nodo, Color3.Green());
         setTimeout(() => highlightLayer.removeAllMeshes(), 600);
@@ -624,6 +627,9 @@ const createScene = () => {
       null,
       () => {
         p.montado = false;
+        if (physics && typeof physics.removeAssembledAeroPart === "function") {
+          physics.removeAssembledAeroPart(p.id);
+        }
         animando = false;
         progressMgr.saveToStorage(componentesVehiculo, steam, physics, true);
         actualizarUI();
@@ -1000,9 +1006,9 @@ const createScene = () => {
           <span class="autosave-dot saved"></span>
           <span id="autosave-text">Progreso guardado</span>
         </div>
-        <button id="btn-export-json" class="btn-storage" title="Guardar y descargar copia de seguridad (.JSON)" tabindex="0">💾 Guardar (.JSON)</button>
-        <button id="btn-export-csv" class="btn-storage" title="Exportar reporte técnico de piezas (.CSV para Excel)" tabindex="0">📊 Exportar (.CSV)</button>
-        <button id="btn-import-json" class="btn-storage" title="Restaurar progreso desde un archivo .JSON previo" tabindex="0">📂 Cargar (.JSON)</button>
+        <button id="btn-export-json" class="btn-storage" title="Guardar y descargar copia de seguridad (.JSON)" tabindex="0">💾 Guardar</button>
+        <button id="btn-export-csv" class="btn-storage" title="Exportar reporte técnico de piezas (.CSV para Excel)" tabindex="0">📊 Exportar</button>
+        <button id="btn-import-json" class="btn-storage" title="Restaurar progreso desde un archivo .JSON previo" tabindex="0">📂 Cargar</button>
         <input type="file" id="input-import-json" accept=".json,application/json" style="display:none;" />
         <button id="btn-toggle-role" class="badge-role" tabindex="0">👨‍🎓 Modo Alumno</button>
         <button id="btn-lang-toggle" class="badge-role" tabindex="0">🌐 ES</button>
