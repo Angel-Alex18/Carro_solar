@@ -3,26 +3,167 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Simulador de Taller y Ensamblaje de Vehículo Solar | Babylon.js</title>
-  <style>
-    html, body {
-      overflow: hidden;
-      width: 100%;
-      height: 100%;
-      margin: 0;
-      padding: 0;
-      background-color: #0b0e14;
-    }
-    #renderCanvas {
-      width: 100%;
-      height: 100%;
-      touch-action: none;
-      display: block;
-    }
-  </style>
+  <title>Laboratorio 3D Auto Solar UPV STEAM — Taller, STL 3D y Física Real | Babylon.js</title>
+  <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
   <canvas id="renderCanvas"></canvas>
+
+  <div id="app-loading-screen">
+    <div class="loading-box">
+      <div class="loading-spinner"></div>
+      <h2 id="loading-title">Iniciando Laboratorio Solar 3D UPV...</h2>
+      <div class="loading-bar-bg">
+        <div id="loading-bar-fill"></div>
+      </div>
+      <p id="loading-status">Preparando garaje de ingeniería y modelos CAD STL offline...</p>
+    </div>
+  </div>
+
+  <header id="steam-top-bar" class="glass-panel">
+    <nav class="steam-phases-nav" aria-label="Fases STEAM">
+      <button id="pill-M" class="steam-pill" tabindex="0">📐 M: Matemáticas</button>
+      <button id="pill-S" class="steam-pill" tabindex="0">☀️ S: Ciencia</button>
+      <button id="pill-E" class="steam-pill" tabindex="0">🛠️ E: Ingeniería</button>
+      <button id="pill-T" class="steam-pill" tabindex="0">💻 T: Tecnología</button>
+      <button id="pill-A" class="steam-pill" tabindex="0">🎨 A: Arte</button>
+      <button id="btn-curriculum" class="steam-pill theory" tabindex="0" title="Ver lecciones teóricas, objetivos y rúbrica">📚 Teoría & Quiz</button>
+    </nav>
+
+    <div class="top-right-actions">
+      <div id="autosave-status" class="autosave-pill" title="El avance de ensamblaje se guarda automáticamente en localStorage">
+        <span class="autosave-dot saved"></span>
+        <span id="autosave-text">Guardado ✓</span>
+      </div>
+      <button id="btn-export-json" class="btn-storage" title="Descargar respaldo completo en .JSON" tabindex="0">💾 JSON</button>
+      <button id="btn-export-csv" class="btn-storage" title="Exportar tabla técnica en .CSV para Excel" tabindex="0">📊 CSV</button>
+      <button id="btn-import-json" class="btn-storage" title="Cargar progreso desde archivo .JSON" tabindex="0">📂 Cargar</button>
+      <input type="file" id="input-import-json" accept=".json,application/json" style="display:none;" />
+      <button id="btn-toggle-audio" class="badge-role" tabindex="0" title="Activar/Silenciar audio sintético">🔊 Audio</button>
+      <button id="btn-toggle-role" class="badge-role" tabindex="0">👨‍🎓 Alumno</button>
+      <button id="btn-lang-toggle" class="badge-role" tabindex="0">🌐 ES</button>
+    </div>
+  </header>
+
+  <aside id="panel-piezas" class="glass-panel">
+    <div class="panel-header">
+      <div class="badge-row">
+        <span class="badge">UPV VICTORIA • TALLER SOLAR</span>
+        <span class="badge solar">24 PIEZAS STL</span>
+      </div>
+      <h1 id="app-main-title">Auto de Carreras Solar</h1>
+      <p id="app-subtitle" class="sub">Ensambla en el elevador del garaje haciendo <b>clic/arrastre en las mesas 3D</b>, en esta lista o con <b>[E]</b> / <b>[M]</b>.</p>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span id="lbl-progress">Progreso de ensamblaje</span>
+        <span id="contador-piezas">0 / 24</span>
+      </div>
+      <div class="progress-bar"><div id="progress-fill"></div></div>
+    </div>
+
+    <ul id="lista-piezas"></ul>
+
+    <div class="acciones-rapidas">
+      <button id="btn-montar-todo" class="btn primary" tabindex="0">Ensamblar [M]</button>
+      <button id="btn-explosion" class="btn accent" tabindex="0">Explosión [X]</button>
+      <button id="btn-desmontar-todo" class="btn secondary" tabindex="0">Desarmar [R]</button>
+    </div>
+  </aside>
+
+  <section id="right-dashboard">
+    <div id="ficha-tecnica" class="glass-panel">
+      <div class="ficha-tag" id="ficha-categoria">FASE 1 • ESQUELETO Y CABINA</div>
+      <h2 id="ficha-titulo">[01] Bastidor Inferior y Piso Nervado</h2>
+      <p id="ficha-descripcion">
+        Garaje UPV listo con 24 piezas STL reales sobre mesas y carril central despejado hacia el campus.
+      </p>
+      <div class="ficha-datos" id="ficha-datos">
+        <div><span>Ubicación:</span> <b>Taller UPV (Carril Libre)</b></div>
+        <div><span>Interacción 3D:</span> <b>Clic / Arrastrar sobre mesas ✓</b></div>
+      </div>
+
+      <div id="panel-integridad" class="integridad-box">
+        <div class="integridad-header">
+          <span>🛡️ Integridad del Vehículo</span>
+          <b id="valor-integridad">100%</b>
+        </div>
+        <div class="integridad-bar">
+          <div id="integridad-fill"></div>
+        </div>
+        <div id="estado-danos" class="estado-danos">4 ruedas intactas • Estabilidad 100%</div>
+        <button id="btn-reparar" class="btn repair hidden" tabindex="0">🔧 Reparar / Reiniciar en Taller [T]</button>
+      </div>
+    </div>
+
+    <div id="panel-telemetria" class="glass-panel">
+      <div class="telem-title">
+        <span id="ui-mode-label">🛠️ Garaje Solar UPV</span>
+        <span id="telem-speed" class="telem-speed">0.0 km/h</span>
+      </div>
+
+      <div id="rpm-leds" class="rpm-led-bar">
+        <div class="rpm-led"></div><div class="rpm-led"></div><div class="rpm-led"></div><div class="rpm-led"></div>
+        <div class="rpm-led"></div><div class="rpm-led"></div><div class="rpm-led"></div><div class="rpm-led"></div>
+        <div class="rpm-led"></div><div class="rpm-led"></div><div class="rpm-led"></div><div class="rpm-led"></div>
+      </div>
+
+      <div class="telem-grid">
+        <div class="telem-row">
+          <span class="telem-label" id="lbl-motor-pow">Motor BLDC:</span>
+          <span><b id="telem-motor-pow" class="telem-val">0</b><span class="telem-unit">W</span> (<b id="telem-motor-rpm">0</b> rpm)</span>
+        </div>
+        <div class="telem-row">
+          <span class="telem-label" id="lbl-solar-pow">Cosecha Solar:</span>
+          <span><b id="telem-solar" class="telem-val" style="color: #fde047;">0</b><span class="telem-unit">W</span> <small id="telem-solar-zone" style="color:#94a3b8;">(Interior)</small></span>
+        </div>
+        <div class="telem-row">
+          <span class="telem-label" id="lbl-battery-soc">Batería SoC:</span>
+          <span><b id="telem-soc" class="telem-val" style="color: #4ade80;">88.0</b><span class="telem-unit">%</span> • <b id="telem-voltage">98.5</b>V</span>
+        </div>
+        <div class="telem-row">
+          <span class="telem-label" id="lbl-regen">Regeneración:</span>
+          <b id="telem-regen-status" class="telem-val" style="color: #94a3b8;">INACTIVO</b>
+        </div>
+        <div class="telem-row">
+          <span class="telem-label" id="lbl-cda">Arrastre Cd·A:</span>
+          <span><b id="telem-cda" class="telem-val">0.119</b><span class="telem-unit">m²</span> • <b id="telem-mass">285</b>kg</span>
+        </div>
+        <div class="telem-row">
+          <span class="telem-label" id="lbl-distance">Distancia:</span>
+          <span><b id="telem-distance" class="telem-val">0</b><span class="telem-unit">m</span></span>
+        </div>
+      </div>
+
+      <div class="g-meter-box">
+        <span>G Long: <b id="g-long">0.00 g</b></span>
+        <span>G Lat: <b id="g-lat">0.00 g</b></span>
+        <span>Bat: <b id="temp-bat" style="color: #38bdf8;">27.5°C</b></span>
+        <span>Mot: <b id="temp-mot" style="color: #facc15;">30.0°C</b></span>
+      </div>
+    </div>
+  </section>
+
+  <div id="tooltip-guia" class="tooltip-guia">
+    Ensambla las 24 piezas ([E] / clic en mesas / [M] todo) y presiona [W] para abrir el portón y conducir al Campus UPV.
+  </div>
+
+  <footer id="barra-inferior" class="glass-panel">
+    <div class="controles-grid">
+      <button id="btn-instalar-sig" class="bar-btn"><kbd>E</kbd> Montar</button>
+      <button id="btn-quitar-ult" class="bar-btn"><kbd>Q</kbd> Quitar</button>
+      <button id="btn-holograma" class="bar-btn"><kbd>H</kbd> Guía</button>
+      <button id="btn-porton" class="bar-btn"><kbd>G</kbd> Portón</button>
+      <button id="btn-camara" class="bar-btn"><kbd>C</kbd> Cámara (4 vistas)</button>
+      <span class="bar-info"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Conducir</span>
+      <span class="bar-info"><kbd>Espacio</kbd> Freno</span>
+      <button id="btn-repair-footer" class="bar-btn"><kbd>T</kbd> Taller</button>
+    </div>
+  </footer>
+
+  <div id="toast-alerta" class="toast hidden"></div>
+
   <script type="module" src="./app.js"></script>
 </body>
 </html>
