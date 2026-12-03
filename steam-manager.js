@@ -16,7 +16,7 @@ export class SteamManager {
     this.progress = {
       M: { unlocked: true, completed: false, gearRatio: 4.2, wheelTorque: 290 },
       S: { unlocked: false, completed: false, irradiance: 1000, angleDeg: 65, cellTemp: 35 },
-      E: { unlocked: false, completed: false, assembledCount: 0, totalCount: 24 },
+      E: { unlocked: false, completed: false, assembledCount: 0, totalCount: 36 },
       T: { unlocked: false, completed: false, vMax: 4.2, vMin: 2.8, regenRatio: 0.50 },
       A: { unlocked: false, completed: false, concept: "catamaran", color: "#0b4f8a", cdA: 0.119 }
     };
@@ -410,7 +410,7 @@ export class SteamManager {
     this.removeExistingModal();
     const tooltip = document.getElementById("tooltip-guia");
     if (tooltip) {
-      tooltip.innerText = "🛠️ Fase E (Ingeniería): Ensambla las 24 piezas STL sobre el elevador haciendo clic/arrastre en mesas o presiona [E] / [M].";
+      tooltip.innerText = "🛠️ Fase E (Ingeniería): Ensambla las 36 piezas GLB sobre el elevador haciendo clic/arrastre en mesas o presiona [E] / [M].";
     }
   }
 
@@ -597,7 +597,7 @@ export class SteamManager {
     modal.innerHTML = `
       <div class="steam-modal-card confirm-card">
         <h3>⚠️ ${t("modals.confirm_reset_title", "¿Confirmar desarme completo?")}</h3>
-        <p>${t("modals.confirm_reset_text", "Esta acción removerá las 24 piezas ensambladas del monoplaza y las devolverá a las mesas del garaje.")}</p>
+        <p>${t("modals.confirm_reset_text", "Esta acción removerá las 36 piezas ensambladas del monoplaza y las devolverá a las mesas del garaje.")}</p>
         <div class="modal-buttons-row">
           <button id="btn-cancel-reset" class="btn-secondary">${t("buttons.cancel", "Cancelar")}</button>
           <button id="btn-confirm-reset" class="btn-danger">Sí, Desarmar Todo</button>

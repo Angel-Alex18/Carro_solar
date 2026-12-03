@@ -1,6 +1,6 @@
 ﻿/**
  * Gestor de Persistencia y Exportación / Importación (JSON y CSV)
- * Proyecto Carro Solar STEAM UPV (24 Piezas STL 3D)
+ * Proyecto Carro Solar STEAM UPV (36 Piezas GLB 3D)
  */
 
 const STORAGE_KEY_ASSEMBLY = "carro_solar_assembly_progress_v4";

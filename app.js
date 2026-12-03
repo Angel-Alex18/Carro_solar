@@ -63,284 +63,427 @@ const GARAGE_Z = 0.0;
 // 24 PIEZAS CAD REALES CON PROPIEDADES FÍSICAS Y AERODINÁMICAS REALES
 // =========================================================================
 const PIEZAS_DATA = [
+  // =========================================================================
+  // FASE 1: ESQUELETO, CABINA, DIRECCIÓN Y SEGURIDAD (12 PIEZAS — MESA NORTE)
+  // =========================================================================
   {
-    id: 1, fase: "Fase 1: Esqueleto, Cabina y Dirección", faseSTEAM: "Fase E (Ingeniería)", code: "01", desprendible: false,
+    id: 1, fase: "Fase 1: Esqueleto, Cabina y Seguridad (12)", faseSTEAM: "Fase E (Ingeniería)", code: "01", desprendible: false,
     archivos: [{ file: "01_bastidor_inferior.glb", color: "#475569", metallic: 0.85, roughness: 0.28 }],
     nombre: "Bastidor Inferior y Piso Nervado",
-    categoria: "01/24 • ESQUELETO ESTRUCTURAL",
+    categoria: "01/36 • ESQUELETO ESTRUCTURAL",
     descripcion: "Chasis base perimetral con piso plano nervado de aluminio aeronáutico.",
     material: "Aleación Aluminio 6061-T6",
     masa: 26, deltaCd: 0.015, deltaAf: 0.08, potenciaSolar: 0, capacidadBat: 0,
-    posMesa: new Vector3(-7.2, 0.92, -6.8),
+    posMesa: new Vector3(-8.4, 0.92, -6.8),
     offsetExplosion: new Vector3(0, 0.0, 0)
   },
   {
     id: 2, faseSTEAM: "Fase E (Ingeniería)", code: "02", desprendible: false,
     archivos: [{ file: "02_jaula_antivuelco.glb", color: "#64748b", metallic: 0.88, roughness: 0.24 }],
     nombre: "Jaula Antivuelco y Arco de Seguridad",
-    categoria: "02/24 • SEGURIDAD ESTRUCTURAL",
+    categoria: "02/36 • SEGURIDAD ESTRUCTURAL",
     descripcion: "Estructura tubular triangulada superior con arco de protección trasero.",
     material: "Acero Cromo-Molibdeno 4130",
     masa: 14, deltaCd: 0.008, deltaAf: 0.02, potenciaSolar: 0, capacidadBat: 0,
-    posMesa: new Vector3(-5.1, 0.92, -6.8),
+    posMesa: new Vector3(-6.88, 0.92, -6.8),
     offsetExplosion: new Vector3(0, 0.45, 0)
   },
   {
     id: 3, faseSTEAM: "Fase E (Ingeniería)", code: "03", desprendible: false,
     archivos: [{ file: "03_mamparos_estructurales.glb", color: "#334155", metallic: 0.80, roughness: 0.32 }],
     nombre: "Mamparos de Rigidez Torsional",
-    categoria: "03/24 • REFUERZOS DE CHASIS",
+    categoria: "03/36 • REFUERZOS DE CHASIS",
     descripcion: "Mamparos transversales donde anclan las horquillas de suspensión y baterías.",
     material: "Aluminio Mecanizado CNC",
     masa: 8, deltaCd: 0.0, deltaAf: 0.0, potenciaSolar: 0, capacidadBat: 0,
-    posMesa: new Vector3(-3.0, 0.92, -6.8),
+    posMesa: new Vector3(-5.36, 0.92, -6.8),
     offsetExplosion: new Vector3(0, 0.28, 0)
   },
   {
-    id: 4, faseSTEAM: "Fase E (Ingeniería)", code: "04", desprendible: false, useCarbonTex: true,
+    id: 36, faseSTEAM: "Fase E (Ingeniería)", code: "04", desprendible: false,
+    archivos: [{ file: "36_subchasis_tubular_trasero.glb", color: "#475569", metallic: 0.85, roughness: 0.25 }],
+    nombre: "Subchasis Tubular Trasero",
+    categoria: "04/36 • SOPORTE TREN MOTRIZ",
+    descripcion: "Bastidor auxiliar trasero que soporta el motor BLDC, inversor y difusor.",
+    material: "Acero Tubular 4130",
+    masa: 7.5, deltaCd: 0.002, deltaAf: 0.0, potenciaSolar: 0, capacidadBat: 0,
+    posMesa: new Vector3(-3.84, 0.92, -6.8),
+    offsetExplosion: new Vector3(0.45, 0.25, 0)
+  },
+  {
+    id: 4, faseSTEAM: "Fase E (Ingeniería)", code: "05", desprendible: false, useCarbonTex: true,
     archivos: [{ file: "04_banera_habitaculo.glb", color: "#1e293b", metallic: 0.35, roughness: 0.42 }],
     nombre: "Bañera de Habitáculo Sellada",
-    categoria: "04/24 • CÁPSULA DE PILOTO",
+    categoria: "05/36 • CÁPSULA DE PILOTO",
     descripcion: "Monocasco cerrado de cabina que aísla al piloto de componentes mecánicos.",
     material: "Fibra de Carbono Estructural 3K",
     masa: 10, deltaCd: -0.005, deltaAf: 0.02, potenciaSolar: 0, capacidadBat: 0,
-    posMesa: new Vector3(-0.9, 0.92, -6.8),
+    posMesa: new Vector3(-2.32, 0.92, -6.8),
     offsetExplosion: new Vector3(0, 0.52, 0)
   },
   {
-    id: 5, faseSTEAM: "Fase E (Ingeniería)", code: "05", desprendible: false, useCarbonTex: true,
+    id: 5, faseSTEAM: "Fase E (Ingeniería)", code: "06", desprendible: false, useCarbonTex: true,
     archivos: [{ file: "05_asiento_cubo_carbono.glb", color: "#111827", metallic: 0.25, roughness: 0.55 }],
     nombre: "Asiento Cubo Ergonómico",
-    categoria: "05/24 • ERGONOMÍA DE PILOTO",
+    categoria: "06/36 • ERGONOMÍA DE PILOTO",
     descripcion: "Asiento anatómico tipo competición con soportes laterales y reposacabezas.",
     material: "Carbono 3K y Espuma Ignífuga",
     masa: 6, deltaCd: 0.0, deltaAf: 0.0, potenciaSolar: 0, capacidadBat: 0,
-    posMesa: new Vector3(1.2, 0.92, -6.8),
+    posMesa: new Vector3(-0.80, 0.92, -6.8),
     offsetExplosion: new Vector3(0.05, 0.72, 0)
   },
   {
-    id: 6, faseSTEAM: "Fase E (Ingeniería)", code: "06", desprendible: false,
+    id: 32, faseSTEAM: "Fase E (Ingeniería)", code: "07", desprendible: false,
+    archivos: [{ file: "32_arnes_seguridad_5puntos.glb", color: "#dc2626", metallic: 0.30, roughness: 0.55 }],
+    nombre: "Arnés de Seguridad de 5 Puntos",
+    categoria: "07/36 • RETENCIÓN DE PILOTO FIA",
+    descripcion: "Cinturón de competición de 5 anclajes con hebilla central de liberación rápida.",
+    material: "Poliéster Ignífugo Nomex + Aluminio",
+    masa: 2.2, deltaCd: 0.0, deltaAf: 0.0, potenciaSolar: 0, capacidadBat: 0,
+    posMesa: new Vector3(0.72, 0.92, -6.8),
+    offsetExplosion: new Vector3(0.05, 0.95, 0)
+  },
+  {
+    id: 6, faseSTEAM: "Fase E (Ingeniería)", code: "08", desprendible: false,
     archivos: [{ file: "06_columna_cremallera_direccion.glb", color: "#94a3b8", metallic: 0.90, roughness: 0.22 }],
     nombre: "Columna y Cremallera de Dirección",
-    categoria: "06/24 • SISTEMA DE DIRECCIÓN",
+    categoria: "08/36 • SISTEMA DE DIRECCIÓN",
     descripcion: "Eje articulado de dirección, piñón-cremallera y bieletas hacia las manguetas.",
     material: "Acero Forjado Mecanizado",
     masa: 5, deltaCd: 0.002, deltaAf: 0.0, potenciaSolar: 0, capacidadBat: 0,
-    posMesa: new Vector3(3.1, 0.92, -6.8),
-    offsetExplosion: new Vector3(0.35, 0.62, 0)
+    posMesa: new Vector3(2.24, 0.92, -6.8),
+    offsetExplosion: new Vector3(-0.35, 0.62, 0)
   },
   {
-    id: 7, faseSTEAM: "Fase E (Ingeniería)", code: "07", desprendible: false,
+    id: 7, faseSTEAM: "Fase E (Ingeniería)", code: "09", desprendible: false,
     archivos: [{ file: "07_volante_f1_telemetria.glb", color: "#dc2626", metallic: 0.65, roughness: 0.28 }],
     nombre: "Volante F1 con Pantalla Telemetría",
-    categoria: "07/24 • MANDO DE DIRECCIÓN",
+    categoria: "09/36 • MANDO DE DIRECCIÓN",
     descripcion: "Volante desmontable de liberación rápida con display digital de velocidad y carga.",
     material: "Fibra de Carbono y Alcántara",
     masa: 2, deltaCd: 0.0, deltaAf: 0.0, potenciaSolar: 0, capacidadBat: 0,
-    posMesa: new Vector3(4.9, 0.92, -6.8),
-    offsetExplosion: new Vector3(0.18, 0.88, 0)
+    posMesa: new Vector3(3.76, 0.92, -6.8),
+    offsetExplosion: new Vector3(-0.18, 0.88, 0)
   },
   {
-    id: 8, faseSTEAM: "Fase E (Ingeniería)", code: "08", desprendible: false,
+    id: 8, faseSTEAM: "Fase E (Ingeniería)", code: "10", desprendible: false,
     archivos: [{ file: "08_tablero_y_pedales.glb", color: "#334155", metallic: 0.75, roughness: 0.35 }],
     nombre: "Tablero de Instrumentos y Pedales",
-    categoria: "08/24 • PEDALERA Y CONSOLA",
+    categoria: "10/36 • PEDALERA Y CONSOLA",
     descripcion: "Conjunto pedalera CNC (acelerador y freno regenerativo/hidráulico) y panel.",
     material: "Aluminio Anodizado + Fibra",
     masa: 3.5, deltaCd: 0.0, deltaAf: 0.0, potenciaSolar: 0, capacidadBat: 0,
-    posMesa: new Vector3(6.8, 0.92, -6.8),
-    offsetExplosion: new Vector3(0.42, 0.45, 0)
+    posMesa: new Vector3(5.28, 0.92, -6.8),
+    offsetExplosion: new Vector3(-0.42, 0.45, 0)
   },
   {
-    id: 9, fase: "Fase 2: Tren Motriz y Rodamiento", faseSTEAM: "Fase E (Ingeniería)", code: "09", desprendible: true,
+    id: 31, faseSTEAM: "Fase T (Tecnología)", code: "11", desprendible: false,
+    archivos: [{ file: "31_killswitch_emergencia.glb", color: "#ef4444", metallic: 0.55, roughness: 0.30 }],
+    nombre: "Kill-Switch Corte de Emergencia",
+    categoria: "11/36 • SEGURIDAD ELÉCTRICA WSC",
+    descripcion: "Interruptor maestro de desconexión rápida de alta tensión accesible desde cabina.",
+    material: "Policarbonato Ignífugo + Cobre",
+    masa: 0.8, deltaCd: 0.001, deltaAf: 0.0, potenciaSolar: 0, capacidadBat: 0,
+    posMesa: new Vector3(6.80, 0.92, -6.8),
+    offsetExplosion: new Vector3(-0.22, 0.95, 0.35)
+  },
+  {
+    id: 33, faseSTEAM: "Fase T (Tecnología)", code: "12", desprendible: false,
+    archivos: [{ file: "33_modulo_telemetria_gps_imu.glb", color: "#0ea5e9", metallic: 0.78, roughness: 0.25 }],
+    nombre: "Módulo Telemetría GPS RTK + IMU",
+    categoria: "12/36 • ADQUISICIÓN DE DATOS CAN",
+    descripcion: "Computadora de telemetría inalámbrica con GPS de alta precisión y giroscopio 9-DOF.",
+    material: "Aluminio Mecanizado + PCB",
+    masa: 1.2, deltaCd: 0.001, deltaAf: 0.0, potenciaSolar: 0, capacidadBat: 0,
+    posMesa: new Vector3(8.32, 0.92, -6.8),
+    offsetExplosion: new Vector3(-0.52, 0.75, 0)
+  },
+
+  // =========================================================================
+  // FASE 2: TREN MOTRIZ, FRENOS, POTENCIA Y RODAMIENTO (13 PIEZAS — MESA FONDO)
+  // =========================================================================
+  {
+    id: 9, fase: "Fase 2: Tren Motriz, Frenos y Energía (13)", faseSTEAM: "Fase E (Ingeniería)", code: "13", desprendible: true,
     archivos: [{ file: "09_suspension_delantera.glb", color: "#dc2626", metallic: 0.78, roughness: 0.26 }],
     nombre: "Suspensión Delantera Doble Horquilla",
-    categoria: "09/24 • TREN DELANTERO",
+    categoria: "13/36 • TREN DELANTERO",
     descripcion: "Brazos independientes tipo A-arm, manguetas y amortiguadores coilover delanteros.",
     material: "Acero Templado y Resortes",
     masa: 10, deltaCd: 0.008, deltaAf: 0.02, potenciaSolar: 0, capacidadBat: 0,
-    posMesa: new Vector3(-8.4, 0.92, -4.4),
-    offsetExplosion: new Vector3(0.65, 0.15, 0)
-  },
-  {
-    id: 10, faseSTEAM: "Fase E (Ingeniería)", code: "10", desprendible: true,
-    archivos: [{ file: "10_suspension_trasera.glb", color: "#b91c1c", metallic: 0.78, roughness: 0.26 }],
-    nombre: "Suspensión Trasera Independiente",
-    categoria: "10/24 • TREN TRASERO",
-    descripcion: "Brazos oscilantes traseros con geometría anti-squat ocultos bajo el fuselaje.",
-    material: "Acero Templado y Amortiguadores",
-    masa: 10, deltaCd: 0.008, deltaAf: 0.02, potenciaSolar: 0, capacidadBat: 0,
-    posMesa: new Vector3(-8.4, 0.92, -3.2),
+    posMesa: new Vector3(-8.85, 0.92, -4.8),
     offsetExplosion: new Vector3(-0.65, 0.15, 0)
   },
   {
-    id: 11, faseSTEAM: "Fase T (Tecnología)", code: "11", desprendible: false,
+    id: 10, faseSTEAM: "Fase E (Ingeniería)", code: "14", desprendible: true,
+    archivos: [{ file: "10_suspension_trasera.glb", color: "#b91c1c", metallic: 0.78, roughness: 0.26 }],
+    nombre: "Suspensión Trasera Independiente",
+    categoria: "14/36 • TREN TRASERO",
+    descripcion: "Brazos oscilantes traseros con geometría anti-squat ocultos bajo el fuselaje.",
+    material: "Acero Templado y Amortiguadores",
+    masa: 10, deltaCd: 0.008, deltaAf: 0.02, potenciaSolar: 0, capacidadBat: 0,
+    posMesa: new Vector3(-8.85, 0.92, -3.2),
+    offsetExplosion: new Vector3(0.65, 0.15, 0)
+  },
+  {
+    id: 27, faseSTEAM: "Fase E (Ingeniería)", code: "15", desprendible: true,
+    archivos: [{ file: "27_frenos_disco_delanteros.glb", color: "#cbd5e1", metallic: 0.90, roughness: 0.22 }],
+    nombre: "Frenos de Disco y Calipers Delanteros",
+    categoria: "15/36 • FRENADO HIDRÁULICO DEL.",
+    descripcion: "Discos ventilados ultraligeros con pinzas radiales de doble pistón en eje delantero.",
+    material: "Acero Inoxidable + Aluminio",
+    masa: 4.2, deltaCd: 0.002, deltaAf: 0.0, potenciaSolar: 0, capacidadBat: 0,
+    posMesa: new Vector3(-8.85, 0.92, -1.6),
+    offsetExplosion: new Vector3(-0.45, 0.25, 0.55)
+  },
+  {
+    id: 28, faseSTEAM: "Fase E (Ingeniería)", code: "16", desprendible: true,
+    archivos: [{ file: "28_frenos_disco_traseros.glb", color: "#94a3b8", metallic: 0.90, roughness: 0.22 }],
+    nombre: "Frenos de Disco y Calipers Traseros",
+    categoria: "16/36 • FRENADO REGENERATIVO TRAS.",
+    descripcion: "Conjunto de discos traseros acoplados al sistema de frenado regenerativo BLDC.",
+    material: "Acero Inoxidable + Aluminio",
+    masa: 4.0, deltaCd: 0.002, deltaAf: 0.0, potenciaSolar: 0, capacidadBat: 0,
+    posMesa: new Vector3(-8.85, 0.92, 0.0),
+    offsetExplosion: new Vector3(0.45, 0.25, 0.55)
+  },
+  {
+    id: 11, faseSTEAM: "Fase T (Tecnología)", code: "17", desprendible: false,
     archivos: [{ file: "11_motor_brushless.glb", color: "#d97706", metallic: 0.88, roughness: 0.22 }],
     nombre: "Motor Brushless BLDC 4.0 kW",
-    categoria: "11/24 • PROPULSIÓN ELÉCTRICA",
+    categoria: "17/36 • PROPULSIÓN ELÉCTRICA",
     descripcion: "Motor eléctrico síncrono sin escobillas (82 N·m) alojado en la bahía trasera.",
     material: "Núcleo de Cobre y Aluminio",
     masa: 16, deltaCd: 0.004, deltaAf: 0.0, potenciaSolar: 0, capacidadBat: 0,
-    posMesa: new Vector3(-8.4, 0.92, -2.0),
-    offsetExplosion: new Vector3(-0.35, 0.55, 0)
+    posMesa: new Vector3(-8.85, 0.92, 1.6),
+    offsetExplosion: new Vector3(0.35, 0.55, 0)
   },
   {
-    id: 12, faseSTEAM: "Fase T (Tecnología)", code: "12", desprendible: false,
+    id: 25, faseSTEAM: "Fase T (Tecnología)", code: "18", desprendible: false,
+    archivos: [{ file: "25_inversor_trifasico_hv.glb", color: "#f97316", metallic: 0.84, roughness: 0.24 }],
+    nombre: "Inversor Trifásico de Potencia HV",
+    categoria: "18/36 • CONTROLADOR DE MOTOR",
+    descripcion: "Controlador sinusoidal FOC de alta eficiencia (98.5%) con etapas MOSFET SiC.",
+    material: "Aluminio Disipador + SiC",
+    masa: 4.8, deltaCd: 0.0, deltaAf: 0.0, potenciaSolar: 0, capacidadBat: 0,
+    posMesa: new Vector3(-8.85, 0.92, 3.2),
+    offsetExplosion: new Vector3(0.35, 0.65, -0.35)
+  },
+  {
+    id: 26, faseSTEAM: "Fase T (Tecnología)", code: "19", desprendible: false,
+    archivos: [{ file: "26_refrigeracion_liquida.glb", color: "#38bdf8", metallic: 0.85, roughness: 0.25 }],
+    nombre: "Radiador y Bomba Refrigeración Líquida",
+    categoria: "19/36 • GESTIÓN TÉRMICA",
+    descripcion: "Intercambiador de calor de aluminio, bomba brushless y circuito refrigerante.",
+    material: "Aluminio Soldado + Silicona",
+    masa: 3.4, deltaCd: 0.003, deltaAf: 0.0, potenciaSolar: 0, capacidadBat: 0,
+    posMesa: new Vector3(-8.85, 0.92, 4.8),
+    offsetExplosion: new Vector3(0.75, 0.45, 0)
+  },
+  {
+    id: 12, faseSTEAM: "Fase T (Tecnología)", code: "20", desprendible: false,
     archivos: [{ file: "12_baterias_lifepo4.glb", color: "#eab308", metallic: 0.75, roughness: 0.28 }],
     nombre: "Banco de Baterías LiFePO4 (5.2 kWh)",
-    categoria: "12/24 • ALMACENAMIENTO DE ENERGÍA",
+    categoria: "20/36 • ALMACENAMIENTO PRINCIPAL",
     descripcion: "Pack modular LiFePO4 (96V nominal) de alta densidad energética y BMS integrado.",
     material: "Celdas LiFePO4",
     masa: 42, deltaCd: 0.0, deltaAf: 0.0, potenciaSolar: 0, capacidadBat: 5.2,
-    posMesa: new Vector3(-8.4, 0.92, -0.8),
-    offsetExplosion: new Vector3(-0.15, 0.65, 0)
+    posMesa: new Vector3(-7.85, 0.92, -4.8),
+    offsetExplosion: new Vector3(0.15, 0.65, 0)
   },
   {
-    id: 13, faseSTEAM: "Fase S (Ciencia)", code: "13", desprendible: false,
+    id: 29, faseSTEAM: "Fase T (Tecnología)", code: "21", desprendible: false,
+    archivos: [{ file: "29_bateria_auxiliar_12v.glb", color: "#22c55e", metallic: 0.65, roughness: 0.30 }],
+    nombre: "Batería Auxiliar 12V (Telemetría/BMS)",
+    categoria: "21/36 • RED DE BAJA TENSIÓN",
+    descripcion: "Batería independiente de 12V para alimentar ECU, telemetría, luces y contactores.",
+    material: "LiFePO4 4S1P",
+    masa: 2.1, deltaCd: 0.0, deltaAf: 0.0, potenciaSolar: 0, capacidadBat: 0.3,
+    posMesa: new Vector3(-7.85, 0.92, -3.4),
+    offsetExplosion: new Vector3(0.15, 0.65, 0.45)
+  },
+  {
+    id: 30, faseSTEAM: "Fase T (Tecnología)", code: "22", desprendible: false,
+    archivos: [{ file: "30_caja_fusibles_hv_contactores.glb", color: "#f59e0b", metallic: 0.75, roughness: 0.28 }],
+    nombre: "Caja de Contactores HV y Fusibles",
+    categoria: "22/36 • PROTECCIÓN DE ALTA TENSIÓN",
+    descripcion: "Relés principales de potencia, precarga y fusible ultrarrápido de 150A.",
+    material: "Poliamida + Contactos Plata",
+    masa: 1.9, deltaCd: 0.0, deltaAf: 0.0, potenciaSolar: 0, capacidadBat: 0,
+    posMesa: new Vector3(-7.85, 0.92, -2.0),
+    offsetExplosion: new Vector3(0.35, 0.65, 0.45)
+  },
+  {
+    id: 13, faseSTEAM: "Fase S (Ciencia)", code: "23", desprendible: false,
     archivos: [{ file: "13_controlador_mppt.glb", color: "#0284c7", metallic: 0.82, roughness: 0.24 }],
     nombre: "Controlador Solar MPPT con Disipador",
-    categoria: "13/24 • GESTIÓN FOTOVOLTAICA",
+    categoria: "23/36 • GESTIÓN FOTOVOLTAICA",
     descripcion: "Seguidor del punto de máxima potencia solar (97% efic.) con refrigeración pasiva.",
     material: "Electrónica de Potencia + Aluminio",
     masa: 4.5, deltaCd: 0.002, deltaAf: 0.0, potenciaSolar: 0, capacidadBat: 0,
-    posMesa: new Vector3(-8.4, 0.92, 0.4),
-    offsetExplosion: new Vector3(0.35, 0.65, 0)
+    posMesa: new Vector3(-7.85, 0.92, -0.6),
+    offsetExplosion: new Vector3(-0.35, 0.65, 0)
   },
   {
-    id: 14, faseSTEAM: "Fase E (Ingeniería)", code: "14", desprendible: true, ruedaPos: "FL",
+    id: 14, faseSTEAM: "Fase E (Ingeniería)", code: "24", desprendible: true, ruedaPos: "FL",
     archivos: [
       { file: "14_rueda_del_izq_caucho.glb", color: "#141619", metallic: 0.08, roughness: 0.78 },
       { file: "14_rueda_del_izq_rin.glb",    color: "#d4af37", metallic: 0.92, roughness: 0.20 }
     ],
     nombre: "Rueda Delantera Izquierda",
-    categoria: "14/24 • RODAMIENTO DELANTERO IZQ.",
+    categoria: "24/36 • RODAMIENTO DELANTERO IZQ.",
     descripcion: "Neumático slick de baja rodadura con rin dorado UPV de 7 radios.",
     material: "Caucho + Rin Aleación Dorada",
     masa: 7, deltaCd: 0.012, deltaAf: 0.04, potenciaSolar: 0, capacidadBat: 0,
-    posMesa: new Vector3(-8.4, 0.92, 1.5),
-    offsetExplosion: new Vector3(0.3, 0, 0.85)
+    posMesa: new Vector3(-7.85, 0.92, 0.8),
+    offsetExplosion: new Vector3(-0.3, 0, 0.85)
   },
   {
-    id: 15, faseSTEAM: "Fase E (Ingeniería)", code: "15", desprendible: true, ruedaPos: "FR",
+    id: 15, faseSTEAM: "Fase E (Ingeniería)", code: "25", desprendible: true, ruedaPos: "FR",
     archivos: [
       { file: "15_rueda_del_der_caucho.glb", color: "#141619", metallic: 0.08, roughness: 0.78 },
       { file: "15_rueda_del_der_rin.glb",    color: "#d4af37", metallic: 0.92, roughness: 0.20 }
     ],
     nombre: "Rueda Delantera Derecha",
-    categoria: "15/24 • RODAMIENTO DELANTERO DER.",
+    categoria: "25/36 • RODAMIENTO DELANTERO DER.",
     descripcion: "Conjunto rueda-freno delantero derecho equilibrado dinámicamente.",
     material: "Caucho + Rin Aleación Dorada",
     masa: 7, deltaCd: 0.012, deltaAf: 0.04, potenciaSolar: 0, capacidadBat: 0,
-    posMesa: new Vector3(-8.4, 0.92, 2.5),
-    offsetExplosion: new Vector3(0.3, 0, -0.85)
+    posMesa: new Vector3(-7.85, 0.92, 2.2),
+    offsetExplosion: new Vector3(-0.3, 0, -0.85)
   },
   {
-    id: 16, faseSTEAM: "Fase E (Ingeniería)", code: "16", desprendible: true, ruedaPos: "RL",
+    id: 16, faseSTEAM: "Fase E (Ingeniería)", code: "26", desprendible: true, ruedaPos: "RL",
     archivos: [
       { file: "16_rueda_tras_izq_caucho.glb", color: "#141619", metallic: 0.08, roughness: 0.78 },
       { file: "16_rueda_tras_izq_rin.glb",    color: "#d4af37", metallic: 0.92, roughness: 0.20 }
     ],
     nombre: "Rueda Trasera Izquierda (Tracción)",
-    categoria: "16/24 • RODAMIENTO TRASERO IZQ.",
+    categoria: "26/36 • RODAMIENTO TRASERO IZQ.",
     descripcion: "Rueda motriz trasera izquierda con freno regenerativo.",
     material: "Caucho + Rin Aleación Dorada",
     masa: 8, deltaCd: 0.012, deltaAf: 0.04, potenciaSolar: 0, capacidadBat: 0,
-    posMesa: new Vector3(-8.4, 0.92, 3.5),
-    offsetExplosion: new Vector3(-0.3, 0, 0.85)
+    posMesa: new Vector3(-7.85, 0.92, 3.6),
+    offsetExplosion: new Vector3(0.3, 0, 0.85)
   },
   {
-    id: 17, faseSTEAM: "Fase E (Ingeniería)", code: "17", desprendible: true, ruedaPos: "RR",
+    id: 17, faseSTEAM: "Fase E (Ingeniería)", code: "27", desprendible: true, ruedaPos: "RR",
     archivos: [
       { file: "17_rueda_tras_der_caucho.glb", color: "#141619", metallic: 0.08, roughness: 0.78 },
       { file: "17_rueda_tras_der_rin.glb",    color: "#d4af37", metallic: 0.92, roughness: 0.20 }
     ],
     nombre: "Rueda Trasera Derecha (Tracción)",
-    categoria: "17/24 • RODAMIENTO TRASERO DER.",
+    categoria: "27/36 • RODAMIENTO TRASERO DER.",
     descripcion: "Rueda motriz trasera derecha con disco ventilado.",
     material: "Caucho + Rin Aleación Dorada",
     masa: 8, deltaCd: 0.012, deltaAf: 0.04, potenciaSolar: 0, capacidadBat: 0,
-    posMesa: new Vector3(-8.4, 0.92, 4.5),
-    offsetExplosion: new Vector3(-0.3, 0, -0.85)
+    posMesa: new Vector3(-7.85, 0.92, 5.0),
+    offsetExplosion: new Vector3(0.3, 0, -0.85)
   },
+
+  // =========================================================================
+  // FASE 3: CARROCERÍA, PANELES SOLARES Y AERODINÁMICA (9 PIEZAS — MESA SUR)
+  // =========================================================================
   {
-    id: 18, fase: "Fase 3: Carrocería, Solar y Exteriores", faseSTEAM: "Fase A (Arte)", code: "18", desprendible: false, paintableBody: true,
+    id: 18, fase: "Fase 3: Carrocería, Solar y Exteriores (9)", faseSTEAM: "Fase A (Arte)", code: "28", desprendible: false, paintableBody: true,
     archivos: [{ file: "18_carroceria_catamaran.glb", color: "#0b4f8a", metallic: 0.72, roughness: 0.16 }],
     nombre: "Carrocería Monocasco Catamarán",
-    categoria: "18/24 • FUSELAJE AERODINÁMICO",
+    categoria: "28/36 • FUSELAJE AERODINÁMICO",
     descripcion: "Fuselaje azul institucional UPV con apertura de habitáculo y laca Clear Coat.",
     material: "Fibra de Carbono Prepreg Pintada",
     masa: 18, deltaCd: -0.045, deltaAf: 0.12, potenciaSolar: 0, capacidadBat: 0,
-    posMesa: new Vector3(-6.8, 0.92, 6.8),
+    posMesa: new Vector3(-7.8, 0.92, 6.8),
     offsetExplosion: new Vector3(0, 1.25, 0)
   },
   {
-    id: 19, faseSTEAM: "Fase A (Arte)", code: "19", desprendible: true,
+    id: 19, faseSTEAM: "Fase A (Arte)", code: "29", desprendible: true,
     archivos: [{ file: "19_cupula_cabina_canopy.glb", color: "#bae6fd", metallic: 0.10, roughness: 0.04, alpha: 0.34 }],
     nombre: "Cúpula Transparente (Canopy)",
-    categoria: "19/24 • VISIBILIDAD Y FLUJO LAMINAR",
+    categoria: "29/36 • VISIBILIDAD Y FLUJO LAMINAR",
     descripcion: "Burbuja óptica cristalina ajustada al marco del habitáculo.",
     material: "Policarbonato Óptico UV",
     masa: 4.5, deltaCd: -0.025, deltaAf: 0.02, potenciaSolar: 0, capacidadBat: 0,
-    posMesa: new Vector3(-4.2, 0.92, 6.8),
-    offsetExplosion: new Vector3(0.25, 1.85, 0)
+    posMesa: new Vector3(-5.8, 0.92, 6.8),
+    offsetExplosion: new Vector3(-0.25, 1.85, 0)
   },
   {
-    id: 20, faseSTEAM: "Fase S (Ciencia)", code: "20", desprendible: true, useSolarTex: true,
+    id: 20, faseSTEAM: "Fase S (Ciencia)", code: "30", desprendible: true, useSolarTex: true,
     archivos: [
       { file: "20_paneles_solares_silicio.glb", color: "#0a192f", metallic: 0.65, roughness: 0.12 },
       { file: "20_paneles_solares_busbars.glb", color: "#e2e8f0", metallic: 0.95, roughness: 0.15 }
     ],
     nombre: "Paneles Solares Curvos Monocristalinos",
-    categoria: "20/24 • CAPTACIÓN FOTOVOLTAICA (4 m²)",
+    categoria: "30/36 • CAPTACIÓN PRINCIPAL (4 m²)",
     descripcion: "Celdas monocristalinas (23.8% efic.) adaptadas a la curvatura del fuselaje.",
     material: "Silicio Monocristalino Curvo",
     masa: 11, deltaCd: -0.008, deltaAf: 0.01, potenciaSolar: 950, capacidadBat: 0,
-    posMesa: new Vector3(-1.8, 0.92, 6.8),
-    offsetExplosion: new Vector3(-0.15, 1.70, 0)
+    posMesa: new Vector3(-3.8, 0.92, 6.8),
+    offsetExplosion: new Vector3(0.15, 1.70, 0)
   },
   {
-    id: 21, faseSTEAM: "Fase A (Arte)", code: "21", desprendible: true, useCarbonTex: true,
+    id: 34, faseSTEAM: "Fase S (Ciencia)", code: "31", desprendible: true, useSolarTex: true,
+    archivos: [{ file: "34_panel_solar_nariz_aux.glb", color: "#0f172a", metallic: 0.70, roughness: 0.14 }],
+    nombre: "Arreglo Solar Auxiliar de Nariz",
+    categoria: "31/36 • CAPTACIÓN FRONTAL (+120 W)",
+    descripcion: "Módulo fotovoltaico frontal encapsulado en ETFE antirreflejante.",
+    material: "Celdas SunPower Maxeon Gen III",
+    masa: 1.8, deltaCd: -0.002, deltaAf: 0.0, potenciaSolar: 120, capacidadBat: 0,
+    posMesa: new Vector3(-1.8, 0.92, 6.8),
+    offsetExplosion: new Vector3(-0.65, 1.35, 0)
+  },
+  {
+    id: 21, faseSTEAM: "Fase A (Arte)", code: "32", desprendible: true, useCarbonTex: true,
     archivos: [{ file: "21_aleron_trasero_naca.glb", color: "#1e293b", metallic: 0.55, roughness: 0.25 }],
     nombre: "Alerón Trasero Perfil NACA",
-    categoria: "21/24 • CARGA AERODINÁMICA",
+    categoria: "32/36 • CARGA AERODINÁMICA",
     descripcion: "Ala trasera con soportes cuello de cisne para máxima estabilidad a alta velocidad.",
     material: "Compuesto de Carbono 3K",
     masa: 3.5, deltaCd: 0.022, deltaAf: 0.03, potenciaSolar: 0, capacidadBat: 0,
-    posMesa: new Vector3(0.5, 0.92, 6.8),
-    offsetExplosion: new Vector3(-0.85, 1.45, 0)
+    posMesa: new Vector3(0.2, 0.92, 6.8),
+    offsetExplosion: new Vector3(0.85, 1.45, 0)
   },
   {
-    id: 22, faseSTEAM: "Fase A (Arte)", code: "22", desprendible: true, useCarbonTex: true,
+    id: 35, faseSTEAM: "Fase S (Ciencia)", code: "33", desprendible: true, useSolarTex: true,
+    archivos: [{ file: "35_panel_solar_aleron.glb", color: "#0f172a", metallic: 0.70, roughness: 0.14 }],
+    nombre: "Panel Solar Integrado en Alerón",
+    categoria: "33/36 • CAPTACIÓN TRASERA (+95 W)",
+    descripcion: "Celdas fotovoltaicas laminadas sobre el extrados del ala trasera NACA.",
+    material: "Silicio Monocristalino Ultrafino",
+    masa: 1.4, deltaCd: 0.001, deltaAf: 0.0, potenciaSolar: 95, capacidadBat: 0,
+    posMesa: new Vector3(2.2, 0.92, 6.8),
+    offsetExplosion: new Vector3(0.85, 1.78, 0)
+  },
+  {
+    id: 22, faseSTEAM: "Fase A (Arte)", code: "34", desprendible: true, useCarbonTex: true,
     archivos: [{ file: "22_difusor_venturi.glb", color: "#1e293b", metallic: 0.55, roughness: 0.28 }],
     nombre: "Difusor Venturi Inferior",
-    categoria: "22/24 • EFECTO SUELO",
+    categoria: "34/36 • EFECTO SUELO",
     descripcion: "Canalizadores aerodinámicos traseros que aceleran el flujo bajo el piso plano.",
     material: "Fibra de Carbono 3K",
     masa: 3, deltaCd: -0.008, deltaAf: 0.01, potenciaSolar: 0, capacidadBat: 0,
-    posMesa: new Vector3(2.6, 0.92, 6.8),
-    offsetExplosion: new Vector3(-0.75, 0.35, 0)
+    posMesa: new Vector3(4.2, 0.92, 6.8),
+    offsetExplosion: new Vector3(0.75, 0.35, 0)
   },
   {
-    id: 23, faseSTEAM: "Fase A (Arte)", code: "23", desprendible: true, paintableBody: true,
+    id: 23, faseSTEAM: "Fase A (Arte)", code: "35", desprendible: true, paintableBody: true,
     archivos: [{ file: "23_carenados_ruedas.glb", color: "#0d5c9e", metallic: 0.70, roughness: 0.18 }],
     nombre: "Carenados Aerodinámicos de Ruedas",
-    categoria: "23/24 • REDUCCIÓN DE ARRASTRE",
+    categoria: "35/36 • REDUCCIÓN DE ARRASTRE",
     descripcion: "4 guardabarros perfilados que reducen drásticamente el arrastre de los neumáticos.",
     material: "Compuesto Ligero Pintado",
     masa: 5, deltaCd: -0.032, deltaAf: -0.06, potenciaSolar: 0, capacidadBat: 0,
-    posMesa: new Vector3(4.7, 0.92, 6.8),
-    offsetExplosion: new Vector3(0.25, 0.85, 0)
+    posMesa: new Vector3(6.2, 0.92, 6.8),
+    offsetExplosion: new Vector3(-0.25, 0.85, 0)
   },
   {
-    id: 24, faseSTEAM: "Fase E (Ingeniería)", code: "24", desprendible: true,
+    id: 24, faseSTEAM: "Fase E (Ingeniería)", code: "36", desprendible: true,
     archivos: [{ file: "24_espejos_faros_pitot.glb", color: "#f8fafc", metallic: 0.85, roughness: 0.16 }],
     nombre: "Espejos Bala, Faros LED y Tubo Pitot",
-    categoria: "24/24 • ÓPTICA Y SENSORES",
+    categoria: "36/36 • ÓPTICA Y SENSORES",
     descripcion: "Retrovisores aerodinámicos, proyectores LED y tubo Pitot frontal de velocidad.",
     material: "Aluminio Anodizado + LED",
     masa: 2, deltaCd: 0.006, deltaAf: 0.01, potenciaSolar: 0, capacidadBat: 0,
-    posMesa: new Vector3(6.8, 0.92, 6.8),
-    offsetExplosion: new Vector3(0.55, 0.95, 0)
+    posMesa: new Vector3(8.2, 0.92, 6.8),
+    offsetExplosion: new Vector3(-0.55, 0.95, 0)
   }
 ];
 
@@ -844,14 +987,14 @@ const createScene = async function () {
     riel.receiveShadows = true;
   }
 
-  crearMesaIngenieria(scene, "mesa_garaje_norte", 0.0, -6.8, 16.6, 1.7, matAcero, matMadera);
-  registrarObstaculoAABB("Mesa Norte (Chasis y Cabina)", 0.0, -6.8, 16.6, 1.7);
+  crearMesaIngenieria(scene, "mesa_garaje_norte", 0.0, -6.8, 18.8, 1.7, matAcero, matMadera);
+  registrarObstaculoAABB("Mesa Norte (Chasis y Cabina)", 0.0, -6.8, 18.8, 1.7);
 
-  crearMesaIngenieria(scene, "mesa_garaje_sur", 0.0, 6.8, 16.6, 1.7, matAcero, matMadera);
-  registrarObstaculoAABB("Mesa Sur (Carrocería y Paneles)", 0.0, 6.8, 16.6, 1.7);
+  crearMesaIngenieria(scene, "mesa_garaje_sur", 0.0, 6.8, 18.8, 1.7, matAcero, matMadera);
+  registrarObstaculoAABB("Mesa Sur (Carrocería y Paneles)", 0.0, 6.8, 18.8, 1.7);
 
-  crearMesaIngenieria(scene, "mesa_garaje_fondo", -8.4, 0.0, 1.7, 10.6, matAcero, matMadera);
-  registrarObstaculoAABB("Mesa Fondo (Tren Motriz y Ruedas)", -8.4, 0.0, 1.7, 10.6);
+  crearMesaIngenieria(scene, "mesa_garaje_fondo", -8.35, 0.0, 2.2, 11.6, matAcero, matMadera);
+  registrarObstaculoAABB("Mesa Fondo (Tren Motriz y Ruedas)", -8.35, 0.0, 2.2, 11.6);
 
   crearGabineteHerramientas(scene, -9.8, -8.4, Math.PI / 2, matUPVAzul, matCromo);
   crearGabineteHerramientas(scene, -9.8,  8.4, Math.PI / 2, matUPVDorado, matCromo);
@@ -1189,14 +1332,22 @@ const createScene = async function () {
   const matHolograma = new StandardMaterial("matHolograma", scene);
   matHolograma.emissiveColor = new Color3(0.15, 0.80, 1.0);
   matHolograma.diffuseColor = new Color3(0.05, 0.55, 0.95);
-  matHolograma.alpha = 0.25;
+  matHolograma.alpha = 0.28;
   matHolograma.backFaceCulling = false;
+
+  const matHologramaSnap = new StandardMaterial("matHologramaSnap", scene);
+  matHologramaSnap.emissiveColor = new Color3(0.13, 0.92, 0.45);
+  matHologramaSnap.diffuseColor = new Color3(0.05, 0.75, 0.35);
+  matHologramaSnap.alpha = 0.46;
+  matHologramaSnap.backFaceCulling = false;
 
   const piezasEstado = [];
   const listaUI = document.getElementById("lista-piezas");
+  const selectPiezaUI = document.getElementById("select-pieza-activa");
   const carroceriaMats = [];
   let vistaExplosion = false;
   let guiaHolograficaActiva = true;
+  let piezaSeleccionadaIdx = 0;
 
   for (let i = 0; i < PIEZAS_DATA.length; i++) {
     const cfg = PIEZAS_DATA[i];
@@ -1219,6 +1370,7 @@ const createScene = async function () {
     ghostPivot.position = Vector3.Zero();
 
     const meshesPieza = [];
+    const ghostMeshes = [];
     const rootNodes = [];
 
     for (let s = 0; s < cfg.archivos.length; s++) {
@@ -1277,8 +1429,23 @@ const createScene = async function () {
           }
           ghostClone.material = matHolograma;
           ghostClone.isPickable = false;
+          ghostMeshes.push(ghostClone);
         }
       });
+    }
+
+    // Calcular centro geométrico de montaje en coordenadas locales del auto
+    let mountCenterLocal = Vector3.Zero();
+    if (meshesPieza.length > 0) {
+      let minV = new Vector3(Infinity, Infinity, Infinity);
+      let maxV = new Vector3(-Infinity, -Infinity, -Infinity);
+      meshesPieza.forEach((m) => {
+        m.computeWorldMatrix(true);
+        const bb = m.getBoundingInfo().boundingBox;
+        minV = Vector3.Minimize(minV, bb.minimumWorld.subtract(autoRaiz.position));
+        maxV = Vector3.Maximize(maxV, bb.maximumWorld.subtract(autoRaiz.position));
+      });
+      mountCenterLocal = minV.add(maxV).scale(0.5);
     }
 
     let wheelSteerNode = null;
@@ -1306,6 +1473,13 @@ const createScene = async function () {
 
     piezaPivot.position.copyFrom(cfg.posMesa);
 
+    if (selectPiezaUI) {
+      const opt = document.createElement("option");
+      opt.value = String(i);
+      opt.textContent = `[${cfg.code}] ${cfg.nombre}`;
+      selectPiezaUI.appendChild(opt);
+    }
+
     const li = document.createElement("li");
     li.className = "pieza-item";
     li.innerHTML = `
@@ -1315,13 +1489,22 @@ const createScene = async function () {
       </div>
       <span class="estado-dot">En mesa</span>
     `;
-    li.addEventListener("click", () => togglePieza(i));
+    li.addEventListener("click", () => {
+      if (piezasEstado[i].montada && !piezasEstado[i].desprendida) {
+        moverPieza(i, false);
+        seleccionarPieza(i, true);
+      } else {
+        seleccionarPieza(i, true);
+      }
+    });
     listaUI.appendChild(li);
 
     piezasEstado.push({
       cfg,
       pivot: piezaPivot,
       ghost: ghostPivot,
+      ghostMeshes,
+      mountCenterLocal,
       wheelSteerNode,
       wheelSpinNode,
       meshes: meshesPieza,
@@ -1331,6 +1514,61 @@ const createScene = async function () {
       velFisica: Vector3.Zero(),
       rotFisica: Vector3.Zero(),
       targetPos: cfg.posMesa.clone()
+    });
+  }
+
+  function seleccionarPieza(idx, notificar = false) {
+    if (idx < 0 || idx >= piezasEstado.length) return;
+    piezaSeleccionadaIdx = idx;
+    if (selectPiezaUI) {
+      selectPiezaUI.value = String(idx);
+    }
+    const selItem = piezasEstado[idx];
+    piezasEstado.forEach((p, k) => {
+      const esSel = (k === idx);
+      p.li.classList.toggle("seleccionada", esSel);
+      p.meshes.forEach((m) => {
+        if (esSel && !p.montada) {
+          m.renderOutline = true;
+          m.outlineColor = new Color3(0.98, 0.80, 0.08);
+          m.outlineWidth = 0.035;
+        } else if (k !== piezaHoverIdx) {
+          m.renderOutline = false;
+        }
+      });
+    });
+
+    const hintEl = document.getElementById("selector-hint");
+    if (hintEl) {
+      if (selItem.montada && !selItem.desprendida) {
+        hintEl.textContent = `✅ [${selItem.cfg.code}] ya está montada. Selecciona otra o haz clic en la lista para desmontarla.`;
+      } else {
+        hintEl.textContent = `✋ Agarra [${selItem.cfg.code}] en su mesa y arrástrala hasta su silueta 3D en el chasis.`;
+      }
+    }
+
+    actualizarGuiaHolografica();
+
+    document.getElementById("ficha-categoria").textContent = selItem.cfg.categoria;
+    document.getElementById("ficha-titulo").textContent = `[${selItem.cfg.code}] ${selItem.cfg.nombre}`;
+    document.getElementById("ficha-descripcion").textContent = selItem.cfg.descripcion;
+    document.getElementById("ficha-datos").innerHTML = `
+      <div><span>Material:</span> <b>${selItem.cfg.material}</b></div>
+      <div><span>Masa / Aero:</span> <b>${selItem.cfg.masa} kg • ΔCd ${selItem.cfg.deltaCd >= 0 ? '+' : ''}${selItem.cfg.deltaCd}</b></div>
+      <div><span>Estado:</span> <b>${selItem.montada && !selItem.desprendida ? "Ensamblada en vehículo ✓" : "Seleccionada en mesa (Arrastra al chasis)"}</b></div>
+    `;
+
+    if (notificar && !selItem.montada) {
+      mostrarToast(`🎯 Seleccionada [${selItem.cfg.code}] ${selItem.cfg.nombre}: agárrala en la mesa y arrástrala hasta su guía en el carro.`);
+    }
+  }
+
+  if (selectPiezaUI) {
+    selectPiezaUI.addEventListener("change", (e) => {
+      const idx = parseInt(e.target.value, 10);
+      if (!Number.isNaN(idx)) {
+        seleccionarPieza(idx, true);
+      }
     });
   }
 
@@ -1379,14 +1617,15 @@ const createScene = async function () {
   function syncPhysicsFromAssembledParts() {
     const intactas = piezasEstado.filter((p) => p.montada && !p.desprendida);
     const masaTotal = intactas.reduce((acc, p) => acc + (p.cfg.masa || 0), 65);
-    const pPanel = intactas.find((p) => p.cfg.id === 20);
+    const potSolarTotal = intactas.reduce((acc, p) => acc + (p.cfg.potenciaSolar || 0), 0);
     const pBat = intactas.find((p) => p.cfg.id === 12);
+    const pBatAux = intactas.find((p) => p.cfg.id === 29);
 
     physics.setVehicleSpecs({
       mass: masaTotal,
-      capacityKwh: pBat ? pBat.cfg.capacidadBat : 5.2,
-      panelArea: pPanel ? 4.0 : 0.0,
-      hasSolarPanels: !!pPanel
+      capacityKwh: (pBat ? pBat.cfg.capacidadBat : 5.2) + (pBatAux ? pBatAux.cfg.capacidadBat : 0),
+      panelArea: potSolarTotal > 0 ? (potSolarTotal / 237.5) : 0.0,
+      hasSolarPanels: potSolarTotal > 0
     });
 
     physics.clearAssembledAeroParts();
@@ -1395,24 +1634,64 @@ const createScene = async function () {
     });
   }
 
+  // Plano virtual horizontal a altura de trabajo para arrastrar libremente en 3D
+  const dragPlaneMesh = MeshBuilder.CreateGround("dragPlaneVirtual", { width: 80, height: 80 }, scene);
+  dragPlaneMesh.position.set(GARAGE_X, 0.92, GARAGE_Z);
+  dragPlaneMesh.isVisible = false;
+  dragPlaneMesh.isPickable = false;
+
   let piezaHoverIdx = -1;
   let pointerDownPos = null;
   let piezaArrastradaIdx = -1;
+  let dragGrabOffsetLocal = Vector3.Zero();
+  let dragEnZonaEncaje = false;
+  const SNAP_RADIUS_METERS = 0.95;
+
+  function actualizarHudArrastre(activo, enZona, cfg) {
+    const hud = document.getElementById("drag-snap-hud");
+    const txt = document.getElementById("drag-snap-text");
+    if (!hud || !txt) return;
+    if (!activo) {
+      hud.classList.add("hidden");
+      hud.classList.remove("in-snap");
+      return;
+    }
+    hud.classList.remove("hidden");
+    if (enZona) {
+      hud.classList.add("in-snap");
+      txt.textContent = `✅ ¡En posición exacta! Suelta el clic para montar [${cfg.code}] ${cfg.nombre}`;
+    } else {
+      hud.classList.remove("in-snap");
+      txt.textContent = `✋ Arrastrando [${cfg.code}] ${cfg.nombre} — Llévala hasta su silueta en el carro`;
+    }
+  }
 
   scene.onPointerObservable.add((pointerInfo) => {
     switch (pointerInfo.type) {
-      case 4: {
-        if (piezaArrastradaIdx !== -1 && pointerInfo.pickInfo && pointerInfo.pickInfo.pickedPoint) {
+      case 4: { // POINTERMOVE
+        if (piezaArrastradaIdx !== -1) {
           const item = piezasEstado[piezaArrastradaIdx];
           if (!item.montada && !item.desprendida) {
-            const localPt = Vector3.TransformCoordinates(
-              pointerInfo.pickInfo.pickedPoint,
-              Matrix.Invert(autoRaiz.getWorldMatrix())
-            );
-            item.pivot.position.x = localPt.x;
-            item.pivot.position.y = Math.max(0.45, localPt.y + 0.25);
-            item.pivot.position.z = localPt.z;
-            item.targetPos.copyFrom(item.pivot.position);
+            const planePick = scene.pick(scene.pointerX, scene.pointerY, (m) => m === dragPlaneMesh);
+            if (planePick && planePick.hit && planePick.pickedPoint) {
+              const localPt = Vector3.TransformCoordinates(
+                planePick.pickedPoint,
+                Matrix.Invert(autoRaiz.getWorldMatrix())
+              );
+              // Mantener la pieza centrada bajo el cursor en XZ y elevada ligeramente al cargarla
+              item.pivot.position.x = localPt.x - item.mountCenterLocal.x;
+              item.pivot.position.y = Math.max(0.28, 0.55 - item.mountCenterLocal.y * 0.35);
+              item.pivot.position.z = localPt.z - item.mountCenterLocal.z;
+              item.targetPos.copyFrom(item.pivot.position);
+
+              // Distancia 3D entre el centro actual de la pieza y su posición exacta en el auto (pivot = 0,0,0)
+              const distEncaje = item.pivot.position.length();
+              dragEnZonaEncaje = distEncaje <= SNAP_RADIUS_METERS;
+              item.ghostMeshes.forEach((gm) => {
+                gm.material = dragEnZonaEncaje ? matHologramaSnap : matHolograma;
+              });
+              actualizarHudArrastre(true, dragEnZonaEncaje, item.cfg);
+            }
           }
           return;
         }
@@ -1421,16 +1700,25 @@ const createScene = async function () {
         const newHover = (pick && pick.hit && pick.pickedMesh.metadata.piezaIndex !== undefined) ? pick.pickedMesh.metadata.piezaIndex : -1;
         if (newHover !== piezaHoverIdx) {
           if (piezaHoverIdx !== -1) {
-            piezasEstado[piezaHoverIdx].meshes.forEach((m) => { m.renderOutline = false; });
+            const prevItem = piezasEstado[piezaHoverIdx];
+            prevItem.meshes.forEach((m) => {
+              if (piezaHoverIdx === piezaSeleccionadaIdx && !prevItem.montada) {
+                m.renderOutline = true;
+                m.outlineColor = new Color3(0.98, 0.80, 0.08);
+                m.outlineWidth = 0.035;
+              } else {
+                m.renderOutline = false;
+              }
+            });
           }
           piezaHoverIdx = newHover;
           if (piezaHoverIdx !== -1) {
             piezasEstado[piezaHoverIdx].meshes.forEach((m) => {
               m.renderOutline = true;
               m.outlineColor = new Color3(0.22, 0.85, 1.0);
-              m.outlineWidth = 0.03;
+              m.outlineWidth = 0.035;
             });
-            canvas.style.cursor = "pointer";
+            canvas.style.cursor = piezasEstado[piezaHoverIdx].montada ? "pointer" : "grab";
           } else {
             canvas.style.cursor = "grab";
           }
@@ -1438,7 +1726,7 @@ const createScene = async function () {
         break;
       }
 
-      case 1: {
+      case 1: { // POINTERDOWN
         vehicleAudio.init();
         pointerDownPos = { x: scene.pointerX, y: scene.pointerY };
         const pick = scene.pick(scene.pointerX, scene.pointerY, (m) => m.isPickable && m.metadata && (m.metadata.piezaIndex !== undefined || m.metadata.esHerramienta));
@@ -1450,25 +1738,48 @@ const createScene = async function () {
             return;
           }
           const idx = pick.pickedMesh.metadata.piezaIndex;
+          seleccionarPieza(idx, false);
           if (!piezasEstado[idx].montada && !piezasEstado[idx].desprendida && !steam.isTeacherMode) {
             piezaArrastradaIdx = idx;
+            dragEnZonaEncaje = false;
+            dragPlaneMesh.isPickable = true;
+            canvas.style.cursor = "grabbing";
             camOrbital.detachControl();
+            actualizarGuiaHolografica();
+            actualizarHudArrastre(true, false, piezasEstado[idx].cfg);
           }
         }
         break;
       }
 
-      case 2: {
+      case 2: { // POINTERUP
         if (piezaArrastradaIdx !== -1) {
           const item = piezasEstado[piezaArrastradaIdx];
-          const distCentro = Math.hypot(item.pivot.position.x, item.pivot.position.z);
           const distClick = pointerDownPos ? Math.hypot(scene.pointerX - pointerDownPos.x, scene.pointerY - pointerDownPos.y) : 0;
-          if (distClick < 8 || distCentro < 2.8) {
+          const distEncaje = item.pivot.position.length();
+
+          item.ghostMeshes.forEach((gm) => { gm.material = matHolograma; });
+          dragPlaneMesh.isPickable = false;
+          actualizarHudArrastre(false, false, item.cfg);
+
+          if (distClick >= 8 && distEncaje <= SNAP_RADIUS_METERS) {
+            // ¡Soltada en su lugar! Se monta en el vehículo
             moverPieza(piezaArrastradaIdx, true);
+            const sigNoMontada = piezasEstado.findIndex((p) => !p.montada);
+            if (sigNoMontada !== -1) seleccionarPieza(sigNoMontada, false);
           } else {
+            // Si solo hizo clic sin arrastrar o la soltó fuera de su lugar, regresa a su mesa y permanece seleccionada
             item.targetPos = item.cfg.posMesa.clone();
+            if (distClick < 8) {
+              mostrarToast(`🎯 [${item.cfg.code}] ${item.cfg.nombre} seleccionada. Mantén clic y arrástrala hasta su silueta en el chasis.`);
+            } else {
+              mostrarToast(`↩️ Suelta [${item.cfg.code}] sobre su silueta verde en el carro para encajarla.`);
+            }
           }
+
           piezaArrastradaIdx = -1;
+          dragEnZonaEncaje = false;
+          canvas.style.cursor = "grab";
           if (idxCamara === 0) camOrbital.attachControl(canvas, true);
           pointerDownPos = null;
           return;
@@ -1479,7 +1790,8 @@ const createScene = async function () {
           if (distClick < 6) {
             const pick = scene.pick(scene.pointerX, scene.pointerY, (m) => m.isPickable && m.metadata && m.metadata.piezaIndex !== undefined);
             if (pick && pick.hit) {
-              togglePieza(pick.pickedMesh.metadata.piezaIndex);
+              const idx = pick.pickedMesh.metadata.piezaIndex;
+              seleccionarPieza(idx, true);
             }
           }
           pointerDownPos = null;
@@ -1510,7 +1822,7 @@ const createScene = async function () {
     const ruedasOk = [flOk, frOk, rlOk, rrOk].filter(Boolean).length;
     const ruedasFaltantes = 4 - ruedasOk;
     const piezasIntactas = piezasEstado.filter((p) => p.montada && !p.desprendida).length;
-    const piezasPerdidas = 24 - piezasIntactas;
+    const piezasPerdidas = PIEZAS_DATA.length - piezasIntactas;
 
     let targetRoll = 0;
     let targetPitch = 0;
@@ -1525,7 +1837,7 @@ const createScene = async function () {
       targetHeight = Math.max(-0.08, 0.06 - ruedasFaltantes * 0.038);
     }
 
-    let factorVelocidad = 0.35 + 0.65 * (piezasIntactas / 24);
+    let factorVelocidad = 0.35 + 0.65 * (piezasIntactas / PIEZAS_DATA.length);
     factorVelocidad *= (0.45 + 0.55 * (integridad / 100));
     if (ruedasFaltantes > 0) {
       factorVelocidad *= Math.max(0.28, 1.0 - ruedasFaltantes * 0.22);
@@ -1724,11 +2036,15 @@ const createScene = async function () {
   document.getElementById("btn-repair-footer").addEventListener("click", repararYReiniciarAuto);
 
   function actualizarGuiaHolografica() {
-    const idxSiguiente = piezasEstado.findIndex((p) => !p.montada);
+    const idxObjetivo = (piezaArrastradaIdx !== -1)
+      ? piezaArrastradaIdx
+      : (!piezasEstado[piezaSeleccionadaIdx]?.montada
+          ? piezaSeleccionadaIdx
+          : piezasEstado.findIndex((p) => !p.montada));
     piezasEstado.forEach((p, idx) => {
-      const esSiguiente = (idx === idxSiguiente);
-      p.li.classList.toggle("siguiente", esSiguiente);
-      p.ghost.setEnabled(guiaHolograficaActiva && esSiguiente && !p.montada);
+      const esObjetivo = (idx === idxObjetivo);
+      p.li.classList.toggle("siguiente", esObjetivo);
+      p.ghost.setEnabled(guiaHolograficaActiva && esObjetivo && !p.montada);
     });
   }
 
@@ -1746,8 +2062,8 @@ const createScene = async function () {
 
   function actualizarProgresoYUI(itemActiva) {
     const montadasCount = piezasEstado.filter((p) => p.montada && !p.desprendida).length;
-    document.getElementById("contador-piezas").textContent = `${montadasCount} / 24`;
-    document.getElementById("progress-fill").style.width = `${(montadasCount / 24) * 100}%`;
+    document.getElementById("contador-piezas").textContent = `${montadasCount} / ${PIEZAS_DATA.length}`;
+    document.getElementById("progress-fill").style.width = `${(montadasCount / PIEZAS_DATA.length) * 100}%`;
 
     steam.progress.E.assembledCount = montadasCount;
 
@@ -1835,7 +2151,7 @@ const createScene = async function () {
     }
 
     if (piezasEstado.every((p) => p.montada && !p.desprendida) && !vistaExplosion) {
-      mostrarToast("¡Auto armado (24/24)! Portón abierto y carril libre: pulsa [W] para salir al Campus UPV.");
+      mostrarToast("¡Auto armado (36/36)! Portón abierto y carril libre: pulsa [W] para salir al Campus UPV.");
     }
   }
 
@@ -1860,13 +2176,15 @@ const createScene = async function () {
     progressMgr.applyState(savedAssembly, piezasEstado, steam, physics, autoRaiz);
     syncPhysicsFromAssembledParts();
   }
-  actualizarProgresoYUI(piezasEstado[0]);
+  const primeraPendiente = piezasEstado.findIndex((p) => !p.montada);
+  seleccionarPieza(primeraPendiente !== -1 ? primeraPendiente : 0, false);
+  actualizarProgresoYUI(piezasEstado[piezaSeleccionadaIdx]);
   actualizarUIIntegridad();
 
   document.getElementById("btn-montar-todo").addEventListener("click", () => {
     if (steam.isTeacherMode) { alert("⚠️ Modo Profesor (Lectura)"); return; }
     vistaExplosion = false;
-    piezasEstado.forEach((_, idx) => setTimeout(() => moverPieza(idx, true, idx < 23), idx * 55));
+    piezasEstado.forEach((_, idx) => setTimeout(() => moverPieza(idx, true, idx < PIEZAS_DATA.length - 1), idx * 55));
   });
 
   document.getElementById("btn-desmontar-todo").addEventListener("click", () => {
@@ -1874,7 +2192,7 @@ const createScene = async function () {
     steam.confirmReset(() => {
       vistaExplosion = false;
       for (let i = piezasEstado.length - 1; i >= 0; i--) {
-        setTimeout(() => moverPieza(i, false, i > 0), (23 - i) * 45);
+        setTimeout(() => moverPieza(i, false, i > 0), (PIEZAS_DATA.length - 1 - i) * 35);
       }
     });
   });
@@ -1882,8 +2200,14 @@ const createScene = async function () {
   document.getElementById("btn-explosion").addEventListener("click", alternarVistaExplosion);
 
   document.getElementById("btn-instalar-sig").addEventListener("click", () => {
-    const siguiente = piezasEstado.findIndex((p) => !p.montada);
-    if (siguiente !== -1) moverPieza(siguiente, true);
+    const objetivo = !piezasEstado[piezaSeleccionadaIdx]?.montada
+      ? piezaSeleccionadaIdx
+      : piezasEstado.findIndex((p) => !p.montada);
+    if (objetivo !== -1) {
+      moverPieza(objetivo, true);
+      const sig = piezasEstado.findIndex((p) => !p.montada);
+      if (sig !== -1) seleccionarPieza(sig, false);
+    }
   });
   document.getElementById("btn-quitar-ult").addEventListener("click", () => {
     for (let i = piezasEstado.length - 1; i >= 0; i--) {
@@ -1995,8 +2319,14 @@ const createScene = async function () {
     teclas[e.code] = true;
 
     if (k === "e") {
-      const siguiente = piezasEstado.findIndex((p) => !p.montada);
-      if (siguiente !== -1) moverPieza(siguiente, true);
+      const objetivo = !piezasEstado[piezaSeleccionadaIdx]?.montada
+        ? piezaSeleccionadaIdx
+        : piezasEstado.findIndex((p) => !p.montada);
+      if (objetivo !== -1) {
+        moverPieza(objetivo, true);
+        const sig = piezasEstado.findIndex((p) => !p.montada);
+        if (sig !== -1) seleccionarPieza(sig, false);
+      }
     } else if (k === "q") {
       for (let i = piezasEstado.length - 1; i >= 0; i--) {
         if (piezasEstado[i].montada) { moverPieza(i, false); break; }
@@ -2086,7 +2416,7 @@ const createScene = async function () {
     if (!todasEnsambladas && intentandoManejar) {
       if (now - avisoArmadoCooldown > 1800) {
         avisoArmadoCooldown = now;
-        mostrarToast("¡Completa las 24 piezas del Auto Solar antes de conducir ([E] o [M])!");
+        mostrarToast("¡Completa las 36 piezas del Auto Solar antes de conducir ([E] o [M])!");
       }
       return;
     }
