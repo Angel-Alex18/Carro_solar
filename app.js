@@ -487,6 +487,343 @@ const PIEZAS_DATA = [
   }
 ];
 
+const CAR_SCALE = 1.28;
+
+function getMesaLocalPos(cfg) {
+  return new Vector3(
+    cfg.posMesa.x / CAR_SCALE,
+    0.86 / CAR_SCALE,
+    cfg.posMesa.z / CAR_SCALE
+  );
+}
+
+// Variantes reales (diferentes características físicas y modelos GLB para la misma función)
+const PIEZAS_VARIANTES = {
+  11: [
+    {
+      label: "Estándar BLDC 4.0 kW",
+      nombre: "Motor Brushless BLDC 4.0 kW",
+      descripcion: "Motor eléctrico síncrono balanceado (82 N·m) para crucero y aceleración.",
+      material: "Núcleo de Cobre y Aluminio",
+      masa: 16, deltaCd: 0.004, deltaAf: 0.0, potenciaSolar: 0, capacidadBat: 0,
+      maxTorque: 82, maxMotorPower: 4000,
+      archivos: [{ file: "11_motor_brushless.glb", color: "#d97706", metallic: 0.88, roughness: 0.22 }]
+    },
+    {
+      label: "Eco-Maratón 2.8 kW (Ligero)",
+      nombre: "Motor Eco-Maratón 2.8 kW Ultraligero",
+      descripcion: "Estator axial ultraligero optimizado para máxima autonomía solar y mínimo consumo.",
+      material: "Imanes NdFeB + Carcasa Magnesio",
+      masa: 10.5, deltaCd: 0.002, deltaAf: 0.0, potenciaSolar: 0, capacidadBat: 0,
+      maxTorque: 64, maxMotorPower: 2800,
+      archivos: [{ file: "11b_motor_eco_ligero.glb", color: "#10b981", metallic: 0.84, roughness: 0.24 }]
+    },
+    {
+      label: "Racing Dual-Core 6.5 kW (Pro)",
+      nombre: "Motor Racing Dual-Core 6.5 kW Alto Torque",
+      descripcion: "Doble núcleo con disipador radial (118 N·m) para máxima velocidad punta y reprise.",
+      material: "Cobre OFHC + Aluminio CNC",
+      masa: 21.5, deltaCd: 0.006, deltaAf: 0.0, potenciaSolar: 0, capacidadBat: 0,
+      maxTorque: 118, maxMotorPower: 6500,
+      archivos: [{ file: "11c_motor_racing_pro.glb", color: "#ef4444", metallic: 0.90, roughness: 0.18 }]
+    }
+  ],
+  12: [
+    {
+      label: "LiFePO4 5.2 kWh (Estándar)",
+      nombre: "Banco de Baterías LiFePO4 (5.2 kWh)",
+      descripcion: "Pack modular LiFePO4 (96V nominal) de gran estabilidad térmica y larga vida útil.",
+      material: "Celdas LiFePO4",
+      masa: 42, deltaCd: 0.0, deltaAf: 0.0, potenciaSolar: 0, capacidadBat: 5.2,
+      archivos: [{ file: "12_baterias_lifepo4.glb", color: "#eab308", metallic: 0.75, roughness: 0.28 }]
+    },
+    {
+      label: "Li-Ion NMC 3.8 kWh (Sprint Ligera)",
+      nombre: "Pack Baterías NMC Sprint (3.8 kWh)",
+      descripcion: "Pack compacto 14 kg más ligero para pruebas de aceleración y circuitos cortos.",
+      material: "Celdas Li-Ion NMC 21700",
+      masa: 28, deltaCd: 0.0, deltaAf: 0.0, potenciaSolar: 0, capacidadBat: 3.8,
+      archivos: [{ file: "12b_baterias_sprint_ligera.glb", color: "#38bdf8", metallic: 0.78, roughness: 0.25 }]
+    },
+    {
+      label: "Estado Sólido 7.4 kWh (Endurance)",
+      nombre: "Banco Estado Sólido Endurance (7.4 kWh)",
+      descripcion: "Alta densidad energética (+42% capacidad) para etapas largas sin sol directo.",
+      material: "Celdas Estado Sólido + Carcasa Kevlar",
+      masa: 48, deltaCd: 0.0, deltaAf: 0.0, potenciaSolar: 0, capacidadBat: 7.4,
+      archivos: [{ file: "12c_baterias_endurance_pro.glb", color: "#a855f7", metallic: 0.80, roughness: 0.22 }]
+    }
+  ],
+  20: [
+    {
+      label: "Silicio Monocristalino 950 W",
+      nombre: "Paneles Solares Curvos Monocristalinos",
+      descripcion: "Celdas monocristalinas (23.8% efic.) adaptadas a la curvatura del fuselaje.",
+      material: "Silicio Monocristalino Curvo",
+      masa: 11, deltaCd: -0.008, deltaAf: 0.01, potenciaSolar: 950, capacidadBat: 0,
+      useSolarTex: true,
+      archivos: [
+        { file: "20_paneles_solares_silicio.glb", color: "#0a192f", metallic: 0.65, roughness: 0.12 },
+        { file: "20_paneles_solares_busbars.glb", color: "#e2e8f0", metallic: 0.95, roughness: 0.15 }
+      ]
+    },
+    {
+      label: "Perovskita Tandem 1220 W (Alta Efic.)",
+      nombre: "Paneles Perovskita Tandem (1220 W)",
+      descripcion: "Doble unión silicio-perovskita (29.5% eficiencia) de máxima captación fotovoltaica.",
+      material: "Silicio + Perovskita Encapsulada",
+      masa: 12.8, deltaCd: -0.005, deltaAf: 0.01, potenciaSolar: 1220, capacidadBat: 0,
+      useSolarTex: true,
+      archivos: [{ file: "20b_paneles_perovskita.glb", color: "#1e1b4b", metallic: 0.78, roughness: 0.10 }]
+    },
+    {
+      label: "Flexible Ultraligero 780 W (-4.5 kg)",
+      nombre: "Paneles Solares Flexibles Ultraligeros",
+      descripcion: "Lámina fotovoltaica ultra delgada que reduce peso y mejora el flujo laminar.",
+      material: "Película Delgada ETFE Flexible",
+      masa: 6.5, deltaCd: -0.013, deltaAf: 0.0, potenciaSolar: 780, capacidadBat: 0,
+      useSolarTex: true,
+      archivos: [{ file: "20c_paneles_ultraligeros.glb", color: "#0f172a", metallic: 0.58, roughness: 0.16 }]
+    }
+  ],
+  21: [
+    {
+      label: "Perfil NACA Balanceado",
+      nombre: "Alerón Trasero Perfil NACA",
+      descripcion: "Ala trasera con soportes cuello de cisne para equilibrio entre agarre y arrastre.",
+      material: "Compuesto de Carbono 3K",
+      masa: 3.5, deltaCd: 0.022, deltaAf: 0.03, potenciaSolar: 0, capacidadBat: 0,
+      useCarbonTex: true,
+      archivos: [{ file: "21_aleron_trasero_naca.glb", color: "#1e293b", metallic: 0.55, roughness: 0.25 }]
+    },
+    {
+      label: "Drag-Zero Baja Resistencia",
+      nombre: "Alerón Drag-Zero Baja Resistencia",
+      descripcion: "Perfil plano minimalista que recorta drásticamente el arrastre aerodinámico.",
+      material: "Carbono Ultraligero UD",
+      masa: 2.1, deltaCd: 0.006, deltaAf: 0.01, potenciaSolar: 0, capacidadBat: 0,
+      useCarbonTex: true,
+      archivos: [{ file: "21b_aleron_bajo_drag.glb", color: "#0ea5e9", metallic: 0.72, roughness: 0.20 }]
+    },
+    {
+      label: "Doble Plano GT Alta Carga",
+      nombre: "Alerón Doble Plano GT Alta Carga",
+      descripcion: "Biplano aerodinámico de competición con endplates largos para curvas rápidas.",
+      material: "Fibra de Carbono Prepreg + Titanio",
+      masa: 5.2, deltaCd: 0.038, deltaAf: 0.05, potenciaSolar: 0, capacidadBat: 0,
+      useCarbonTex: true,
+      archivos: [{ file: "21c_aleron_doble_gt.glb", color: "#dc2626", metallic: 0.68, roughness: 0.22 }]
+    }
+  ],
+  22: [
+    {
+      label: "Venturi Estándar 3K",
+      nombre: "Difusor Venturi Inferior",
+      descripcion: "Canalizadores traseros que aceleran el flujo bajo el piso plano.",
+      material: "Fibra de Carbono 3K",
+      masa: 3.0, deltaCd: -0.008, deltaAf: 0.01, potenciaSolar: 0, capacidadBat: 0,
+      useCarbonTex: true,
+      archivos: [{ file: "22_difusor_venturi.glb", color: "#1e293b", metallic: 0.55, roughness: 0.28 }]
+    },
+    {
+      label: "Venturi Racing 6 Aletas",
+      nombre: "Difusor Racing 6 Aletas Venturi",
+      descripcion: "Extracción agresiva de baja presión con 6 canales profundos de efecto suelo.",
+      material: "Carbono Autoclave + Kevlar",
+      masa: 4.1, deltaCd: -0.018, deltaAf: 0.01, potenciaSolar: 0, capacidadBat: 0,
+      useCarbonTex: true,
+      archivos: [{ file: "22b_difusor_racing_6aletas.glb", color: "#f97316", metallic: 0.65, roughness: 0.24 }]
+    },
+    {
+      label: "Minimalista Ultraligero",
+      nombre: "Difusor Minimalista Ultraligero",
+      descripcion: "Diseño simplificado de bajo peso ideal para configuración Eco-Maratón.",
+      material: "Compuesto Polímero-Carbono",
+      masa: 1.8, deltaCd: -0.003, deltaAf: 0.0, potenciaSolar: 0, capacidadBat: 0,
+      archivos: [{ file: "22c_difusor_minimalista.glb", color: "#475569", metallic: 0.70, roughness: 0.30 }]
+    }
+  ],
+  25: [
+    {
+      label: "FOC Trifásico Estándar (98.5%)",
+      nombre: "Inversor Trifásico de Potencia HV",
+      descripcion: "Controlador sinusoidal FOC balanceado con etapas MOSFET SiC.",
+      material: "Aluminio Disipador + SiC",
+      masa: 4.8, deltaCd: 0.0, deltaAf: 0.0, potenciaSolar: 0, capacidadBat: 0,
+      inverterEfficiency: 0.96,
+      archivos: [{ file: "25_inversor_trifasico_hv.glb", color: "#f97316", metallic: 0.84, roughness: 0.24 }]
+    },
+    {
+      label: "SiC Ultracompacto Racing (99.1%)",
+      nombre: "Inversor SiC Ultracompacto Racing",
+      descripcion: "Módulo de carburo de silicio de ultra baja pérdida y peso reducido.",
+      material: "Aluminio Aeroespacial + SiC Gen4",
+      masa: 3.1, deltaCd: 0.0, deltaAf: 0.0, potenciaSolar: 0, capacidadBat: 0,
+      inverterEfficiency: 0.99,
+      archivos: [{ file: "25b_inversor_sic_racing.glb", color: "#06b6d4", metallic: 0.88, roughness: 0.20 }]
+    },
+    {
+      label: "Dual-Channel Redundante",
+      nombre: "Inversor Dual-Channel Redundante",
+      descripcion: "Doble etapa de potencia con redundancia térmica para clima extremo.",
+      material: "Aluminio Fundido + Cobre",
+      masa: 6.2, deltaCd: 0.0, deltaAf: 0.0, potenciaSolar: 0, capacidadBat: 0,
+      inverterEfficiency: 0.975,
+      archivos: [{ file: "25c_inversor_dual_pro.glb", color: "#eab308", metallic: 0.86, roughness: 0.22 }]
+    }
+  ],
+  26: [
+    {
+      label: "Radiador Líquido Estándar",
+      nombre: "Radiador y Bomba Refrigeración Líquida",
+      descripcion: "Intercambiador de aluminio y bomba brushless para control térmico estable.",
+      material: "Aluminio Soldado + Silicona",
+      masa: 3.4, deltaCd: 0.003, deltaAf: 0.0, potenciaSolar: 0, capacidadBat: 0,
+      motorThermalResistance: 0.42,
+      archivos: [{ file: "26_refrigeracion_liquida.glb", color: "#38bdf8", metallic: 0.85, roughness: 0.25 }]
+    },
+    {
+      label: "Doble Núcleo Turbofan (Máx. Frío)",
+      nombre: "Radiador Doble Núcleo Turbofan",
+      descripcion: "Doble ventilador forzado que mantiene el motor frío incluso en modo Racing.",
+      material: "Aluminio Doble Paso + Ventiladores",
+      masa: 4.9, deltaCd: 0.005, deltaAf: 0.0, potenciaSolar: 0, capacidadBat: 0,
+      motorThermalResistance: 0.26,
+      archivos: [{ file: "26b_refrigeracion_doble_nucleo.glb", color: "#0284c7", metallic: 0.88, roughness: 0.20 }]
+    },
+    {
+      label: "Disipador Pasivo Aero-Fin (Ligero)",
+      nombre: "Disipador Pasivo Aero-Fin Ultraligero",
+      descripcion: "Sin bomba ni líquido: disipación pasiva por flujo de aire (-1.5 kg).",
+      material: "Aluminio Extruido Aleteado",
+      masa: 1.9, deltaCd: 0.001, deltaAf: 0.0, potenciaSolar: 0, capacidadBat: 0,
+      motorThermalResistance: 0.62,
+      archivos: [{ file: "26c_refrigeracion_pasiva.glb", color: "#94a3b8", metallic: 0.90, roughness: 0.22 }]
+    }
+  ],
+  27: [
+    {
+      label: "Acero Ventilado Estándar",
+      nombre: "Frenos de Disco y Calipers Delanteros",
+      descripcion: "Discos ventilados ultraligeros con pinzas radiales de doble pistón.",
+      material: "Acero Inoxidable + Aluminio",
+      masa: 4.2, deltaCd: 0.002, deltaAf: 0.0, potenciaSolar: 0, capacidadBat: 0,
+      archivos: [{ file: "27_frenos_disco_delanteros.glb", color: "#cbd5e1", metallic: 0.90, roughness: 0.22 }]
+    },
+    {
+      label: "Carbocerámicos Pro (-1.8 kg)",
+      nombre: "Frenos Carbocerámicos Delanteros Pro",
+      descripcion: "Discos carbono-cerámicos con pinzas doradas de alta disipación térmica.",
+      material: "Matriz Carbocerámica + Titanio",
+      masa: 2.4, deltaCd: 0.001, deltaAf: 0.0, potenciaSolar: 0, capacidadBat: 0,
+      archivos: [{ file: "27b_frenos_del_carboceramicos.glb", color: "#facc15", metallic: 0.85, roughness: 0.20 }]
+    }
+  ],
+  28: [
+    {
+      label: "Acero Regenerativo Estándar",
+      nombre: "Frenos de Disco y Calipers Traseros",
+      descripcion: "Discos traseros acoplados al sistema de frenado regenerativo BLDC.",
+      material: "Acero Inoxidable + Aluminio",
+      masa: 4.0, deltaCd: 0.002, deltaAf: 0.0, potenciaSolar: 0, capacidadBat: 0,
+      archivos: [{ file: "28_frenos_disco_traseros.glb", color: "#94a3b8", metallic: 0.90, roughness: 0.22 }]
+    },
+    {
+      label: "Carbocerámicos Perforados (-1.8 kg)",
+      nombre: "Frenos Carbocerámicos Traseros Pro",
+      descripcion: "Menor inercia rotacional trasera y resistencia total al fading.",
+      material: "Matriz Carbocerámica + Aluminio",
+      masa: 2.2, deltaCd: 0.001, deltaAf: 0.0, potenciaSolar: 0, capacidadBat: 0,
+      archivos: [{ file: "28b_frenos_tras_carboceramicos.glb", color: "#facc15", metallic: 0.85, roughness: 0.20 }]
+    }
+  ],
+  34: [
+    {
+      label: "Maxeon Estándar (+120 W)",
+      nombre: "Arreglo Solar Auxiliar de Nariz",
+      descripcion: "Módulo fotovoltaico frontal encapsulado en ETFE antirreflejante.",
+      material: "Celdas SunPower Maxeon Gen III",
+      masa: 1.8, deltaCd: -0.002, deltaAf: 0.0, potenciaSolar: 120, capacidadBat: 0,
+      useSolarTex: true,
+      archivos: [{ file: "34_panel_solar_nariz_aux.glb", color: "#0f172a", metallic: 0.70, roughness: 0.14 }]
+    },
+    {
+      label: "GaAs Aeroespacial (+190 W)",
+      nombre: "Panel Solar Nariz GaAs Triple Unión",
+      descripcion: "Arseniuro de Galio de grado satelital (33% efic.) con +70 W adicionales.",
+      material: "GaAs Triple Unión Aeroespacial",
+      masa: 1.5, deltaCd: -0.003, deltaAf: 0.0, potenciaSolar: 190, capacidadBat: 0,
+      useSolarTex: true,
+      archivos: [{ file: "34b_panel_nariz_gaas.glb", color: "#312e81", metallic: 0.82, roughness: 0.10 }]
+    }
+  ],
+  35: [
+    {
+      label: "Monocristalino (+95 W)",
+      nombre: "Panel Solar Integrado en Alerón",
+      descripcion: "Celdas fotovoltaicas laminadas sobre el extrados del ala trasera.",
+      material: "Silicio Monocristalino Ultrafino",
+      masa: 1.4, deltaCd: 0.001, deltaAf: 0.0, potenciaSolar: 95, capacidadBat: 0,
+      useSolarTex: true,
+      archivos: [{ file: "35_panel_solar_aleron.glb", color: "#0f172a", metallic: 0.70, roughness: 0.14 }]
+    },
+    {
+      label: "GaAs Alta Densidad (+155 W)",
+      nombre: "Panel Solar Alerón GaAs Alta Densidad",
+      descripcion: "Mayor superficie activa con celdas de triple unión grado espacial.",
+      material: "GaAs Triple Unión + ETFE",
+      masa: 1.2, deltaCd: 0.001, deltaAf: 0.0, potenciaSolar: 155, capacidadBat: 0,
+      useSolarTex: true,
+      archivos: [{ file: "35b_panel_aleron_gaas.glb", color: "#312e81", metallic: 0.82, roughness: 0.10 }]
+    }
+  ]
+};
+
+// Variantes para las 4 ruedas (Slick Rin Dorado, Aero-Disc Carbono, Racing Rin Rojo)
+[
+  { id: 14, base: "14_rueda_del_izq", aero: "14b_rueda_fl_aerodisc.glb", titulo: "Rueda Delantera Izquierda", masaBase: 7 },
+  { id: 15, base: "15_rueda_del_der", aero: "15b_rueda_fr_aerodisc.glb", titulo: "Rueda Delantera Derecha", masaBase: 7 },
+  { id: 16, base: "16_rueda_tras_izq", aero: "16b_rueda_rl_aerodisc.glb", titulo: "Rueda Trasera Izquierda", masaBase: 8 },
+  { id: 17, base: "17_rueda_tras_der", aero: "17b_rueda_rr_aerodisc.glb", titulo: "Rueda Trasera Derecha", masaBase: 8 }
+].forEach((w) => {
+  PIEZAS_VARIANTES[w.id] = [
+    {
+      label: "Slick Solar Rin Dorado UPV",
+      nombre: w.titulo + " (Rin Dorado)",
+      descripcion: "Neumático slick de baja rodadura con rin dorado UPV de 7 radios.",
+      material: "Caucho Solar + Rin Aleación Dorada",
+      masa: w.masaBase, deltaCd: 0.012, deltaAf: 0.04, potenciaSolar: 0, capacidadBat: 0,
+      archivos: [
+        { file: `${w.base}_caucho.glb`, color: "#141619", metallic: 0.08, roughness: 0.78 },
+        { file: `${w.base}_rin.glb`,    color: "#d4af37", metallic: 0.92, roughness: 0.20 }
+      ]
+    },
+    {
+      label: "Aero-Disc Carbono (-0.008 Cd)",
+      nombre: w.titulo + " (Aero-Disc Carbono)",
+      descripcion: "Tapa aerodinámica cerrada de carbono que elimina turbulencia en los radios.",
+      material: "Caucho Baja Rodadura + Tapa Carbono",
+      masa: w.masaBase - 0.7, deltaCd: 0.004, deltaAf: 0.03, potenciaSolar: 0, capacidadBat: 0,
+      archivos: [
+        { file: `${w.base}_caucho.glb`, color: "#111317", metallic: 0.08, roughness: 0.76 },
+        { file: `${w.base}_rin.glb`,    color: "#1e293b", metallic: 0.80, roughness: 0.25 },
+        { file: w.aero,                 color: "#0f172a", metallic: 0.65, roughness: 0.22 }
+      ]
+    },
+    {
+      label: "Racing Grip Pro (Rin Rojo)",
+      nombre: w.titulo + " (Racing Grip Pro)",
+      descripcion: "Compuesto blando de máximo agarre lateral con rin forjado rojo anodizado.",
+      material: "Caucho Racing + Aluminio Forjado",
+      masa: w.masaBase + 0.5, deltaCd: 0.014, deltaAf: 0.04, potenciaSolar: 0, capacidadBat: 0,
+      archivos: [
+        { file: `${w.base}_caucho.glb`, color: "#0a0a0c", metallic: 0.05, roughness: 0.85 },
+        { file: `${w.base}_rin.glb`,    color: "#dc2626", metallic: 0.90, roughness: 0.18 }
+      ]
+    }
+  ];
+});
+
 function mostrarToast(msg) {
   const el = document.getElementById("toast-alerta");
   if (!el) return;
@@ -1471,7 +1808,7 @@ const createScene = async function () {
       });
     }
 
-    piezaPivot.position.copyFrom(cfg.posMesa);
+    piezaPivot.position.copyFrom(getMesaLocalPos(cfg));
 
     if (selectPiezaUI) {
       const opt = document.createElement("option");
@@ -1509,11 +1846,12 @@ const createScene = async function () {
       wheelSpinNode,
       meshes: meshesPieza,
       li,
+      variantIndex: 0,
       montada: false,
       desprendida: false,
       velFisica: Vector3.Zero(),
       rotFisica: Vector3.Zero(),
-      targetPos: cfg.posMesa.clone()
+      targetPos: getMesaLocalPos(cfg)
     });
   }
 
@@ -1577,7 +1915,7 @@ const createScene = async function () {
     forwardAxis: "x",
     wheelbase: 2.70,
     trackWidth: 1.56,
-    wheelRadius: 0.28,
+    wheelRadius: 0.28 * CAR_SCALE,
     baseCd: 0.145,
     baseFrontalArea: 0.42,
     position: new Vector3(GARAGE_X, 0.06, GARAGE_Z)
@@ -1620,6 +1958,20 @@ const createScene = async function () {
     const potSolarTotal = intactas.reduce((acc, p) => acc + (p.cfg.potenciaSolar || 0), 0);
     const pBat = intactas.find((p) => p.cfg.id === 12);
     const pBatAux = intactas.find((p) => p.cfg.id === 29);
+
+    const pMotor = intactas.find((p) => p.cfg.id === 11);
+    const pInv = intactas.find((p) => p.cfg.id === 25);
+    const pCool = intactas.find((p) => p.cfg.id === 26);
+    if (pMotor) {
+      physics.maxTorque = pMotor.cfg.maxTorque || 82.0;
+      physics.maxMotorPower = pMotor.cfg.maxMotorPower || 4000.0;
+    }
+    if (pInv && pInv.cfg.inverterEfficiency) {
+      physics.inverterEfficiency = pInv.cfg.inverterEfficiency;
+    }
+    if (pCool && pCool.cfg.motorThermalResistance) {
+      physics.motorThermalResistance = pCool.cfg.motorThermalResistance;
+    }
 
     physics.setVehicleSpecs({
       mass: masaTotal,
@@ -1769,7 +2121,7 @@ const createScene = async function () {
             if (sigNoMontada !== -1) seleccionarPieza(sigNoMontada, false);
           } else {
             // Si solo hizo clic sin arrastrar o la soltó fuera de su lugar, regresa a su mesa y permanece seleccionada
-            item.targetPos = item.cfg.posMesa.clone();
+            item.targetPos = getMesaLocalPos(item.cfg);
             if (distClick < 8) {
               mostrarToast(`🎯 [${item.cfg.code}] ${item.cfg.nombre} seleccionada. Mantén clic y arrástrala hasta su silueta en el chasis.`);
             } else {
@@ -2017,7 +2369,7 @@ const createScene = async function () {
         p.li.classList.add("montada");
         p.li.querySelector(".estado-dot").textContent = "Montada ✓";
       } else {
-        p.pivot.position.copyFrom(p.cfg.posMesa);
+        p.pivot.position.copyFrom(getMesaLocalPos(p.cfg));
         p.targetPos.copyFrom(p.cfg.posMesa);
         p.li.classList.remove("danada", "montada");
         p.li.querySelector(".estado-dot").textContent = "En mesa";
@@ -2094,7 +2446,7 @@ const createScene = async function () {
     piezasEstado.forEach((p) => {
       if (p.desprendida) return;
       if (!p.montada) {
-        p.targetPos = p.cfg.posMesa.clone();
+        p.targetPos = getMesaLocalPos(p.cfg);
       } else if (vistaExplosion) {
         p.targetPos = p.cfg.offsetExplosion.clone();
       } else {
@@ -2356,7 +2708,7 @@ const createScene = async function () {
   });
 
   function detectarColisionConObjetos(nx, nz) {
-    const r = 1.22;
+    const r = 1.22 * CAR_SCALE;
 
     if (!portonAbierto && Math.abs(nx - 10.9) < r + 0.2 && Math.abs(nz) < 9.2) {
       return { choco: true, objeto: "Portón Cerrado del Garaje [G]" };
@@ -2574,6 +2926,292 @@ const createScene = async function () {
 };
 
 createScene().then((scene) => {
+
+  // =========================================================================
+  // CAMBIO DINÁMICO DE VARIANTES DE PIEZA (MISMA FUNCIÓN, DISTINTAS SPECS)
+  // =========================================================================
+  async function cambiarVariantePieza(piezaIdx, varIdx) {
+    const item = piezasEstado[piezaIdx];
+    if (!item) return;
+    const listaVar = PIEZAS_VARIANTES[item.cfg.id];
+    if (!listaVar || !listaVar[varIdx]) return;
+    const v = listaVar[varIdx];
+
+    // Limpiar mallas y fantasmas previos del slot
+    item.meshes.forEach((m) => { try { m.dispose(); } catch {} });
+    item.ghostMeshes.forEach((gm) => { try { gm.dispose(); } catch {} });
+    item.pivot.getChildren().forEach((c) => { try { c.dispose(); } catch {} });
+    item.ghost.getChildren().forEach((c) => { try { c.dispose(); } catch {} });
+
+    const prevPos = item.pivot.position.clone();
+    item.pivot.position.set(0, 0, 0);
+
+    // Actualizar metadatos y especificaciones de ingeniería del slot
+    item.variantIndex = varIdx;
+    item.cfg.nombre = v.nombre;
+    item.cfg.descripcion = v.descripcion;
+    item.cfg.material = v.material;
+    item.cfg.masa = v.masa;
+    item.cfg.deltaCd = v.deltaCd;
+    item.cfg.deltaAf = v.deltaAf;
+    item.cfg.potenciaSolar = v.potenciaSolar;
+    item.cfg.capacidadBat = v.capacidadBat;
+    item.cfg.archivos = v.archivos;
+    if (v.maxTorque !== undefined) item.cfg.maxTorque = v.maxTorque;
+    if (v.maxMotorPower !== undefined) item.cfg.maxMotorPower = v.maxMotorPower;
+    if (v.inverterEfficiency !== undefined) item.cfg.inverterEfficiency = v.inverterEfficiency;
+    if (v.motorThermalResistance !== undefined) item.cfg.motorThermalResistance = v.motorThermalResistance;
+
+    const newMeshes = [];
+    const newGhosts = [];
+    const rootNodes = [];
+
+    for (let s = 0; s < v.archivos.length; s++) {
+      const sub = v.archivos[s];
+      const result = await SceneLoader.ImportMeshAsync("", "./modelos/", sub.file, scene);
+      const mat = new PBRMaterial(`mat_v_${item.cfg.id}_${varIdx}_${s}_${Date.now()}`, scene);
+      mat.albedoColor = Color3.FromHexString(sub.color);
+      mat.metallic = sub.metallic;
+      mat.roughness = sub.roughness;
+      if (sub.alpha) mat.alpha = sub.alpha;
+      mat.backFaceCulling = false;
+
+      if (v.useCarbonTex) {
+        mat.albedoTexture = pbrLibrary.textures.carbon;
+        mat.albedoColor = Color3.FromHexString(sub.color);
+        mat.clearCoat.isEnabled = true;
+        mat.clearCoat.intensity = 0.55;
+      } else if (v.useSolarTex && s === 0) {
+        mat.albedoTexture = pbrLibrary.textures.solar;
+        mat.albedoColor = Color3.FromHexString(sub.color);
+        mat.emissiveColor = Color3.FromHexString(sub.color).scale(0.18);
+        mat.clearCoat.isEnabled = true;
+        mat.clearCoat.intensity = 0.95;
+      }
+
+      result.meshes.forEach((m) => {
+        if (!m.parent) {
+          m.parent = item.pivot;
+          rootNodes.push(m);
+        }
+        if (m.getTotalVertices && m.getTotalVertices() > 0) {
+          m.material = mat;
+          m.isPickable = true;
+          m.metadata = { piezaIndex: piezaIdx };
+          newMeshes.push(m);
+          shadowGen.addShadowCaster(m);
+
+          const ghostClone = m.clone(`ghostMesh_v_${item.cfg.id}_${varIdx}_${s}`);
+          if (m.parent && m.parent !== item.pivot) {
+            const ghostSubRoot = new TransformNode(`ghostRoot_v_${item.cfg.id}_${varIdx}_${s}`, scene);
+            ghostSubRoot.parent = item.ghost;
+            ghostSubRoot.scaling.copyFrom(m.parent.scaling);
+            if (m.parent.rotationQuaternion) ghostSubRoot.rotationQuaternion = m.parent.rotationQuaternion.clone();
+            ghostClone.parent = ghostSubRoot;
+          } else {
+            ghostClone.parent = item.ghost;
+          }
+          ghostClone.material = matHolograma;
+          ghostClone.isPickable = false;
+          newGhosts.push(ghostClone);
+        }
+      });
+    }
+
+    // Recalcular centro local de montaje
+    let mountCenterLocal = Vector3.Zero();
+    if (newMeshes.length > 0) {
+      let minV = new Vector3(Infinity, Infinity, Infinity);
+      let maxV = new Vector3(-Infinity, -Infinity, -Infinity);
+      newMeshes.forEach((m) => {
+        m.computeWorldMatrix(true);
+        const bb = m.getBoundingInfo().boundingBox;
+        const locMin = Vector3.TransformCoordinates(bb.minimumWorld, Matrix.Invert(autoRaiz.getWorldMatrix()));
+        const locMax = Vector3.TransformCoordinates(bb.maximumWorld, Matrix.Invert(autoRaiz.getWorldMatrix()));
+        minV = Vector3.Minimize(minV, locMin);
+        maxV = Vector3.Maximize(maxV, locMax);
+      });
+      mountCenterLocal = minV.add(maxV).scale(0.5);
+    }
+
+    let wheelSteerNode = null;
+    let wheelSpinNode = null;
+    if (item.cfg.ruedaPos && newMeshes.length > 0) {
+      const refMesh = newMeshes[0];
+      refMesh.computeWorldMatrix(true);
+      const hubCenter = Vector3.TransformCoordinates(
+        refMesh.getBoundingInfo().boundingBox.centerWorld,
+        Matrix.Invert(autoRaiz.getWorldMatrix())
+      );
+      wheelSteerNode = new TransformNode("wheelSteer_v_" + item.cfg.id, scene);
+      wheelSteerNode.parent = item.pivot;
+      wheelSteerNode.position.copyFrom(hubCenter);
+
+      wheelSpinNode = new TransformNode("wheelSpin_v_" + item.cfg.id, scene);
+      wheelSpinNode.parent = wheelSteerNode;
+
+      const wheelOffsetNode = new TransformNode("wheelOffset_v_" + item.cfg.id, scene);
+      wheelOffsetNode.parent = wheelSpinNode;
+      wheelOffsetNode.position.copyFrom(hubCenter.scale(-1));
+
+      rootNodes.forEach((rn) => { rn.parent = wheelOffsetNode; });
+    }
+
+    item.meshes = newMeshes;
+    item.ghostMeshes = newGhosts;
+    item.mountCenterLocal = mountCenterLocal;
+    item.wheelSteerNode = wheelSteerNode;
+    item.wheelSpinNode = wheelSpinNode;
+    item.pivot.position.copyFrom(prevPos);
+
+    // Actualizar texto en lista y selector
+    const spanNombre = item.li.querySelector(".pieza-left span:last-child");
+    if (spanNombre) spanNombre.textContent = item.cfg.nombre;
+    if (selectPiezaUI && selectPiezaUI.options[piezaIdx]) {
+      selectPiezaUI.options[piezaIdx].textContent = `[${item.cfg.code}] ${item.cfg.nombre}`;
+    }
+
+    syncPhysicsFromAssembledParts();
+    actualizarProgresoYUI(item);
+    seleccionarPieza(piezaIdx, false);
+    mostrarToast(`🔧 Variante aplicada: ${v.nombre} (${v.masa} kg)`);
+  }
+
+  // =========================================================================
+  // MENÚ CATÁLOGO DE PIEZAS Y VARIANTES
+  // =========================================================================
+  let catalogoFiltroActivo = "variantes";
+  const modalCatalogo = document.getElementById("modal-catalogo-piezas");
+  const catalogoGrid = document.getElementById("catalogo-grid");
+
+  function getGrupoCatalogo(idx) {
+    if (idx < 12) return "chasis";
+    if (idx < 27) return "motriz";
+    return "aero";
+  }
+
+  function renderCatalogoModal() {
+    if (!catalogoGrid) return;
+    catalogoGrid.innerHTML = "";
+
+    piezasEstado.forEach((item, idx) => {
+      const vars = PIEZAS_VARIANTES[item.cfg.id];
+      const tieneVars = !!(vars && vars.length > 1);
+      const grupo = getGrupoCatalogo(idx);
+
+      if (catalogoFiltroActivo === "variantes" && !tieneVars) return;
+      if (catalogoFiltroActivo !== "todas" && catalogoFiltroActivo !== "variantes" && grupo !== catalogoFiltroActivo) return;
+
+      const card = document.createElement("div");
+      card.className = "cat-card" + (item.montada && !item.desprendida ? " montada" : "");
+
+      const specsChips = [
+        `<span class="cat-spec-chip">⚖️ ${item.cfg.masa} kg</span>`,
+        `<span class="cat-spec-chip">🌬️ ΔCd ${item.cfg.deltaCd >= 0 ? "+" : ""}${item.cfg.deltaCd}</span>`
+      ];
+      if (item.cfg.potenciaSolar) specsChips.push(`<span class="cat-spec-chip">☀️ +${item.cfg.potenciaSolar} W</span>`);
+      if (item.cfg.capacidadBat) specsChips.push(`<span class="cat-spec-chip">🔋 ${item.cfg.capacidadBat} kWh</span>`);
+      if (item.cfg.maxTorque) specsChips.push(`<span class="cat-spec-chip">⚡ ${item.cfg.maxTorque} N·m</span>`);
+
+      card.innerHTML = `
+        <div class="cat-card-top">
+          <span class="cat-card-code">#${item.cfg.code}</span>
+          <span class="cat-card-status ${item.montada && !item.desprendida ? "ok" : ""}">
+            ${item.montada && !item.desprendida ? "✓ Montada" : "En mesa"}
+          </span>
+        </div>
+        <div class="cat-card-title">${item.cfg.nombre}</div>
+        <div class="cat-card-desc">${item.cfg.descripcion}</div>
+        <div class="cat-specs-row">${specsChips.join("")}</div>
+      `;
+
+      if (tieneVars) {
+        const pillsWrap = document.createElement("div");
+        pillsWrap.className = "variant-pills";
+        vars.forEach((v, vIdx) => {
+          const btnV = document.createElement("button");
+          btnV.type = "button";
+          btnV.className = "variant-pill" + (item.variantIndex === vIdx ? " active" : "");
+          const extra = v.potenciaSolar ? ` • ${v.potenciaSolar}W` : (v.capacidadBat ? ` • ${v.capacidadBat}kWh` : (v.maxTorque ? ` • ${v.maxTorque}N·m` : ""));
+          btnV.textContent = `${item.variantIndex === vIdx ? "● " : "○ "}${v.label} (${v.masa} kg${extra})`;
+          btnV.addEventListener("click", async () => {
+            btnV.disabled = true;
+            await cambiarVariantePieza(idx, vIdx);
+            renderCatalogoModal();
+          });
+          pillsWrap.appendChild(btnV);
+        });
+        card.appendChild(pillsWrap);
+      }
+
+      const btnSel = document.createElement("button");
+      btnSel.type = "button";
+      btnSel.className = "cat-select-btn";
+      btnSel.textContent = item.montada && !item.desprendida
+        ? "Seleccionar pieza montada"
+        : "🎯 Escoger para arrastrar y montar";
+      btnSel.addEventListener("click", () => {
+        seleccionarPieza(idx, true);
+        if (modalCatalogo) modalCatalogo.classList.add("hidden");
+      });
+      card.appendChild(btnSel);
+      catalogoGrid.appendChild(card);
+    });
+  }
+
+  function abrirCatalogoModal() {
+    if (!modalCatalogo) return;
+    renderCatalogoModal();
+    modalCatalogo.classList.remove("hidden");
+  }
+
+  document.getElementById("btn-abrir-catalogo")?.addEventListener("click", abrirCatalogoModal);
+  document.getElementById("btn-abrir-catalogo-panel")?.addEventListener("click", abrirCatalogoModal);
+  document.getElementById("btn-cerrar-catalogo")?.addEventListener("click", () => {
+    modalCatalogo?.classList.add("hidden");
+  });
+  modalCatalogo?.addEventListener("click", (e) => {
+    if (e.target === modalCatalogo) modalCatalogo.classList.add("hidden");
+  });
+  document.querySelectorAll("#catalogo-tabs .cat-tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll("#catalogo-tabs .cat-tab").forEach((t) => t.classList.remove("active"));
+      tab.classList.add("active");
+      catalogoFiltroActivo = tab.getAttribute("data-cat") || "variantes";
+      renderCatalogoModal();
+    });
+  });
+
+  // =========================================================================
+  // MINIMIZAR / RESTAURAR RECUADROS HUD
+  // =========================================================================
+  function toggleMinimizarPanel(targetId, forceState = null) {
+    const el = document.getElementById(targetId);
+    if (!el) return;
+    const nextMin = forceState !== null ? forceState : !el.classList.contains("minimized");
+    el.classList.toggle("minimized", nextMin);
+    const btn = document.querySelector(`.panel-min-btn[data-min-target="${targetId}"]`);
+    if (btn) btn.textContent = nextMin ? "+" : "−";
+  }
+
+  document.querySelectorAll(".panel-min-btn").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const targetId = btn.getAttribute("data-min-target");
+      if (targetId) toggleMinimizarPanel(targetId);
+    });
+  });
+
+  let todosMinimizados = false;
+  document.getElementById("btn-min-all")?.addEventListener("click", () => {
+    todosMinimizados = !todosMinimizados;
+    ["panel-piezas", "ficha-tecnica", "panel-telemetria", "barra-inferior"].forEach((id) => {
+      toggleMinimizarPanel(id, todosMinimizados);
+    });
+    const btnAll = document.getElementById("btn-min-all");
+    if (btnAll) btnAll.textContent = todosMinimizados ? "👁️ Mostrar UI" : "👁️ UI";
+  });
+
   engine.runRenderLoop(() => {
     scene.render();
   });

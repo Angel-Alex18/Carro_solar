@@ -445,3 +445,290 @@ kbd {
 .drag-snap-hud.hidden {
   display: none;
 }
+
+/* =========================================================================
+   BOTONES DE MINIMIZAR RECUADROS Y MENÚ CATÁLOGO DE PIEZAS
+   ========================================================================= */
+.panel-top-row, .telem-right-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.panel-min-btn {
+  background: rgba(15, 23, 42, 0.85);
+  color: #e2e8f0;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  border-radius: 6px;
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.16s ease;
+  margin-left: auto;
+}
+.panel-min-btn:hover {
+  background: #0284c7;
+  color: #fff;
+  border-color: #38bdf8;
+}
+
+/* Estados minimizados */
+#panel-piezas.minimized {
+  height: auto !important;
+  max-height: none !important;
+  padding-bottom: 10px !important;
+}
+#panel-piezas.minimized #app-subtitle,
+#panel-piezas.minimized #selector-pieza-box,
+#panel-piezas.minimized .progress-wrap,
+#panel-piezas.minimized #lista-piezas,
+#panel-piezas.minimized .acciones-rapidas {
+  display: none !important;
+}
+
+#ficha-tecnica.minimized #ficha-descripcion,
+#ficha-tecnica.minimized #ficha-datos,
+#ficha-tecnica.minimized #panel-integridad {
+  display: none !important;
+}
+
+#panel-telemetria.minimized #rpm-leds,
+#panel-telemetria.minimized .telem-grid,
+#panel-telemetria.minimized .g-meter-box {
+  display: none !important;
+}
+
+#steam-top-bar.minimized .steam-phases-nav,
+#steam-top-bar.minimized .top-right-actions > :not(.panel-min-btn):not(#btn-min-all):not(#btn-abrir-catalogo) {
+  display: none !important;
+}
+#steam-top-bar.minimized {
+  width: auto !important;
+  left: auto !important;
+  right: 14px !important;
+}
+
+#barra-inferior.minimized .controles-grid > :not(.panel-min-btn) {
+  display: none !important;
+}
+#barra-inferior.minimized {
+  padding: 5px 8px !important;
+  width: auto !important;
+}
+
+.catalog-btn {
+  background: rgba(250, 204, 21, 0.22) !important;
+  color: #fef08a !important;
+  border-color: rgba(250, 204, 21, 0.55) !important;
+}
+.catalog-btn:hover {
+  background: rgba(250, 204, 21, 0.42) !important;
+  color: #fff !important;
+}
+
+.btn-catalogo-inline {
+  margin-top: 7px;
+  width: 100%;
+  background: linear-gradient(135deg, #0284c7, #0ea5e9);
+  color: #fff;
+  border: 1px solid rgba(186, 230, 253, 0.45);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+.btn-catalogo-inline:hover {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+}
+
+/* Modal Catálogo */
+.catalogo-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 9, 20, 0.78);
+  backdrop-filter: blur(6px);
+  z-index: 9500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+.catalogo-overlay.hidden {
+  display: none !important;
+}
+.catalogo-modal {
+  width: 980px;
+  max-width: 96vw;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px;
+  overflow: hidden;
+}
+.catalogo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.catalogo-header h2 {
+  font-size: 18px;
+  color: #facc15;
+  margin-bottom: 4px;
+}
+.catalogo-header p {
+  font-size: 12.5px;
+  color: #cbd5e1;
+}
+.catalogo-close {
+  background: rgba(239, 68, 68, 0.22);
+  color: #fecaca;
+  border: 1px solid rgba(239, 68, 68, 0.55);
+  border-radius: 8px;
+  width: 32px;
+  height: 32px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.catalogo-close:hover {
+  background: #ef4444;
+  color: #fff;
+}
+.catalogo-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.cat-tab {
+  background: rgba(15, 23, 42, 0.85);
+  color: #cbd5e1;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 999px;
+  padding: 6px 13px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cat-tab.active {
+  background: #0284c7;
+  color: #fff;
+  border-color: #38bdf8;
+}
+.catalogo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.cat-card {
+  background: rgba(12, 24, 44, 0.92);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cat-card.montada {
+  border-color: rgba(74, 222, 128, 0.55);
+}
+.cat-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+.cat-card-code {
+  font-size: 11px;
+  font-weight: 700;
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.14);
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+.cat-card-status {
+  font-size: 11px;
+  font-weight: 600;
+  color: #94a3b8;
+}
+.cat-card-status.ok {
+  color: #4ade80;
+}
+.cat-card-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #f8fafc;
+}
+.cat-card-desc {
+  font-size: 11.5px;
+  color: #94a3b8;
+  line-height: 1.35;
+}
+.cat-specs-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 11px;
+}
+.cat-spec-chip {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  padding: 2px 6px;
+  color: #e2e8f0;
+}
+.variant-pills {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.variant-pill {
+  text-align: left;
+  background: rgba(15, 32, 58, 0.8);
+  color: #cbd5e1;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.variant-pill:hover {
+  border-color: #38bdf8;
+  color: #fff;
+}
+.variant-pill.active {
+  background: rgba(250, 204, 21, 0.18);
+  border-color: #facc15;
+  color: #fef08a;
+  font-weight: 700;
+}
+.cat-select-btn {
+  margin-top: auto;
+  background: #0284c7;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.cat-select-btn:hover {
+  background: #0ea5e9;
+}

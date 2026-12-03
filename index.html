@@ -28,6 +28,7 @@
       <button id="pill-T" class="steam-pill" tabindex="0">💻 T: Tecnología</button>
       <button id="pill-A" class="steam-pill" tabindex="0">🎨 A: Arte</button>
       <button id="btn-curriculum" class="steam-pill theory" tabindex="0" title="Ver lecciones teóricas, objetivos y rúbrica">📚 Teoría & Quiz</button>
+      <button id="btn-abrir-catalogo" class="steam-pill catalog-btn" tabindex="0" title="Abrir menú de piezas y variantes con diferentes características">🧰 Menú Piezas</button>
     </nav>
 
     <div class="top-right-actions">
@@ -42,6 +43,8 @@
       <button id="btn-toggle-audio" class="badge-role" tabindex="0" title="Activar/Silenciar audio sintético">🔊 Audio</button>
       <button id="btn-toggle-role" class="badge-role" tabindex="0">👨‍🎓 Alumno</button>
       <button id="btn-lang-toggle" class="badge-role" tabindex="0">🌐 ES</button>
+      <button id="btn-min-all" class="badge-role" tabindex="0" title="Minimizar o restaurar todos los recuadros">👁️ UI</button>
+      <button class="panel-min-btn" data-min-target="steam-top-bar" title="Minimizar barra superior">−</button>
     </div>
   </header>
 
@@ -49,7 +52,8 @@
     <div class="panel-header">
       <div class="badge-row">
         <span class="badge">UPV VICTORIA • TALLER SOLAR</span>
-        <span class="badge solar">36 PIEZAS GLB</span>
+        <span class="badge solar">36 PIEZAS + VARIANTES</span>
+        <button class="panel-min-btn" data-min-target="panel-piezas" title="Minimizar panel de piezas">−</button>
       </div>
       <h1 id="app-main-title">Auto de Carreras Solar</h1>
       <p id="app-subtitle" class="sub"><b>1. Escoge una pieza</b> abajo o en la mesa. <b>2. Agárrala y arrástrala</b> hasta su silueta holográfica en el chasis.</p>
@@ -59,6 +63,7 @@
       <label for="select-pieza-activa" class="selector-label">🎯 Pieza seleccionada para montar:</label>
       <select id="select-pieza-activa" class="selector-dropdown" aria-label="Seleccionar pieza para montar"></select>
       <div id="selector-hint" class="selector-hint">Agarra la pieza resaltada en la mesa y suéltala en su guía 3D.</div>
+      <button id="btn-abrir-catalogo-panel" class="btn-catalogo-inline" type="button">🧰 Elegir Variantes y Catálogo</button>
     </div>
 
     <div class="progress-wrap">
@@ -80,7 +85,7 @@
 
   <section id="right-dashboard">
     <div id="ficha-tecnica" class="glass-panel">
-      <div class="ficha-tag" id="ficha-categoria">FASE 1 • ESQUELETO Y CABINA</div>
+      <div class="panel-top-row"><div class="ficha-tag" id="ficha-categoria">FASE 1 • ESQUELETO Y CABINA</div><button class="panel-min-btn" data-min-target="ficha-tecnica" title="Minimizar ficha técnica">−</button></div>
       <h2 id="ficha-titulo">[01] Bastidor Inferior y Piso Nervado</h2>
       <p id="ficha-descripcion">
         Garaje UPV listo con 36 piezas GLB reales sobre mesas y carril central despejado hacia el campus.
@@ -106,7 +111,7 @@
     <div id="panel-telemetria" class="glass-panel">
       <div class="telem-title">
         <span id="ui-mode-label">🛠️ Garaje Solar UPV</span>
-        <span id="telem-speed" class="telem-speed">0.0 km/h</span>
+        <div class="telem-right-hdr"><span id="telem-speed" class="telem-speed">0.0 km/h</span><button class="panel-min-btn" data-min-target="panel-telemetria" title="Minimizar telemetría">−</button></div>
       </div>
 
       <div id="rpm-leds" class="rpm-led-bar">
@@ -169,8 +174,30 @@
       <span class="bar-info"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Conducir</span>
       <span class="bar-info"><kbd>Espacio</kbd> Freno</span>
       <button id="btn-repair-footer" class="bar-btn"><kbd>T</kbd> Taller</button>
+      <button class="panel-min-btn" data-min-target="barra-inferior" title="Minimizar barra inferior">−</button>
     </div>
   </footer>
+
+  <!-- Modal Menú Catálogo de Piezas y Variantes -->
+  <div id="modal-catalogo-piezas" class="catalogo-overlay hidden" role="dialog" aria-modal="true" aria-label="Menú de Piezas y Variantes">
+    <div class="catalogo-modal glass-panel">
+      <div class="catalogo-header">
+        <div>
+          <h2>🧰 Menú de Piezas y Variantes de Ingeniería</h2>
+          <p>Escoge cualquier pieza o cambia entre variantes con distintas características (peso, potencia, eficiencia solar y aerodinámica).</p>
+        </div>
+        <button id="btn-cerrar-catalogo" class="catalogo-close" title="Cerrar menú">✕</button>
+      </div>
+      <div class="catalogo-tabs" id="catalogo-tabs">
+        <button class="cat-tab active" data-cat="variantes">⭐ Con Variantes (15)</button>
+        <button class="cat-tab" data-cat="todas">Todas (36)</button>
+        <button class="cat-tab" data-cat="chasis">Chasis y Cabina</button>
+        <button class="cat-tab" data-cat="motriz">Tren Motriz y Energía</button>
+        <button class="cat-tab" data-cat="aero">Carrocería y Solar</button>
+      </div>
+      <div id="catalogo-grid" class="catalogo-grid"></div>
+    </div>
+  </div>
 
   <div id="toast-alerta" class="toast hidden"></div>
 
