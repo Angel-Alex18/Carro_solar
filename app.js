@@ -824,6 +824,245 @@ const PIEZAS_VARIANTES = {
   ];
 });
 
+
+// Variantes adicionales (.glb) para catálogo completo de ingeniería F1 Solar
+PIEZAS_VARIANTES[1] = [
+  {
+    label: "Chasis Aluminio 6061 (Estándar)",
+    nombre: "Bastidor Inferior y Piso Nervado",
+    descripcion: "Estructura base de aleación de aluminio 6061-T6 con nervaduras longitudinales.",
+    material: "Aluminio 6061-T6",
+    masa: 32, deltaCd: 0.0, deltaAf: 0.0, potenciaSolar: 0, capacidadBat: 0,
+    archivos: [{ file: "01_bastidor_inferior.glb", color: "#475569", metallic: 0.78, roughness: 0.34 }]
+  },
+  {
+    label: "Monocasco Carbono Ultraligero (-12 kg)",
+    nombre: "Bastidor Monocasco Fibra de Carbono F1",
+    descripcion: "Piso monocasco de carbono prepreg con canales de efecto suelo y 12 kg menos de masa.",
+    material: "Fibra de Carbono Prepreg 3K",
+    masa: 20, deltaCd: -0.006, deltaAf: 0.0, potenciaSolar: 0, capacidadBat: 0,
+    useCarbonTex: true,
+    archivos: [{ file: "01b_bastidor_carbono_monocasco.glb", color: "#111827", metallic: 0.55, roughness: 0.22 }]
+  },
+  {
+    label: "Tubular Titanio Pro (Alta Rigidez)",
+    nombre: "Bastidor Híbrido Titanio Grado 5",
+    descripcion: "Chasis reforzado en titanio aeroespacial para máxima rigidez torsional en curvas rápidas.",
+    material: "Titanio Ti-6Al-4V",
+    masa: 24, deltaCd: -0.002, deltaAf: 0.0, potenciaSolar: 0, capacidadBat: 0,
+    archivos: [{ file: "01c_bastidor_titanio_pro.glb", color: "#94a3b8", metallic: 0.90, roughness: 0.24 }]
+  }
+];
+
+PIEZAS_VARIANTES[5] = [
+  {
+    label: "Cubo Carbono Estándar",
+    nombre: "Asiento Cubo de Carbono",
+    descripcion: "Asiento anatómico de fibra de carbono con soporte lateral FIA.",
+    material: "Fibra de Carbono 3K",
+    masa: 5.5, deltaCd: 0.0, deltaAf: 0.0, potenciaSolar: 0, capacidadBat: 0,
+    useCarbonTex: true,
+    archivos: [{ file: "05_asiento_cubo_carbono.glb", color: "#1e293b", metallic: 0.48, roughness: 0.32 }]
+  },
+  {
+    label: "Kevlar Sprint Ultraligero (-2.3 kg)",
+    nombre: "Asiento Kevlar Sprint Ultraligero",
+    descripcion: "Carcasa minimalista de aramida-kevlar diseñada para ahorrar peso en calificación.",
+    material: "Kevlar + Carbono UD",
+    masa: 3.2, deltaCd: 0.0, deltaAf: 0.0, potenciaSolar: 0, capacidadBat: 0,
+    useCarbonTex: true,
+    archivos: [{ file: "05b_asiento_kevlar_ultraligero.glb", color: "#ca8a04", metallic: 0.42, roughness: 0.36 }]
+  },
+  {
+    label: "F1 Endurance Ergonómico",
+    nombre: "Asiento F1 Endurance con Alcantara",
+    descripcion: "Moldeado a medida con espuma viscoelástica ignífuga para carreras de resistencia.",
+    material: "Carbono + Alcántara FIA",
+    masa: 6.4, deltaCd: 0.0, deltaAf: 0.0, potenciaSolar: 0, capacidadBat: 0,
+    archivos: [{ file: "05c_asiento_f1_ergonomico.glb", color: "#7f1d1d", metallic: 0.25, roughness: 0.65 }]
+  }
+];
+
+PIEZAS_VARIANTES[7] = [
+  {
+    label: "Volante F1 Telemetría Rojo",
+    nombre: "Volante F1 con Pantalla Telemetría",
+    descripcion: "Volante tipo fórmula con pantalla LCD de telemetría y levas de regeneración.",
+    material: "Aluminio CNC + Carbono",
+    masa: 1.8, deltaCd: 0.0, deltaAf: 0.0, potenciaSolar: 0, capacidadBat: 0,
+    archivos: [{ file: "07_volante_f1_telemetria.glb", color: "#dc2626", metallic: 0.65, roughness: 0.28 }]
+  },
+  {
+    label: "F1 Carbono OLED Pro (-0.5 kg)",
+    nombre: "Volante F1 Carbono OLED Pro",
+    descripcion: "Estructura 100% carbono con display OLED de alta frecuencia y selectores rotativos.",
+    material: "Carbono Forjado + Titanio",
+    masa: 1.3, deltaCd: 0.0, deltaAf: 0.0, potenciaSolar: 0, capacidadBat: 0,
+    useCarbonTex: true,
+    archivos: [{ file: "07b_volante_f1_carbono_oled.glb", color: "#0f172a", metallic: 0.62, roughness: 0.22 }]
+  },
+  {
+    label: "GT Mariposa Endurance",
+    nombre: "Volante GT Mariposa Ergonomía Pro",
+    descripcion: "Empuñadura ancha tipo prototipo Le Mans para máxima precisión en curvas rápidas.",
+    material: "Magnesio + Alcántara",
+    masa: 2.0, deltaCd: 0.0, deltaAf: 0.0, potenciaSolar: 0, capacidadBat: 0,
+    archivos: [{ file: "07c_volante_gt_mariposa.glb", color: "#0284c7", metallic: 0.72, roughness: 0.26 }]
+  }
+];
+
+PIEZAS_VARIANTES[9] = [
+  {
+    label: "Doble Horquilla Estándar",
+    nombre: "Suspensión Delantera Doble Horquilla",
+    descripcion: "Triángulos superpuestos de acero cromoly con amortiguadores coilover.",
+    material: "Acero 4130 Cromoly",
+    masa: 11, deltaCd: 0.010, deltaAf: 0.02, potenciaSolar: 0, capacidadBat: 0,
+    archivos: [{ file: "09_suspension_delantera.glb", color: "#ef4444", metallic: 0.82, roughness: 0.28 }]
+  },
+  {
+    label: "Push-Rod F1 Carbono (-3.2 kg)",
+    nombre: "Suspensión Delantera Push-Rod F1",
+    descripcion: "Brazos perfilados aerodinámicamente en carbono con barra de torsión interna tipo F1.",
+    material: "Carbono Aero + Titanio",
+    masa: 7.8, deltaCd: 0.004, deltaAf: 0.01, potenciaSolar: 0, capacidadBat: 0,
+    useCarbonTex: true,
+    archivos: [{ file: "09b_suspension_del_pushrod_f1.glb", color: "#f59e0b", metallic: 0.86, roughness: 0.20 }]
+  }
+];
+
+PIEZAS_VARIANTES[10] = [
+  {
+    label: "Doble Horquilla Trasera",
+    nombre: "Suspensión Trasera Independiente",
+    descripcion: "Geometría trasera independiente optimizada para tracción constante.",
+    material: "Acero 4130 + Aluminio",
+    masa: 11, deltaCd: 0.009, deltaAf: 0.02, potenciaSolar: 0, capacidadBat: 0,
+    archivos: [{ file: "10_suspension_trasera.glb", color: "#ef4444", metallic: 0.82, roughness: 0.28 }]
+  },
+  {
+    label: "Pull-Rod F1 Carbono (-3.0 kg)",
+    nombre: "Suspensión Trasera Pull-Rod F1",
+    descripcion: "Baja el centro de gravedad y libera flujo de aire hacia el difusor trasero.",
+    material: "Carbono Aero + Titanio",
+    masa: 8.0, deltaCd: 0.004, deltaAf: 0.01, potenciaSolar: 0, capacidadBat: 0,
+    useCarbonTex: true,
+    archivos: [{ file: "10b_suspension_tras_pushrod_f1.glb", color: "#f59e0b", metallic: 0.86, roughness: 0.20 }]
+  }
+];
+
+PIEZAS_VARIANTES[13] = [
+  {
+    label: "MPPT Estándar 97.5%",
+    nombre: "Controlador Solar MPPT con Disipador",
+    descripcion: "Seguidor de punto de máxima potencia con disipador pasivo de aluminio.",
+    material: "Aluminio Anodizado + PCB",
+    masa: 2.8, deltaCd: 0.0, deltaAf: 0.0, potenciaSolar: 40, capacidadBat: 0,
+    archivos: [{ file: "13_controlador_mppt.glb", color: "#1d4ed8", metallic: 0.78, roughness: 0.26 }]
+  },
+  {
+    label: "MPPT Dual GaN 99.1% (+95 W)",
+    nombre: "Controlador MPPT Dual GaN Alta Eficiencia",
+    descripcion: "Transistores de nitruro de galio (GaN) de doble canal con mínima pérdida térmica.",
+    material: "GaN + Carcasa Cobre-Aluminio",
+    masa: 2.4, deltaCd: 0.0, deltaAf: 0.0, potenciaSolar: 95, capacidadBat: 0,
+    archivos: [{ file: "13b_mppt_dual_gan.glb", color: "#7c3aed", metallic: 0.85, roughness: 0.20 }]
+  },
+  {
+    label: "MPPT Racing Bypass Ultraligero",
+    nombre: "Controlador MPPT Racing Ultraligero",
+    descripcion: "Módulo compacto de competición (-1.1 kg) optimizado para vueltas rápidas.",
+    material: "Aluminio CNC Ultraligero",
+    masa: 1.7, deltaCd: 0.0, deltaAf: 0.0, potenciaSolar: 55, capacidadBat: 0,
+    archivos: [{ file: "13c_mppt_racing_bypass.glb", color: "#10b981", metallic: 0.82, roughness: 0.22 }]
+  }
+];
+
+PIEZAS_VARIANTES[18] = [
+  {
+    label: "Catamarán Solar UPV (Estándar)",
+    nombre: "Carrocería Catamarán Aerodinámica",
+    descripcion: "Fuselaje compuesto tipo catamarán con pintura azul-blanco UPV de baja fricción.",
+    material: "Fibra de Vidrio + Carbono",
+    masa: 26, deltaCd: -0.040, deltaAf: 0.12, potenciaSolar: 0, capacidadBat: 0,
+    archivos: [{ file: "18_carroceria_catamaran.glb", color: "#0ea5e9", metallic: 0.72, roughness: 0.18 }]
+  },
+  {
+    label: "Fuselaje F1 Estrecho (-5 kg / -0.058 Cd)",
+    nombre: "Carrocería Fuselaje Estrecho F1 Carbono",
+    descripcion: "Perfil afinado en túnel de viento que reduce drásticamente el área frontal y el drag.",
+    material: "Carbono Autoclave 3K",
+    masa: 21, deltaCd: -0.058, deltaAf: 0.08, potenciaSolar: 0, capacidadBat: 0,
+    useCarbonTex: true,
+    archivos: [{ file: "18b_carroceria_f1_narrow.glb", color: "#dc2626", metallic: 0.78, roughness: 0.14 }]
+  },
+  {
+    label: "Le Mans Cola Larga Aero (Endurance)",
+    nombre: "Carrocería Le Mans Cola Larga",
+    descripcion: "Extensión trasera tipo prototipo LMP1 para máxima estabilidad a alta velocidad.",
+    material: "Carbono + Kevlar Pintura Perlada",
+    masa: 24.5, deltaCd: -0.052, deltaAf: 0.10, potenciaSolar: 0, capacidadBat: 0,
+    archivos: [{ file: "18c_carroceria_le_mans_aero.glb", color: "#f8fafc", metallic: 0.65, roughness: 0.14 }]
+  }
+];
+
+PIEZAS_VARIANTES[19] = [
+  {
+    label: "Cúpula Policarbonato Clara",
+    nombre: "Cúpula Transparente (Canopy)",
+    descripcion: "Cúpula termoformada de policarbonato óptico con protección anti-rayaduras.",
+    material: "Policarbonato Óptico",
+    masa: 4.5, deltaCd: -0.015, deltaAf: 0.04, potenciaSolar: 0, capacidadBat: 0,
+    archivos: [{ file: "19_cupula_cabina_canopy.glb", color: "#93c5fd", metallic: 0.25, roughness: 0.08, alpha: 0.42 }]
+  },
+  {
+    label: "Burbuja Baja F1 (-0.024 Cd)",
+    nombre: "Cúpula Burbuja Baja Perfil F1",
+    descripcion: "Perfil aerodinámico rebajado de competición que reduce la estela turbulenta.",
+    material: "Policarbonato Aeronáutico",
+    masa: 3.6, deltaCd: -0.024, deltaAf: 0.02, potenciaSolar: 0, capacidadBat: 0,
+    archivos: [{ file: "19b_cupula_burbuja_f1.glb", color: "#38bdf8", metallic: 0.35, roughness: 0.06, alpha: 0.46 }]
+  },
+  {
+    label: "Cúpula Iridio UV Espejada",
+    nombre: "Cúpula Polarizada Iridio UV",
+    descripcion: "Recubrimiento dicroico dorado que refleja el 85% de la radiación infrarroja en cabina.",
+    material: "Policarbonato + Recubrimiento Iridio",
+    masa: 4.2, deltaCd: -0.018, deltaAf: 0.03, potenciaSolar: 0, capacidadBat: 0,
+    archivos: [{ file: "19c_cupula_polarizada_uv.glb", color: "#f59e0b", metallic: 0.85, roughness: 0.06, alpha: 0.52 }]
+  }
+];
+
+PIEZAS_VARIANTES[23] = [
+  {
+    label: "Carenados Estándar",
+    nombre: "Carenados Aerodinámicos de Ruedas",
+    descripcion: "Cubiertas aerodinámicas que reducen la turbulencia alrededor de los neumáticos.",
+    material: "Fibra de Carbono",
+    masa: 4.8, deltaCd: -0.014, deltaAf: 0.01, potenciaSolar: 0, capacidadBat: 0,
+    useCarbonTex: true,
+    archivos: [{ file: "23_carenados_ruedas.glb", color: "#0f172a", metallic: 0.55, roughness: 0.24 }]
+  },
+  {
+    label: "Bargeboards F1 Carga Aero",
+    nombre: "Carenados F1 con Bargeboards",
+    descripcion: "Canalizan los vórtices de las ruedas delanteras hacia el suelo para mayor agarre.",
+    material: "Carbono 3K Alta Rigidez",
+    masa: 4.2, deltaCd: -0.018, deltaAf: 0.01, potenciaSolar: 0, capacidadBat: 0,
+    useCarbonTex: true,
+    archivos: [{ file: "23b_carenados_f1_bargeboards.glb", color: "#ef4444", metallic: 0.65, roughness: 0.20 }]
+  },
+  {
+    label: "Carenado Total Eco (-0.025 Cd)",
+    nombre: "Carenados Cerrados Eco-Maratón",
+    descripcion: "Envolvente completa de mínima resistencia aerodinámica para máxima velocidad punta.",
+    material: "Carbono Ultraligero UD",
+    masa: 3.9, deltaCd: -0.025, deltaAf: 0.0, potenciaSolar: 0, capacidadBat: 0,
+    useCarbonTex: true,
+    archivos: [{ file: "23c_carenados_cerrados_eco.glb", color: "#0284c7", metallic: 0.68, roughness: 0.18 }]
+  }
+];
+
 function mostrarToast(msg) {
   const el = document.getElementById("toast-alerta");
   if (!el) return;
@@ -837,23 +1076,37 @@ function mostrarToast(msg) {
 // TEXTURAS PROCEDURALES OFFLINE DEL ENTORNO UPV
 // =========================================================================
 function crearTexturaAsfalto(scene) {
-  const tex = new DynamicTexture("texAsfalto", { width: 1024, height: 512 }, scene, false);
+  const tex = new DynamicTexture("texAsfaltoF1", { width: 1024, height: 1024 }, scene, true);
   const ctx = tex.getContext();
-  ctx.fillStyle = "#1b1e23";
-  ctx.fillRect(0, 0, 1024, 512);
-  for (let i = 0; i < 24000; i++) {
-    const x = Math.random() * 1024;
-    const y = Math.random() * 512;
-    const v = 22 + Math.floor(Math.random() * 28);
-    ctx.fillStyle = `rgb(${v},${v},${v + 3})`;
-    ctx.fillRect(x, y, 2, 2);
+  ctx.fillStyle = "#1b1f26";
+  ctx.fillRect(0, 0, 1024, 1024);
+
+  // Grano realista de asfalto de competición
+  for (let i = 0; i < 18000; i++) {
+    const x = (Math.sin(i * 12.9898) * 43758.5453) % 1;
+    const y = (Math.sin(i * 78.233) * 24634.6345) % 1;
+    const px = Math.abs(x) * 1024;
+    const py = Math.abs(y) * 1024;
+    const shade = 22 + Math.floor(Math.abs(Math.sin(i) * 24));
+    ctx.fillStyle = `rgb(${shade},${shade + 2},${shade + 6})`;
+    ctx.fillRect(px, py, 2, 2);
   }
+
+  // Huellas sutiles de goma en la trazada ideal F1
+  const gradTrack = ctx.createLinearGradient(0, 0, 1024, 0);
+  gradTrack.addColorStop(0.0, "rgba(0,0,0,0)");
+  gradTrack.addColorStop(0.28, "rgba(8,10,14,0.34)");
+  gradTrack.addColorStop(0.50, "rgba(0,0,0,0.06)");
+  gradTrack.addColorStop(0.72, "rgba(8,10,14,0.34)");
+  gradTrack.addColorStop(1.0, "rgba(0,0,0,0)");
+  ctx.fillStyle = gradTrack;
+  ctx.fillRect(0, 0, 1024, 1024);
+
+  // Líneas blancas continuas de límite de pista FIA
   ctx.fillStyle = "#f8fafc";
-  ctx.fillRect(0, 20, 1024, 14);
-  ctx.fillRect(0, 478, 1024, 14);
-  ctx.fillStyle = "#facc15";
-  ctx.fillRect(60, 249, 360, 14);
-  ctx.fillRect(580, 249, 360, 14);
+  ctx.fillRect(28, 0, 18, 1024);
+  ctx.fillRect(978, 0, 18, 1024);
+
   tex.update();
   return tex;
 }
@@ -1182,9 +1435,17 @@ const createScene = async function () {
   luzSol.position = new Vector3(45, 72, 30);
   luzSol.intensity = 1.95;
 
+  // Post-procesado y Tone Mapping cinematográfico ACES para realismo PBR
+  scene.imageProcessingConfiguration.toneMappingEnabled = true;
+  scene.imageProcessingConfiguration.toneMappingType = 1; // ACES
+  scene.imageProcessingConfiguration.exposure = 1.10;
+  scene.imageProcessingConfiguration.contrast = 1.16;
+  scene.environmentIntensity = 1.15;
+
   const shadowGen = new ShadowGenerator(2048, luzSol);
-  shadowGen.useBlurExponentialShadowMap = true;
-  shadowGen.blurKernel = 16;
+  shadowGen.usePercentageCloserFiltering = true;
+  shadowGen.filteringQuality = ShadowGenerator.QUALITY_HIGH;
+  shadowGen.bias = 0.0004;
 
   const luzGarajeCentro = new PointLight("luzGarajeCentro", new Vector3(0, 5.4, 0), scene);
   luzGarajeCentro.intensity = 1.45;
@@ -1324,14 +1585,7 @@ const createScene = async function () {
     riel.receiveShadows = true;
   }
 
-  crearMesaIngenieria(scene, "mesa_garaje_norte", 0.0, -6.8, 18.8, 1.7, matAcero, matMadera);
-  registrarObstaculoAABB("Mesa Norte (Chasis y Cabina)", 0.0, -6.8, 18.8, 1.7);
-
-  crearMesaIngenieria(scene, "mesa_garaje_sur", 0.0, 6.8, 18.8, 1.7, matAcero, matMadera);
-  registrarObstaculoAABB("Mesa Sur (Carrocería y Paneles)", 0.0, 6.8, 18.8, 1.7);
-
-  crearMesaIngenieria(scene, "mesa_garaje_fondo", -8.35, 0.0, 2.2, 11.6, matAcero, matMadera);
-  registrarObstaculoAABB("Mesa Fondo (Tren Motriz y Ruedas)", -8.35, 0.0, 2.2, 11.6);
+  // Taller Box F1 despejado: las piezas se seleccionan y montan desde el Catálogo interactivo (sin mesas saturadas)
 
   crearGabineteHerramientas(scene, -9.8, -8.4, Math.PI / 2, matUPVAzul, matCromo);
   crearGabineteHerramientas(scene, -9.8,  8.4, Math.PI / 2, matUPVDorado, matCromo);
@@ -1368,48 +1622,47 @@ const createScene = async function () {
   rampa.material = matPisoTaller;
   rampa.receiveShadows = true;
 
-  const cruceCebra = MeshBuilder.CreateGround("cruceCebra", { width: 3.4, height: 18.4 }, scene);
-  cruceCebra.position.set(17.8, 0.002, 0);
-  const matCebra = new PBRMaterial("matCebra", scene);
-  matCebra.albedoTexture = crearTexturaCrucePeatonal(scene);
-  matCebra.roughness = 0.8;
-  cruceCebra.material = matCebra;
-
-  const carretera = MeshBuilder.CreateGround("carretera", { width: 22, height: 520 }, scene);
-  carretera.position.set(30.5, -0.01, 0);
-  carretera.receiveShadows = true;
-  const matAsfalto = new PBRMaterial("matAsfalto", scene);
+  // =========================================================================
+  // CIRCUITO DE PRUEBAS ESTILO FÓRMULA 1 — AUTÓDROMO SOLAR UPV GP
+  // =========================================================================
+  const matAsfalto = new PBRMaterial("matAsfaltoF1", scene);
   matAsfalto.albedoTexture = crearTexturaAsfalto(scene);
   matAsfalto.albedoTexture.uScale = 1;
-  matAsfalto.albedoTexture.vScale = 30;
-  matAsfalto.albedoTexture.wAng = Math.PI / 2;
-  matAsfalto.roughness = 0.82;
-  matAsfalto.metallic = 0.05;
-  carretera.material = matAsfalto;
+  matAsfalto.albedoTexture.vScale = 18;
+  matAsfalto.roughness = 0.78;
+  matAsfalto.metallic = 0.06;
 
-  const matBanqueta = new PBRMaterial("matBanqueta", scene);
-  matBanqueta.albedoColor = new Color3(0.68, 0.70, 0.72);
-  matBanqueta.roughness = 0.85;
+  const matAsfaltoCurva = new PBRMaterial("matAsfaltoCurvaF1", scene);
+  matAsfaltoCurva.albedoColor = new Color3(0.11, 0.13, 0.16);
+  matAsfaltoCurva.roughness = 0.80;
+  matAsfaltoCurva.metallic = 0.05;
 
-  const matCesped = new PBRMaterial("matCesped", scene);
-  matCesped.albedoColor = new Color3(0.18, 0.46, 0.20);
-  matCesped.roughness = 0.92;
+  const matCesped = new PBRMaterial("matCespedF1", scene);
+  matCesped.albedoColor = new Color3(0.15, 0.42, 0.17);
+  matCesped.roughness = 0.94;
 
-  const banquetaOeste = MeshBuilder.CreateBox("banqO", { width: 3.2, height: 0.12, depth: 520 }, scene);
-  banquetaOeste.position.set(18.0, 0.05, 0);
-  banquetaOeste.material = matBanqueta;
+  const matGrava = new PBRMaterial("matGravaF1", scene);
+  matGrava.albedoColor = new Color3(0.66, 0.62, 0.54);
+  matGrava.roughness = 0.96;
 
-  const banquetaEste = MeshBuilder.CreateBox("banqE", { width: 3.8, height: 0.12, depth: 520 }, scene);
-  banquetaEste.position.set(43.4, 0.05, 0);
-  banquetaEste.material = matBanqueta;
+  const matKerbRojo = new PBRMaterial("matKerbRojo", scene);
+  matKerbRojo.albedoColor = new Color3(0.84, 0.11, 0.14);
+  matKerbRojo.roughness = 0.55;
 
-  const terreno = MeshBuilder.CreateGround("terreno", { width: 700, height: 700 }, scene);
-  terreno.position.set(45, -0.04, 0);
-  terreno.material = matCesped;
+  const matKerbBlanco = new PBRMaterial("matKerbBlanco", scene);
+  matKerbBlanco.albedoColor = new Color3(0.95, 0.96, 0.98);
+  matKerbBlanco.roughness = 0.52;
+
+  const matMuroTecpro = new PBRMaterial("matMuroTecpro", scene);
+  matMuroTecpro.albedoColor = new Color3(0.14, 0.17, 0.22);
+  matMuroTecpro.roughness = 0.65;
+  matMuroTecpro.metallic = 0.25;
 
   const matPoste = new PBRMaterial("matPoste", scene);
   matPoste.albedoColor = new Color3(0.20, 0.23, 0.27);
-  matPoste.metallic = 0.82;
+  matPoste.metallic = 0.85;
+  matPoste.roughness = 0.28;
+
   const matCopa1 = new PBRMaterial("matCopa1", scene);
   matCopa1.albedoColor = new Color3(0.13, 0.36, 0.15);
   matCopa1.roughness = 0.88;
@@ -1419,145 +1672,214 @@ const createScene = async function () {
   const matTronco = new PBRMaterial("matTronco", scene);
   matTronco.albedoColor = new Color3(0.32, 0.21, 0.13);
 
-  const coloresEdificios = [
-    new Color3(0.85, 0.87, 0.90),
-    new Color3(0.76, 0.80, 0.85),
-    new Color3(0.86, 0.82, 0.75),
-    new Color3(0.12, 0.25, 0.42)
-  ];
-  const matVentana = new PBRMaterial("matVentana", scene);
-  matVentana.albedoColor = new Color3(0.12, 0.28, 0.45);
-  matVentana.metallic = 0.85;
-  matVentana.roughness = 0.12;
+  // Terreno verde del autódromo
+  const terreno = MeshBuilder.CreateGround("terrenoF1", { width: 760, height: 760 }, scene);
+  terreno.position.set(80, -0.05, 0);
+  terreno.material = matCesped;
+  terreno.receiveShadows = true;
 
-  const matVidrioParada = new PBRMaterial("matVidrioParada", scene);
-  matVidrioParada.albedoColor = new Color3(0.65, 0.85, 0.98);
-  matVidrioParada.alpha = 0.45;
-  matVidrioParada.roughness = 0.08;
+  // Escapatorias de grava en las zonas de frenada (Curvas Sur y Norte)
+  for (const gz of [156, -156]) {
+    const grava = MeshBuilder.CreateGround("grava_" + gz, { width: 155, height: 42 }, scene);
+    grava.position.set(84, -0.025, gz);
+    grava.material = matGrava;
+    grava.receiveShadows = true;
+  }
 
-  const matLampara = new StandardMaterial("matLampara", scene);
-  matLampara.emissiveColor = new Color3(1.0, 0.94, 0.72);
+  // Pit Lane conectado directo a la rampa del Box UPV (X = 18..28)
+  const pitLane = MeshBuilder.CreateGround("pitLaneF1", { width: 14, height: 90 }, scene);
+  pitLane.position.set(22.5, -0.004, 0);
+  pitLane.material = matAsfaltoCurva;
+  pitLane.receiveShadows = true;
 
-  crearParadaBusCampus(scene, 43.2, -22, matUPVAzul, matVidrioParada, matMadera);
-  registrarObstaculoAABB("Parada de Autobús UPV", 43.5, -22, 1.5, 4.0);
+  // Línea blanca separadora Pit Lane / Recta Principal
+  const pitLine = MeshBuilder.CreateGround("pitLineF1", { width: 0.35, height: 86 }, scene);
+  pitLine.position.set(25.2, 0.005, 0);
+  pitLine.material = matKerbBlanco;
 
-  crearParadaBusCampus(scene, 43.2, 26, matUPVAzul, matVidrioParada, matMadera);
-  registrarObstaculoAABB("Parada de Autobús Sur", 43.5, 26, 1.5, 4.0);
+  // Recta Principal de Meta (X = 36, Z = -125..125, ancho 18m)
+  const rectaPrincipal = MeshBuilder.CreateGround("rectaPrincipalF1", { width: 18, height: 250 }, scene);
+  rectaPrincipal.position.set(36, -0.008, 0);
+  rectaPrincipal.material = matAsfalto;
+  rectaPrincipal.receiveShadows = true;
 
-  for (let z = -220; z <= 220; z += 22) {
-    const basePosteE = MeshBuilder.CreateCylinder("bposteE_" + z, { height: 0.45, diameter: 0.48 }, scene);
-    basePosteE.position.set(42.2, 0.225, z);
-    basePosteE.material = matAcero;
-    const posteE = MeshBuilder.CreateCylinder("posteE_" + z, { height: 6.5, diameter: 0.22 }, scene);
-    posteE.position.set(42.2, 3.25, z);
-    posteE.material = matPoste;
-    const brazoE = MeshBuilder.CreateBox("brazoE_" + z, { width: 1.5, height: 0.12, depth: 0.14 }, scene);
-    brazoE.position.set(41.5, 6.4, z);
-    brazoE.material = matPoste;
-    const focoE = MeshBuilder.CreateBox("focoE_" + z, { width: 0.6, height: 0.12, depth: 0.30 }, scene);
-    focoE.position.set(40.9, 6.32, z);
-    focoE.material = matLampara;
-    registrarObstaculoAABB("Lámpara de Alumbrado Este", 42.2, z, 0.65, 0.65);
+  // Recta Trasera de Alta Velocidad (X = 132, Z = -125..125, ancho 18m)
+  const rectaTrasera = MeshBuilder.CreateGround("rectaTraseraF1", { width: 18, height: 250 }, scene);
+  rectaTrasera.position.set(132, -0.008, 0);
+  rectaTrasera.material = matAsfalto;
+  rectaTrasera.receiveShadows = true;
 
-    if (Math.abs(z) > 11.5) {
-      const basePosteO = MeshBuilder.CreateCylinder("bposteO_" + z, { height: 0.45, diameter: 0.48 }, scene);
-      basePosteO.position.set(18.6, 0.225, z);
-      basePosteO.material = matAcero;
-      const posteO = MeshBuilder.CreateCylinder("posteO_" + z, { height: 6.5, diameter: 0.22 }, scene);
-      posteO.position.set(18.6, 3.25, z);
-      posteO.material = matPoste;
-      const brazoO = MeshBuilder.CreateBox("brazoO_" + z, { width: 1.5, height: 0.12, depth: 0.14 }, scene);
-      brazoO.position.set(19.3, 6.4, z);
-      brazoO.material = matPoste;
-      const focoO = MeshBuilder.CreateBox("focoO_" + z, { width: 0.6, height: 0.12, depth: 0.30 }, scene);
-      focoO.position.set(19.9, 6.32, z);
-      focoO.material = matLampara;
-      registrarObstaculoAABB("Lámpara de Alumbrado Oeste", 18.6, z, 0.65, 0.65);
-    }
+  // Enlace Curva Sur (Z = 134, X = 36..132) y Curva Norte (Z = -134, X = 36..132)
+  const matAsfaltoHoriz = matAsfalto.clone("matAsfaltoHorizF1");
+  matAsfaltoHoriz.albedoTexture = crearTexturaAsfalto(scene);
+  matAsfaltoHoriz.albedoTexture.uScale = 1;
+  matAsfaltoHoriz.albedoTexture.vScale = 8;
+  matAsfaltoHoriz.albedoTexture.wAng = Math.PI / 2;
 
-    if (z % 44 === 0) {
-      crearHidranteDetallado(scene, 42.0, z + 5.5, matRojoHidrante, matCromo);
-      registrarObstaculoAABB("Hidrante contra Incendios", 42.0, z + 5.5, 0.6, 0.6);
+  for (const cz of [134, -134]) {
+    const enlace = MeshBuilder.CreateGround("enlaceF1_" + cz, { width: 114, height: 18 }, scene);
+    enlace.position.set(84, -0.009, cz);
+    enlace.material = matAsfaltoHoriz;
+    enlace.receiveShadows = true;
 
-      crearBuzonPostalDetallado(scene, 42.4, z - 6.0, matUPVAzul, matAcero, matRojoHidrante);
-      registrarObstaculoAABB("Buzón Postal UPV", 42.4, z - 6.0, 0.7, 0.8);
-
-      crearSenalTransito(scene, 42.0, z + 10.5, 0, matAcero, matRojoHidrante, matBlanco);
-      registrarObstaculoAABB("Señal de Tránsito", 42.0, z + 10.5, 0.5, 0.5);
-    } else if (Math.abs(z) > 13) {
-      crearHidranteDetallado(scene, 18.8, z + 6.0, matRojoHidrante, matCromo);
-      registrarObstaculoAABB("Hidrante Oeste", 18.8, z + 6.0, 0.6, 0.6);
-
-      crearBancaCampus(scene, 43.8, z + 4.5, Math.PI, matMadera, matAcero);
-      registrarObstaculoAABB("Banca del Campus", 43.8, z + 4.5, 0.9, 2.0);
-    }
-
-    const hash = Math.abs(Math.sin(z * 12.9898) * 43758.5453);
-    const escala1 = 0.88 + (hash % 0.62);
-    const tipo1 = Math.floor(hash) % 3;
-    const treeX1 = 46.0 + (hash % 3.2);
-    crearArbolRealista(scene, treeX1, z + 7.5, escala1, tipo1, matTronco, matCopa1, matCopa2);
-    registrarObstaculoAABB("Árbol del Campus", treeX1, z + 7.5, 0.9 * escala1, 0.9 * escala1);
-
-    if (Math.abs(z) > 15) {
-      const escala2 = 0.85 + ((hash * 3) % 0.58);
-      const tipo2 = (tipo1 + 1) % 3;
-      const treeX2 = 14.8 - (hash % 2.5);
-      crearArbolRealista(scene, treeX2, z + 9.0, escala2, tipo2, matTronco, matCopa1, matCopa2);
-      registrarObstaculoAABB("Árbol Oeste", treeX2, z + 9.0, 0.9 * escala2, 0.9 * escala2);
-    }
-
-    const idxColor = Math.floor(hash * 7) % coloresEdificios.length;
-    const anchoEd = 12 + (Math.floor(hash * 3) % 7);
-    const profEd = 14 + (Math.floor(hash * 5) % 6);
-    const altoEd = 8 + (Math.floor(hash * 11) % 16);
-    const posXEd = 53.5 + (Math.floor(hash * 2) % 4);
-
-    const edif = MeshBuilder.CreateBox("edif_" + z, { width: anchoEd, height: altoEd, depth: profEd }, scene);
-    edif.position.set(posXEd, altoEd / 2, z);
-    const matEdif = new PBRMaterial("matEdif_" + z, scene);
-    matEdif.albedoColor = coloresEdificios[idxColor];
-    matEdif.roughness = 0.55;
-    edif.material = matEdif;
-    registrarObstaculoAABB(`Edificio UPV #${Math.abs(z)}`, posXEd, z, anchoEd, profEd);
-
-    const pretil = MeshBuilder.CreateBox("pretil_" + z, { width: anchoEd + 0.5, height: 0.48, depth: profEd + 0.5 }, scene);
-    pretil.position.set(posXEd, altoEd + 0.22, z);
-    pretil.material = matUPVAzul;
-
-    const pisos = Math.floor(altoEd / 3.4);
-    for (let p = 1; p < pisos; p++) {
-      const bandaVidrio = MeshBuilder.CreateBox("vid_" + z + "_" + p, {
-        width: anchoEd + 0.14,
-        height: 1.25,
-        depth: profEd + 0.14
-      }, scene);
-      bandaVidrio.position.set(posXEd, p * 3.3, z);
-      bandaVidrio.material = matVentana;
-    }
-
-    if (Math.abs(z) > 18) {
-      const anchoEdW = 11;
-      const profEdW = 14;
-      const altoEdW = 9 + (Math.floor(hash * 5) % 11);
-      const posXEdW = 6.5;
-      const edifW = MeshBuilder.CreateBox("edifW_" + z, { width: anchoEdW, height: altoEdW, depth: profEdW }, scene);
-      edifW.position.set(posXEdW, altoEdW / 2, z);
-      edifW.material = matFachadaExt;
-      registrarObstaculoAABB(`Módulo Campus Oeste #${Math.abs(z)}`, posXEdW, z, anchoEdW, profEdW);
+    // Esquinas redondeadas de asfalto en las 4 curvas principales
+    for (const cx of [36, 132]) {
+      const esquina = MeshBuilder.CreateDisc(`curvaDisc_${cx}_${cz}`, { radius: 13.5, tessellation: 24 }, scene);
+      esquina.rotation.x = Math.PI / 2;
+      esquina.position.set(cx, -0.007, cz);
+      esquina.material = matAsfaltoCurva;
+      esquina.receiveShadows = true;
     }
   }
 
-  for (const endZ of [-245, 245]) {
-    const muroFin = MeshBuilder.CreateBox("muroFin_" + endZ, { width: 38, height: 1.6, depth: 1.5 }, scene);
-    muroFin.position.set(30.5, 0.8, endZ);
-    muroFin.material = matUPVDorado;
-    registrarObstaculoAABB("Barrera Final de Avenida", 30.5, endZ, 38, 2.0);
+  // Línea de Meta a cuadros + Parrilla de Salida F1 en la Recta Principal
+  const texMeta = new DynamicTexture("texMetaF1", { width: 512, height: 128 }, scene, false);
+  const ctxMeta = texMeta.getContext();
+  const sq = 32;
+  for (let r = 0; r < 4; r++) {
+    for (let c = 0; c < 16; c++) {
+      ctxMeta.fillStyle = (r + c) % 2 === 0 ? "#f8fafc" : "#0f172a";
+      ctxMeta.fillRect(c * sq, r * sq, sq, sq);
+    }
   }
-  const muroEsteLim = MeshBuilder.CreateBox("muroLimEste", { width: 1.0, height: 1.2, depth: 500 }, scene);
-  muroEsteLim.position.set(45.5, 0.6, 0);
-  muroEsteLim.isVisible = false;
-  registrarObstaculoAABB("Barda Perimetral Campus Este", 45.5, 0, 1.5, 500);
+  texMeta.update();
+  const matMeta = new PBRMaterial("matMetaF1", scene);
+  matMeta.albedoTexture = texMeta;
+  matMeta.roughness = 0.6;
+  const lineaMeta = MeshBuilder.CreateGround("lineaMetaF1", { width: 17.2, height: 3.2 }, scene);
+  lineaMeta.position.set(36, 0.006, 12);
+  lineaMeta.material = matMeta;
+
+  // Cajones de Parrilla de Salida F1 (6 posiciones escalonadas)
+  for (let g = 0; g < 6; g++) {
+    const gx = (g % 2 === 0) ? 32.5 : 39.5;
+    const gz = -2 - g * 9.5;
+    const barFront = MeshBuilder.CreateGround(`gridFront_${g}`, { width: 3.2, height: 0.25 }, scene);
+    barFront.position.set(gx, 0.006, gz);
+    barFront.material = matKerbBlanco;
+    for (const side of [-1.5, 1.5]) {
+      const barSide = MeshBuilder.CreateGround(`gridSide_${g}_${side}`, { width: 0.22, height: 2.2 }, scene);
+      barSide.position.set(gx + side, 0.006, gz - 1.0);
+      barSide.material = matKerbBlanco;
+    }
+  }
+
+  // Pórtico de Salida F1 con 5 Semáforos Rojos Luminosos
+  for (const px of [25.6, 46.4]) {
+    const pilar = MeshBuilder.CreateBox("porticoPilar_" + px, { width: 0.9, height: 7.2, depth: 0.9 }, scene);
+    pilar.position.set(px, 3.6, 12);
+    pilar.material = matPoste;
+    registrarObstaculoAABB("Pilar Pórtico F1", px, 12, 1.1, 1.1);
+  }
+  const vigaPortico = MeshBuilder.CreateBox("porticoVigaF1", { width: 22.0, height: 1.5, depth: 1.1 }, scene);
+  vigaPortico.position.set(36, 6.7, 12);
+  vigaPortico.material = matUPVAzul;
+
+  const cartelPortico = MeshBuilder.CreatePlane("cartelPorticoF1", { width: 20.5, height: 1.3 }, scene);
+  cartelPortico.position.set(36, 6.7, 11.42);
+  const matCartelPortico = new StandardMaterial("matCartelPorticoF1", scene);
+  matCartelPortico.diffuseTexture = crearCartelMuro(
+    scene,
+    "UPV SOLAR GP • CIRCUITO F1",
+    "FIA FORMULA SOLAR TEST TRACK • TELEMETRÍA EN VIVO",
+    "#0f172a",
+    "#ef4444"
+  );
+  cartelPortico.material = matCartelPortico;
+
+  // 5 luces de semáforo F1 colgando del pórtico
+  const matLuzRojaF1 = new StandardMaterial("matLuzRojaF1", scene);
+  matLuzRojaF1.emissiveColor = new Color3(1.0, 0.12, 0.12);
+  matLuzRojaF1.diffuseColor = new Color3(0.9, 0.1, 0.1);
+  for (let s = -2; s <= 2; s++) {
+    const cajaSem = MeshBuilder.CreateBox("semBox_" + s, { width: 0.8, height: 1.2, depth: 0.45 }, scene);
+    cajaSem.position.set(36 + s * 2.2, 5.4, 12);
+    cajaSem.material = matMuroTecpro;
+    const foco = MeshBuilder.CreateSphere("semFoco_" + s, { diameter: 0.42 }, scene);
+    foco.position.set(36 + s * 2.2, 5.25, 11.72);
+    foco.material = matLuzRojaF1;
+  }
+
+  // Función auxiliar para pianos (kerbs) rojo y blanco estilo F1
+  function crearPianoF1(nombre, x, z, largo, ancho, horizontal = false) {
+    const segs = Math.max(4, Math.floor(largo / 2.2));
+    const step = largo / segs;
+    for (let k = 0; k < segs; k++) {
+      const offset = -largo * 0.5 + (k + 0.5) * step;
+      const box = MeshBuilder.CreateBox(
+        `${nombre}_${k}`,
+        horizontal ? { width: step, height: 0.10, depth: ancho } : { width: ancho, height: 0.10, depth: step },
+        scene
+      );
+      box.position.set(horizontal ? x + offset : x, 0.04, horizontal ? z : z + offset);
+      box.material = (k % 2 === 0) ? matKerbRojo : matKerbBlanco;
+      box.receiveShadows = true;
+    }
+  }
+
+  // Pianos en los ápices y salidas de las 4 curvas F1
+  crearPianoF1("kerb_sw_in",  45.4, 114, 24, 1.2, false);
+  crearPianoF1("kerb_sw_out", 26.6, 120, 26, 1.2, false);
+  crearPianoF1("kerb_se_in", 122.6, 114, 24, 1.2, false);
+  crearPianoF1("kerb_se_out",141.4, 120, 26, 1.2, false);
+  crearPianoF1("kerb_nw_in",  45.4,-114, 24, 1.2, false);
+  crearPianoF1("kerb_nw_out", 26.6,-120, 26, 1.2, false);
+  crearPianoF1("kerb_ne_in", 122.6,-114, 24, 1.2, false);
+  crearPianoF1("kerb_ne_out",141.4,-120, 26, 1.2, false);
+  crearPianoF1("kerb_s_apex", 84, 124.6, 68, 1.2, true);
+  crearPianoF1("kerb_n_apex", 84,-124.6, 68, 1.2, true);
+
+  // Gradas F1 en la Recta Principal (lado Este interior)
+  for (let gz of [-55, 0, 55]) {
+    for (let tier = 0; tier < 4; tier++) {
+      const grada = MeshBuilder.CreateBox(`gradaF1_${gz}_${tier}`, { width: 2.2, height: 0.9, depth: 36 }, scene);
+      grada.position.set(54 + tier * 2.1, 0.45 + tier * 0.85, gz);
+      grada.material = (tier % 2 === 0) ? matUPVAzul : matFachadaExt;
+    }
+    const techoGrada = MeshBuilder.CreateBox(`techoGrada_${gz}`, { width: 9.5, height: 0.35, depth: 38 }, scene);
+    techoGrada.position.set(57.2, 5.8, gz);
+    techoGrada.material = matBlanco;
+    registrarObstaculoAABB(`Grada Principal F1 (${gz})`, 57.2, gz, 9.5, 37);
+  }
+
+  // Torre de Control de Carrera F1 junto a la línea de meta
+  const torre = MeshBuilder.CreateBox("torreControlF1", { width: 7, height: 14, depth: 8 }, scene);
+  torre.position.set(54, 7, 24);
+  torre.material = matUPVAzul;
+  const torreVidrio = MeshBuilder.CreateBox("torreVidrioF1", { width: 7.4, height: 3.2, depth: 8.4 }, scene);
+  torreVidrio.position.set(54, 11.5, 24);
+  torreVidrio.material = matCromo;
+  registrarObstaculoAABB("Torre de Control F1", 54, 24, 7.5, 8.5);
+
+  // Barreras perimetrales Tecpro del circuito (respetando la salida del Garaje en X=11..26, Z=-12..12)
+  function crearBarreraF1(nombre, cx, cz, w, d, mat = matMuroTecpro) {
+    const b = MeshBuilder.CreateBox(nombre, { width: w, height: 1.35, depth: d }, scene);
+    b.position.set(cx, 0.675, cz);
+    b.material = mat;
+    registrarObstaculoAABB(nombre, cx, cz, w + 0.4, d + 0.4);
+  }
+
+  // Borde exterior Oeste (dividido para dejar paso libre del Pit Lane / Garaje)
+  crearBarreraF1("Barrera Oeste Norte", 15.0, -90, 1.2, 136, matMuroTecpro);
+  crearBarreraF1("Barrera Oeste Sur",   15.0,  90, 1.2, 136, matMuroTecpro);
+  // Borde exterior Este, Norte y Sur
+  crearBarreraF1("Barrera Este F1",  152.0,    0, 1.4, 324, matMuroTecpro);
+  crearBarreraF1("Barrera Sur F1",    83.5,  162, 138, 1.4, matKerbRojo);
+  crearBarreraF1("Barrera Norte F1",  83.5, -162, 138, 1.4, matKerbRojo);
+
+  // Isla central interior del circuito (entre Recta Principal X=45 y Recta Trasera X=123)
+  crearBarreraF1("Muro Interior Oeste",  48.5, 0, 1.0, 224, matMuroTecpro);
+  crearBarreraF1("Muro Interior Este",  119.5, 0, 1.0, 224, matMuroTecpro);
+  crearBarreraF1("Muro Interior Norte",  84.0, -112, 72, 1.0, matUPVDorado);
+  crearBarreraF1("Muro Interior Sur",    84.0,  112, 72, 1.0, matUPVDorado);
+
+  // Árboles decorativos en el perímetro exterior del autódromo
+  for (let tz = -140; tz <= 140; tz += 35) {
+    crearArbolRealista(scene, 164, tz, 1.15, Math.abs(tz) % 3, matTronco, matCopa1, matCopa2);
+    if (Math.abs(tz) > 30) {
+      crearArbolRealista(scene, 4, tz, 1.05, (Math.abs(tz) + 1) % 3, matTronco, matCopa1, matCopa2);
+    }
+  }
 
   // ========================================================
   // NODO RAÍZ DEL AUTO (EJE +X HACIA ADELANTE, GARAGE X=0, Z=0)
@@ -1808,7 +2130,9 @@ const createScene = async function () {
       });
     }
 
-    piezaPivot.position.copyFrom(getMesaLocalPos(cfg));
+    // Las piezas sin montar viven en el catálogo y no sobre las mesas del taller
+    piezaPivot.position.copyFrom(cfg.offsetExplosion.scale(0.55));
+    piezaPivot.setEnabled(false);
 
     if (selectPiezaUI) {
       const opt = document.createElement("option");
@@ -1817,22 +2141,58 @@ const createScene = async function () {
       selectPiezaUI.appendChild(opt);
     }
 
+    const varsCfg = PIEZAS_VARIANTES[cfg.id];
+    const tieneVarsCfg = !!(varsCfg && varsCfg.length > 1);
+
     const li = document.createElement("li");
-    li.className = "pieza-item";
+    li.className = "pieza-item pieza-card";
+    li.dataset.grupo = i < 12 ? "chasis" : (i < 27 ? "motriz" : "aero");
+    li.dataset.tieneVars = tieneVarsCfg ? "1" : "0";
     li.innerHTML = `
-      <div class="pieza-left">
-        <span class="key-cap">${cfg.code}</span>
-        <span>${cfg.nombre}</span>
+      <div class="pieza-card-head">
+        <div class="pieza-left">
+          <span class="key-cap">${cfg.code}</span>
+          <span class="pieza-nombre-txt">${cfg.nombre}</span>
+        </div>
+        <span class="estado-dot">En catálogo</span>
       </div>
-      <span class="estado-dot">En mesa</span>
+      <div class="pieza-card-meta">
+        <span class="meta-chip">⚖️ ${cfg.masa} kg</span>
+        <span class="meta-chip">🌬️ ΔCd ${cfg.deltaCd >= 0 ? "+" : ""}${cfg.deltaCd}</span>
+        ${cfg.potenciaSolar ? `<span class="meta-chip solar">☀️ ${cfg.potenciaSolar}W</span>` : ""}
+        ${cfg.capacidadBat ? `<span class="meta-chip bat">🔋 ${cfg.capacidadBat}kWh</span>` : ""}
+        ${tieneVarsCfg ? `<span class="meta-chip vars">${varsCfg.length} opciones .glb</span>` : ""}
+      </div>
+      <div class="pieza-card-actions">
+        ${tieneVarsCfg ? `<select class="pieza-var-select" aria-label="Variante de ${cfg.nombre}">
+          ${varsCfg.map((v, vIdx) => `<option value="${vIdx}">${v.label}</option>`).join("")}
+        </select>` : ""}
+        <button type="button" class="pieza-mount-btn">➕ Montar</button>
+      </div>
     `;
+
+    const selVarEl = li.querySelector(".pieza-var-select");
+    if (selVarEl) {
+      selVarEl.addEventListener("click", (ev) => ev.stopPropagation());
+      selVarEl.addEventListener("change", async (ev) => {
+        ev.stopPropagation();
+        const vIdx = parseInt(selVarEl.value, 10) || 0;
+        selVarEl.disabled = true;
+        await cambiarVariantePieza(i, vIdx);
+        selVarEl.disabled = false;
+      });
+    }
+
+    const mountBtn = li.querySelector(".pieza-mount-btn");
+    mountBtn.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      const estaMontada = piezasEstado[i].montada && !piezasEstado[i].desprendida;
+      moverPieza(i, !estaMontada);
+      seleccionarPieza(i, false);
+    });
+
     li.addEventListener("click", () => {
-      if (piezasEstado[i].montada && !piezasEstado[i].desprendida) {
-        moverPieza(i, false);
-        seleccionarPieza(i, true);
-      } else {
-        seleccionarPieza(i, true);
-      }
+      seleccionarPieza(i, true);
     });
     listaUI.appendChild(li);
 
@@ -1851,7 +2211,7 @@ const createScene = async function () {
       desprendida: false,
       velFisica: Vector3.Zero(),
       rotFisica: Vector3.Zero(),
-      targetPos: getMesaLocalPos(cfg)
+      targetPos: cfg.offsetExplosion.scale(0.55)
     });
   }
 
@@ -1881,7 +2241,7 @@ const createScene = async function () {
       if (selItem.montada && !selItem.desprendida) {
         hintEl.textContent = `✅ [${selItem.cfg.code}] ya está montada. Selecciona otra o haz clic en la lista para desmontarla.`;
       } else {
-        hintEl.textContent = `✋ Agarra [${selItem.cfg.code}] en su mesa y arrástrala hasta su silueta 3D en el chasis.`;
+        hintEl.textContent = `🧰 [${selItem.cfg.code}] está en el catálogo. Elige su variante .glb y pulsa "Montar" o [E].`;
       }
     }
 
@@ -2363,16 +2723,22 @@ const createScene = async function () {
       if (p.wheelSpinNode) p.wheelSpinNode.rotation.set(0, 0, 0);
 
       if (p.montada) {
+        p.pivot.setEnabled(true);
         p.pivot.position.set(0, 0, 0);
         p.targetPos.set(0, 0, 0);
         p.li.classList.remove("danada");
         p.li.classList.add("montada");
         p.li.querySelector(".estado-dot").textContent = "Montada ✓";
+        const mb = p.li.querySelector(".pieza-mount-btn");
+        if (mb) mb.textContent = "✖ Quitar";
       } else {
-        p.pivot.position.copyFrom(getMesaLocalPos(p.cfg));
-        p.targetPos.copyFrom(p.cfg.posMesa);
+        p.pivot.setEnabled(false);
+        p.pivot.position.copyFrom(p.cfg.offsetExplosion.scale(0.55));
+        p.targetPos.copyFrom(p.cfg.offsetExplosion.scale(0.55));
         p.li.classList.remove("danada", "montada");
-        p.li.querySelector(".estado-dot").textContent = "En mesa";
+        p.li.querySelector(".estado-dot").textContent = "En catálogo";
+        const mb = p.li.querySelector(".pieza-mount-btn");
+        if (mb) mb.textContent = "➕ Montar";
       }
     });
 
@@ -2446,7 +2812,7 @@ const createScene = async function () {
     piezasEstado.forEach((p) => {
       if (p.desprendida) return;
       if (!p.montada) {
-        p.targetPos = getMesaLocalPos(p.cfg);
+        p.targetPos = p.cfg.offsetExplosion.scale(0.55);
       } else if (vistaExplosion) {
         p.targetPos = p.cfg.offsetExplosion.clone();
       } else {
@@ -2484,8 +2850,15 @@ const createScene = async function () {
     }
 
     item.montada = montar;
+    item.pivot.setEnabled(montar);
+    if (montar) {
+      item.pivot.position.copyFrom(item.cfg.offsetExplosion.scale(0.55));
+    }
     item.li.classList.toggle("montada", montar);
-    item.li.querySelector(".estado-dot").textContent = montar ? "Montada ✓" : "En mesa";
+    const dotEl = item.li.querySelector(".estado-dot");
+    if (dotEl) dotEl.textContent = montar ? "Montada ✓" : "En catálogo";
+    const mBtn = item.li.querySelector(".pieza-mount-btn");
+    if (mBtn) mBtn.textContent = montar ? "✖ Quitar" : "➕ Montar";
 
     syncPhysicsFromAssembledParts();
     recalcularDestinos();
@@ -2503,7 +2876,7 @@ const createScene = async function () {
     }
 
     if (piezasEstado.every((p) => p.montada && !p.desprendida) && !vistaExplosion) {
-      mostrarToast("¡Auto armado (36/36)! Portón abierto y carril libre: pulsa [W] para salir al Campus UPV.");
+      mostrarToast("🏁 ¡Auto armado (36/36)! Portón abierto: pulsa [W] para salir al Circuito F1 UPV Solar GP.");
     }
   }
 
@@ -3063,6 +3436,22 @@ createScene().then((scene) => {
     item.wheelSteerNode = wheelSteerNode;
     item.wheelSpinNode = wheelSpinNode;
     item.pivot.position.copyFrom(prevPos);
+    item.pivot.setEnabled(item.montada || item.desprendida);
+    const nomEl = item.li.querySelector(".pieza-nombre-txt");
+    if (nomEl) nomEl.textContent = v.nombre;
+    const selEl = item.li.querySelector(".pieza-var-select");
+    if (selEl) selEl.value = String(varIdx);
+    const metaEl = item.li.querySelector(".pieza-card-meta");
+    if (metaEl) {
+      const varsArr = PIEZAS_VARIANTES[item.cfg.id] || [];
+      metaEl.innerHTML = `
+        <span class="meta-chip">⚖️ ${v.masa} kg</span>
+        <span class="meta-chip">🌬️ ΔCd ${v.deltaCd >= 0 ? "+" : ""}${v.deltaCd}</span>
+        ${v.potenciaSolar ? `<span class="meta-chip solar">☀️ ${v.potenciaSolar}W</span>` : ""}
+        ${v.capacidadBat ? `<span class="meta-chip bat">🔋 ${v.capacidadBat}kWh</span>` : ""}
+        ${varsArr.length > 1 ? `<span class="meta-chip vars">${varsArr.length} opciones .glb</span>` : ""}
+      `;
+    }
 
     // Actualizar texto en lista y selector
     const spanNombre = item.li.querySelector(".pieza-left span:last-child");
@@ -3117,7 +3506,7 @@ createScene().then((scene) => {
         <div class="cat-card-top">
           <span class="cat-card-code">#${item.cfg.code}</span>
           <span class="cat-card-status ${item.montada && !item.desprendida ? "ok" : ""}">
-            ${item.montada && !item.desprendida ? "✓ Montada" : "En mesa"}
+            ${item.montada && !item.desprendida ? "✓ Montada" : "En catálogo"}
           </span>
         </div>
         <div class="cat-card-title">${item.cfg.nombre}</div>
@@ -3148,11 +3537,12 @@ createScene().then((scene) => {
       btnSel.type = "button";
       btnSel.className = "cat-select-btn";
       btnSel.textContent = item.montada && !item.desprendida
-        ? "Seleccionar pieza montada"
-        : "🎯 Escoger para arrastrar y montar";
+        ? "✖ Desmontar pieza"
+        : "➕ Montar en el auto ahora";
       btnSel.addEventListener("click", () => {
-        seleccionarPieza(idx, true);
-        if (modalCatalogo) modalCatalogo.classList.add("hidden");
+        moverPieza(idx, !(item.montada && !item.desprendida));
+        seleccionarPieza(idx, false);
+        renderCatalogoModal();
       });
       card.appendChild(btnSel);
       catalogoGrid.appendChild(card);
@@ -3185,6 +3575,35 @@ createScene().then((scene) => {
   // =========================================================================
   // MINIMIZAR / RESTAURAR RECUADROS HUD
   // =========================================================================
+
+  // Filtros y buscador en vivo del Catálogo Lateral (#panel-piezas)
+  let sideCatFilter = "todas";
+  const sideSearchInput = document.getElementById("catalogo-side-search");
+  function filtrarCatalogoLateral() {
+    const q = (sideSearchInput?.value || "").trim().toLowerCase();
+    piezasEstado.forEach((p) => {
+      const grp = p.li.dataset.grupo || "";
+      const hasV = p.li.dataset.tieneVars === "1";
+      let visible = true;
+      if (sideCatFilter === "variantes" && !hasV) visible = false;
+      else if (sideCatFilter !== "todas" && sideCatFilter !== "variantes" && grp !== sideCatFilter) visible = false;
+      if (visible && q) {
+        const txt = (p.cfg.nombre + " " + p.cfg.code + " " + p.cfg.material).toLowerCase();
+        if (!txt.includes(q)) visible = false;
+      }
+      p.li.style.display = visible ? "" : "none";
+    });
+  }
+  document.querySelectorAll("#side-cat-tabs .side-cat-tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll("#side-cat-tabs .side-cat-tab").forEach((t) => t.classList.remove("active"));
+      tab.classList.add("active");
+      sideCatFilter = tab.getAttribute("data-side-cat") || "todas";
+      filtrarCatalogoLateral();
+    });
+  });
+  sideSearchInput?.addEventListener("input", filtrarCatalogoLateral);
+
   function toggleMinimizarPanel(targetId, forceState = null) {
     const el = document.getElementById(targetId);
     if (!el) return;

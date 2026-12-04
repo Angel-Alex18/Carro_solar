@@ -51,19 +51,28 @@
   <aside id="panel-piezas" class="glass-panel">
     <div class="panel-header">
       <div class="badge-row">
-        <span class="badge">UPV VICTORIA • TALLER SOLAR</span>
-        <span class="badge solar">36 PIEZAS + VARIANTES</span>
-        <button class="panel-min-btn" data-min-target="panel-piezas" title="Minimizar panel de piezas">−</button>
+        <span class="badge">UPV SOLAR GP • CIRCUITO F1</span>
+        <span class="badge solar">CATÁLOGO 36 PIEZAS + .GLB</span>
+        <button class="panel-min-btn" data-min-target="panel-piezas" title="Minimizar catálogo de piezas">−</button>
       </div>
-      <h1 id="app-main-title">Auto de Carreras Solar</h1>
-      <p id="app-subtitle" class="sub"><b>1. Escoge una pieza</b> abajo o en la mesa. <b>2. Agárrala y arrástrala</b> hasta su silueta holográfica en el chasis.</p>
+      <h1 id="app-main-title">Catálogo Auto Solar F1</h1>
+      <p id="app-subtitle" class="sub"><b>1. Elige categoría y variante .glb</b> en el catálogo. <b>2. Pulsa Montar</b> para armar tu prototipo y probarlo en la pista F1.</p>
     </div>
 
     <div id="selector-pieza-box" class="selector-pieza-box">
-      <label for="select-pieza-activa" class="selector-label">🎯 Pieza seleccionada para montar:</label>
-      <select id="select-pieza-activa" class="selector-dropdown" aria-label="Seleccionar pieza para montar"></select>
-      <div id="selector-hint" class="selector-hint">Agarra la pieza resaltada en la mesa y suéltala en su guía 3D.</div>
-      <button id="btn-abrir-catalogo-panel" class="btn-catalogo-inline" type="button">🧰 Elegir Variantes y Catálogo</button>
+      <div class="side-search-wrap">
+        <input id="catalogo-side-search" type="search" class="side-search-input" placeholder="🔍 Buscar pieza (motor, alerón, carbono...)" aria-label="Buscar pieza en catálogo" />
+      </div>
+      <div id="side-cat-tabs" class="side-cat-tabs">
+        <button type="button" class="side-cat-tab active" data-side-cat="todas">Todas</button>
+        <button type="button" class="side-cat-tab" data-side-cat="variantes">⚡ Variantes</button>
+        <button type="button" class="side-cat-tab" data-side-cat="chasis">Chasis</button>
+        <button type="button" class="side-cat-tab" data-side-cat="motriz">Motriz</button>
+        <button type="button" class="side-cat-tab" data-side-cat="aero">Aero/Solar</button>
+      </div>
+      <select id="select-pieza-activa" class="selector-dropdown" aria-label="Seleccionar pieza para montar" style="display:none;"></select>
+      <div id="selector-hint" class="selector-hint">Selecciona una pieza y su variante .glb para montarla en el chasis.</div>
+      <button id="btn-abrir-catalogo-panel" class="btn-catalogo-inline" type="button">🧰 Abrir Catálogo Expandido (Comparativa)</button>
     </div>
 
     <div class="progress-wrap">
