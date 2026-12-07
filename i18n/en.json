@@ -30,7 +30,10 @@
     "inspect": "Inspect",
     "calculate": "Calculate",
     "next_phase": "Next Phase",
-    "prev_phase": "Previous Phase"
+    "prev_phase": "Previous Phase",
+    "clear_view": "Clear view",
+    "show_ui": "Show interface",
+    "keep_driving": "Keep driving"
   },
   "telemetry": {
     "speed": "Speed",
@@ -55,5 +58,86 @@
   "accessibility": {
     "nav_hint": "Use Tab and arrow keys to navigate. Space or Enter to trigger.",
     "assembled_status": "Assembly status"
+  },
+  "comun": {
+    "ahora_no": "Not now",
+    "cancelar": "Cancel (nothing changes)",
+    "solo_lectura": "Read-only: the work is not modified."
+  },
+  "docente": {
+    "abrir": "Open",
+    "admin": "ADMINISTRATION · READ-ONLY",
+    "alumno": "Student",
+    "bitacora": "Logbook entries",
+    "camara": "You can move the cameras and drive a temporary copy: nothing is saved.",
+    "configuracion": "Configuration",
+    "elige": "Choose a student:",
+    "evidencia": "Evidence by dimension",
+    "experimentos": "Experiments",
+    "guardado": "Saved",
+    "lista": "Student list",
+    "modo": "TEACHER MODE · READ-ONLY",
+    "proyecto": "Project",
+    "resultados": "Last drive",
+    "resumen": "Parameters and results",
+    "ver_resumen": "Parameters and results",
+    "version_nueva": "↻ A newer version exists · Refresh"
+  },
+  "errores": {
+    "sin_permiso": "You do not have permission to open this work.",
+    "sin_sesion": "Sign in to continue."
+  },
+  "guardado": {
+    "abrir_acceso": "Open sign-in",
+    "conflicto": "Your work changed somewhere else",
+    "conflicto_texto": "The server has a newer version (another device or tab). Choose what to keep.",
+    "conservar": "Keep mine",
+    "copia_antigua": "There are old changes on this device",
+    "copia_antigua_texto": "This device saved changes on top of an older version than the server’s. The server version was loaded.",
+    "descartar": "Discard this device’s changes",
+    "local": "No server: only on this device",
+    "nada": "Nothing saved yet",
+    "no": "Could not save yet.",
+    "ok": "Changes saved.",
+    "otra_cuenta": "You signed in with another account: your changes were NOT sent to it.",
+    "reintentar": "↻ Retry",
+    "sesion_vencida": "Your session expired",
+    "sesion_vencida_texto": "Your changes are still on this device. Sign in in another tab with the SAME account and press Retry.",
+    "sin_sesion": "There is no valid session yet.",
+    "titulo": "Server save status",
+    "usar_equipo": "Use this device’s changes",
+    "usar_servidor": "Use the server’s"
+  },
+  "importar": {
+    "aviso": "This will replace your current work.",
+    "error": "Cannot import",
+    "migrado": "File from an earlier version: converted to the current format (detached parts are kept).",
+    "ok": "Work imported.",
+    "reemplazar": "Replace my work",
+    "vista": "Import preview",
+    "grande": "The file is larger than 512 KB or empty."
+  },
+  "migracion": {
+    "importar": "Import into my account",
+    "ok": "Progress imported.",
+    "texto": "Progress saved without an account was found. Import it into your work? (Not automatic: it could belong to someone else.)",
+    "titulo": "This browser has progress from an earlier version"
+  },
+  "roles": {
+    "admin": "Administration · read-only",
+    "alumno": "Student",
+    "docente": "Teacher · read-only"
+  },
+  "sesion": {
+    "catalogo": "← Catalog",
+    "navegacion": "Platform navigation",
+    "panel": "My dashboard",
+    "salir": "Sign out",
+    "sin_servidor": "No server"
+  },
+  "trabajo": {
+    "alumno_sin": "This student has no saved work yet.",
+    "parcial": "Partial restore",
+    "sin": "No saved work: start assembling."
   }
 }

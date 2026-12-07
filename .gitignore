@@ -1,0 +1,27 @@
+# Dependencias: se instalan con `npm ci` desde package-lock.json (SUB-01.01, 01.02)
+node_modules/
+
+# Compilación: se genera con `npm run build`, no se versiona (SUB-01.03)
+dist/
+
+# Datos generados por el servidor de demostración (trabajos, avances, entregas, telemetría)
+data/guardado/
+data/avance/
+data/entregas/
+data/revisiones/
+data/telemetry/
+data/lecciones/
+
+# Temporales y del sistema
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.tmp
+~$*
+capturas-e2e/
+.env
+.env.*

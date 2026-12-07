@@ -1,6 +1,12 @@
 {
-  "title": "Rúbrica de Evaluación de Proyectos - Vehículo Solar",
+  "id": "rubrica-carro-solar",
+  "title": "Rúbrica de Evaluación — Vehículo Solar",
+  "version": "2.0.0",
+  "fecha": "2026-12-04",
+  "cambios": "2.0.0: descriptores con comportamientos observables y evidencia de cada nivel; nivel 0 «Evidencia insuficiente» distinto de desempeño bajo; Arte separado del rendimiento aerodinámico (SUB-21.06–21.10). La versión 1 (sin evidencia declarada) se conserva en docs/historico/rubrics-v1.json.",
+  "justificacion_pesos": "PROPUESTA pendiente de firma del docente responsable. E (25 %) integra al resto: el vehículo debe montarse, configurarse y validarse en pista. M, S y T (20 % cada una) tienen un experimento con predicción propio. A (15 %) se evalúa con una justificación abierta que califica el docente y pesa menos porque su evidencia es cualitativa.",
   "levels": [
+    "Evidencia insuficiente (0)",
     "Inicial (1)",
     "Básico (2)",
     "Autónomo (3)",
@@ -10,51 +16,61 @@
     {
       "area": "Fase M - Matemáticas y Dimensionamiento",
       "weight_pct": 20,
+      "evidencia_observable": "Predicción registrada de velocidad máxima o tiempo antes de conducir, comparada con la medición; explicación del cálculo de par y velocidad.",
       "levels": {
-        "1": "No realiza los cálculos de torque ni engranajes; valores aleatorios.",
-        "2": "Aplica relaciones de engranajes pero con errores en el balance de potencia resistiva.",
-        "3": "Calcula correctamente la relación de transmisión y velocidad teórica con margen de error < 10%.",
-        "4": "Optimiza la curva par-velocidad y justifica analíticamente el punto de operación de máxima eficiencia."
+        "0": "No hay predicción ni cálculo registrado.",
+        "1": "Predicción con error > 40 % y sin explicación.",
+        "2": "Predicción con error 20–40 % o explicación incompleta del cálculo.",
+        "3": "Predicción con error ≤ 20 % y explicación correcta de τ_rueda = τ_motor·G·η.",
+        "4": "Error ≤ 10 % en dos relaciones distintas y justificación del compromiso par–velocidad con la curva del motor."
       }
     },
     {
       "area": "Fase S - Ciencia Fotovoltaica",
       "weight_pct": 20,
+      "evidencia_observable": "Predicción de potencia solar para una elevación dada, medición en el laboratorio y explicación del efecto de la temperatura.",
       "levels": {
-        "1": "Desconoce el impacto del ángulo solar y la temperatura sobre la generación.",
-        "2": "Identifica la relación directa de irradiancia pero omite pérdidas térmicas.",
-        "3": "Modela el comportamiento de potencia en función de la posición cenital del sol.",
-        "4": "Demuestra dominio completo de la curva MPPT, ángulo óptimo y balance energético horario."
+        "0": "No hay experimento solar registrado.",
+        "1": "Predicción sin relación con el ángulo ni la temperatura.",
+        "2": "Predice el efecto del ángulo pero omite la temperatura.",
+        "3": "Predicción con error ≤ 20 % y explica ángulo y temperatura.",
+        "4": "Compara al menos tres elevaciones y explica la energía acumulada en el recorrido."
       }
     },
     {
       "area": "Fase E - Ingeniería y Ensamblaje",
       "weight_pct": 25,
+      "evidencia_observable": "Montaje propio (no automático) de las 24 piezas, recorrido de 450 m completado y justificación escrita de una decisión de diseño.",
       "levels": {
-        "1": "Omite elementos estructurales y de seguridad (arnés, fusibles, EPP).",
-        "2": "Ensambla el vehículo en orden arbitrario sin validar compatibilidad.",
-        "3": "Completa el 100% de los ensambles siguiendo la secuencia técnica y herramientas correctas.",
-        "4": "Ensambla con cero defectos, tiempo óptimo y riguroso protocolo de seguridad en alta tensión."
+        "0": "No montó piezas ni condujo.",
+        "1": "Montaje incompleto o hecho con «Ensamblar todo».",
+        "2": "Montaje propio completo sin prueba en pista o sin justificación.",
+        "3": "Montaje propio y recorrido completo, con justificación.",
+        "4": "Lo anterior y corrige el diseño tras un fallo (choque o batería agotada) con evidencia."
       }
     },
     {
       "area": "Fase T - Tecnología y Telemetría",
       "weight_pct": 20,
+      "evidencia_observable": "Predicción del % de energía recuperada en una frenada, configuración BMS válida (umbral inferior < superior dentro de 2,5–3,65 V) y explicación del resultado.",
       "levels": {
-        "1": "BMS sin calibrar; no recupera energía en frenado.",
-        "2": "Configura protecciones del BMS básicas sin integración de freno regenerativo.",
-        "3": "Ajusta umbrales de tensión de corte y activa la regeneración cinética efectiva.",
-        "4": "Optimiza la curva de recarga, recupera >15% de energía en desaceleración y analiza telemetría."
+        "0": "No hay experimento de frenada registrado.",
+        "1": "Configuración BMS inválida o sin predicción.",
+        "2": "Predicción con error > 20 %.",
+        "3": "Predicción con error ≤ 20 % y explica el límite de carga.",
+        "4": "Compara dos ajustes de regeneración y explica por qué el % depende de la intensidad de frenado."
       }
     },
     {
-      "area": "Fase A - Arte y Aerodinámica",
+      "area": "Fase A - Arte y Diseño",
       "weight_pct": 15,
+      "evidencia_observable": "Justificación escrita de la propuesta visual (forma, color, composición) calificada por el docente. El Cd·A se informa aparte y no califica Arte.",
       "levels": {
-        "1": "Carrocería sin optimización aerodinámica (Cd·A > 0.35 m²).",
-        "2": "Carrocería funcional con perfil convencional y acabado básico.",
-        "3": "Diseño estilizado con Cd·A reducido (< 0.16 m²) y armonía visual.",
-        "4": "Concept car aerodinámico de vanguardia (Cd·A < 0.12 m²), ergonomía y estética de competición."
+        "0": "No hay justificación de diseño.",
+        "1": "Elección sin justificación.",
+        "2": "Justifica solo con gusto personal.",
+        "3": "Relaciona forma y comunicación visual con el propósito del vehículo.",
+        "4": "Integra referencias, coherencia visual y función, y responde a la retroalimentación del docente."
       }
     }
   ]

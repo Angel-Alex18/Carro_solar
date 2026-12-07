@@ -2,8 +2,9 @@ import { t } from "./i18n/index.js";
 import leccionesData from "./lecciones.json";
 import objectivesData from "./objectives.json";
 import rubricsData from "./rubrics.json";
+import { explicacionSuficiente, retroalimentacion } from "./src/core/pedagogia.js";
 
-const STORAGE_KEY = "carro_solar_steam_progress_v3";
+// La clave heredada "carro_solar_steam_progress_v3" solo se lee para migrar (src/core/almacen-usuario.js).
 
 export class SteamManager {
   constructor(options = {}) {
@@ -12,63 +13,25 @@ export class SteamManager {
     this.onBmsChange = options.onBmsChange || (() => {});
     this.onSolarChange = options.onSolarChange || (() => {});
     this.onGearRatioChange = options.onGearRatioChange || (() => {});
+    this.onExplicacion = options.onExplicacion || (() => {});
+    this.onCuestionario = options.onCuestionario || (() => {});
 
     this.progress = {
       M: { unlocked: true, completed: false, gearRatio: 4.2, wheelTorque: 290 },
       S: { unlocked: false, completed: false, irradiance: 1000, angleDeg: 65, cellTemp: 35 },
       E: { unlocked: false, completed: false, assembledCount: 0, totalCount: 24 },
-      T: { unlocked: false, completed: false, vMax: 4.2, vMin: 2.8, regenRatio: 0.50 },
+      T: { unlocked: false, completed: false, vMax: 3.6, vMin: 2.7, regenRatio: 0.50 }, // LiFePO4 (SUB-16.01, 16.03)
       A: { unlocked: false, completed: false, concept: "catamaran", color: "#0b4f8a", cdA: 0.119 }
     };
 
     this.quizAnswers = {};
     this.currentPhase = "M";
-    this.isTeacherMode = false;
-
-    this.loadProgress();
-    this.checkUrlTeacherMode();
+    // El modo de solo lectura lo decide el servidor (rol/permiso), no la URL ni un botón (SUB-03.04).
+    this.isTeacherMode = Boolean(options.soloLectura);
   }
 
-  checkUrlTeacherMode() {
-    if (typeof window !== "undefined") {
-      const urlParams = new URLSearchParams(window.location.search);
-      if (urlParams.get("role") === "teacher" || urlParams.get("modo") === "profesor") {
-        this.isTeacherMode = true;
-      }
-    }
-  }
-
-  loadProgress() {
-    if (typeof localStorage === "undefined") return;
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const data = JSON.parse(raw);
-        if (data.progress) this.progress = { ...this.progress, ...data.progress };
-        if (data.currentPhase) this.currentPhase = data.currentPhase;
-        if (data.quizAnswers) this.quizAnswers = data.quizAnswers;
-      }
-    } catch (e) {
-      console.warn("No se pudo cargar el progreso STEAM desde localStorage:", e);
-    }
-  }
-
+  /** El progreso STEAM forma parte del estado del carro y se guarda con él (por usuario y proyecto, SUB-05.02, 05.05). */
   saveProgress() {
-    if (typeof localStorage === "undefined") return;
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({
-        progress: this.progress,
-        currentPhase: this.currentPhase,
-        quizAnswers: this.quizAnswers,
-        timestamp: Date.now()
-      }));
-    } catch (e) {
-      console.warn("Error guardando progreso STEAM en localStorage:", e);
-    }
-  }
-
-  setTeacherMode(enabled) {
-    this.isTeacherMode = enabled;
     this.onStateChange();
   }
 
@@ -82,14 +45,44 @@ export class SteamManager {
         this.progress[nextKey].unlocked = true;
         this.currentPhase = nextKey;
       }
-      this.saveProgress();
       this.onStateChange();
     }
   }
 
+  /**
+   * Antes de completar una fase el alumno explica su decisión (SUB-20.07, 20.10). Se inserta un campo en el modal
+   * y se intercepta el botón principal en fase de captura: sin explicación suficiente la fase no se completa.
+   */
+  exigirExplicacion(fase) {
+    const card = document.querySelector("#steam-modal-overlay .steam-modal-card");
+    const pie = card?.querySelector(".modal-footer");
+    const boton = pie?.querySelector(".btn-primary");
+    if (!pie || !boton || this.isTeacherMode) return;
+    const caja = document.createElement("div");
+    caja.className = "explicacion-fase";
+    caja.innerHTML = `<label for="explicacion-${fase}">Explica con tus palabras por qué elegiste estos valores (mín. 40 caracteres; se guarda en tu bitácora):</label>
+      <textarea id="explicacion-${fase}" rows="3" maxlength="1200"></textarea><p class="nota" role="status" aria-live="polite"></p>`;
+    pie.before(caja);
+    const area = caja.querySelector("textarea"); const nota = caja.querySelector(".nota");
+    boton.addEventListener("click", (ev) => {
+      if (!explicacionSuficiente(area.value)) {
+        ev.stopImmediatePropagation(); ev.preventDefault();
+        nota.textContent = "Falta tu explicación: describe qué cambiaste y qué esperas que ocurra.";
+        area.focus();
+        return;
+      }
+      this.onExplicacion(fase, area.value.trim());
+    }, { capture: true });
+  }
+
   openPhaseModal(phaseKey) {
     if (!this.progress[phaseKey].unlocked && !this.isTeacherMode) {
-      alert(`⚠️ La fase ${phaseKey} está bloqueada. Completa las fases STEAM previas (M → S → E → T → A) o revisa en Modo Profesor.`);
+      // Sin alert() bloqueante: aviso en la página y estado accesible (SUB-23.02).
+      const aviso = document.getElementById("toast-alerta");
+      if (aviso) {
+        aviso.textContent = `🔒 La fase ${phaseKey} está bloqueada: completa antes las fases previas (M → S → E → T → A).`;
+        aviso.classList.remove("hidden"); clearTimeout(aviso._timer); aviso._timer = setTimeout(() => aviso.classList.add("hidden"), 3400);
+      }
       return;
     }
 
@@ -102,6 +95,7 @@ export class SteamManager {
       case "T": this.renderTechModal(); break;
       case "A": this.renderArtModal(); break;
     }
+    if (phaseKey !== "E") this.exigirExplicacion(phaseKey);
   }
 
   openCurriculumModal() {
@@ -190,6 +184,7 @@ export class SteamManager {
         const chosen = parseInt(btn.getAttribute("data-idx"), 10);
         const correct = parseInt(btn.getAttribute("data-ans"), 10);
         const modObj = leccionesData.find((m) => m.id === modId);
+        this.onCuestionario(modId, chosen);
         const fbEl = document.getElementById(`quiz-fb-${modId}`);
 
         if (chosen === correct) {
@@ -205,7 +200,7 @@ export class SteamManager {
           btn.style.borderColor = "#f87171";
           if (fbEl) {
             fbEl.style.color = "#fca5a5";
-            fbEl.innerText = "✗ Respuesta incorrecta. Revisa la fórmula física e intenta de nuevo.";
+            fbEl.innerText = "✗ " + (modObj?.preguntas?.[0] ? retroalimentacion(modObj.preguntas[0], chosen).texto : "Revisa la lección e intenta de nuevo."); // SUB-20.08
           }
         }
         const okCount = Object.values(this.quizAnswers).filter(Boolean).length;
@@ -426,17 +421,17 @@ export class SteamManager {
           <button id="modal-close-btn" class="close-x">&times;</button>
         </div>
         <p class="modal-intro">
-          Configura los parámetros de seguridad del Battery Management System (BMS) y la intensidad del freno regenerativo para recargar el pack LiFePO4 al desacelerar.
+          Configura los límites de seguridad del BMS para el pack LiFePO4 (30 celdas en serie, 96 V nominales) y la intensidad del freno regenerativo. Rango de la química: 2,5–3,65 V por celda.
         </p>
         <div class="calc-box">
           <div class="calc-row">
             <label>Tensión Máxima de Celda (Corte por Sobrecarga):</label>
-            <input type="range" id="input-bms-vmax" min="3.6" max="4.3" step="0.05" value="${this.progress.T.vMax}" />
+            <input type="range" id="input-bms-vmax" min="3.4" max="3.65" step="0.05" value="${this.progress.T.vMax}" />
             <span id="val-bms-vmax" class="highlight-val">${this.progress.T.vMax} V</span>
           </div>
           <div class="calc-row">
             <label>Tensión Mínima de Celda (Corte por Subtensión):</label>
-            <input type="range" id="input-bms-vmin" min="2.4" max="3.2" step="0.05" value="${this.progress.T.vMin}" />
+            <input type="range" id="input-bms-vmin" min="2.5" max="3.0" step="0.05" value="${this.progress.T.vMin}" />
             <span id="val-bms-vmin" class="highlight-val">${this.progress.T.vMin} V</span>
           </div>
           <div class="calc-row">
@@ -445,10 +440,10 @@ export class SteamManager {
             <span id="val-regen-ratio" class="highlight-val">${Math.round(this.progress.T.regenRatio * 100)} %</span>
           </div>
           <div class="calc-results">
-            <div class="kpi-mini"><span>Energía Recuperable en Frenada:</span><b id="calc-regen-kwh" style="color: #30d158;">~18 % extra</b></div>
-            <div class="kpi-mini"><span>Ventana Segura de Operación:</span><b id="calc-bms-window">2.80V - 4.20V</b></div>
+            <div class="kpi-mini"><span>Energía Recuperable en Frenada:</span><b id="calc-regen-kwh" style="color: #30d158;">depende del recorrido</b></div>
+            <div class="kpi-mini"><span>Ventana Segura de Operación:</span><b id="calc-bms-window">2.70V - 3.60V</b></div>
           </div>
-          <div id="tech-feedback" class="feedback-msg">Configuración recomendada para celdas LiFePO4 / NMC de alta corriente.</div>
+          <div id="tech-feedback" class="feedback-msg">Valores típicos LiFePO4: carga hasta 3,6 V; descarga hasta 2,7 V.</div>
         </div>
         <div class="modal-footer">
           <button id="btn-valida-tech" class="btn-primary" ${this.isTeacherMode ? 'disabled title="Modo Profesor (Lectura)"' : ''}>
@@ -478,20 +473,21 @@ export class SteamManager {
       vVmin.innerText = `${vmin.toFixed(2)} V`;
       vRegen.innerText = `${regen} %`;
 
-      resRegen.innerText = `~${Math.round(regen * 0.35)}% autonomía recuperada`;
+      // No se promete un porcentaje fijo: se mide en el recorrido (Laboratorio → Energía) (SUB-18.10).
+      resRegen.innerText = regen === 0 ? "sin regeneración" : `${regen} % del frenado pedido al motor; mídelo en pista`;
       resWin.innerText = `${vmin.toFixed(2)}V - ${vmax.toFixed(2)}V`;
 
       this.onBmsChange(vmax, vmin, regen / 100);
 
-      if (vmax > 4.25) {
+      if (vmax > 3.6) {
         feedback.className = "feedback-msg warning";
-        feedback.innerText = "⚠️ Peligro: Tensión de corte >4.25V puede inducir degradación química acelerada.";
+        feedback.innerText = "⚠️ Por encima de 3,6 V por celda el LiFePO4 casi no gana energía y envejece más rápido.";
       } else if (vmin < 2.6) {
         feedback.className = "feedback-msg warning";
-        feedback.innerText = "⚠️ Peligro: Tensión de corte <2.6V arriesga daño permanente por descarga profunda.";
+        feedback.innerText = "⚠️ Por debajo de 2,6 V por celda se arriesga descarga profunda.";
       } else {
         feedback.className = "feedback-msg success";
-        feedback.innerText = "✓ Configuración segura y óptima verificada por el estándar de seguridad automotriz.";
+        feedback.innerText = "✓ Dentro de la ventana típica del LiFePO4 (modelo didáctico, no certificación).";
       }
     };
 
@@ -613,7 +609,7 @@ export class SteamManager {
     });
   }
 
-  showMissionModal(success, telemetry, onAction) {
+  showMissionModal(success, telemetry, onAction, onContinue) {
     this.removeExistingModal();
     const modal = document.createElement("div");
     modal.id = "steam-modal-overlay";
@@ -634,15 +630,22 @@ export class SteamManager {
           <div>Energía Solar (P_pv): <b>${telemetry.solarPowerW} W</b></div>
         </div>
         <div class="modal-buttons-row">
-          <button id="btn-result-action" class="btn-primary">Volver al Taller y Optimizar</button>
+          ${success && onContinue ? `<button id="btn-result-continue" type="button" class="btn-secondary">${t("buttons.keep_driving", "Seguir conduciendo")}</button>` : ""}
+          <button id="btn-result-action" type="button" class="btn-primary">${t("buttons.back_workshop", "Volver al Taller")}</button>
         </div>
       </div>
     `;
     document.body.appendChild(modal);
+    // Se cierra primero el aviso; si la acción fallara, el aviso ya no bloquea la pantalla (antes quedaba atascado).
     document.getElementById("btn-result-action").addEventListener("click", () => {
       this.removeExistingModal();
-      if (onAction) onAction();
+      try { if (onAction) onAction(); } catch (err) { console.error("Error al volver al taller:", err); }
     });
+    document.getElementById("btn-result-continue")?.addEventListener("click", () => {
+      this.removeExistingModal();
+      try { if (onContinue) onContinue(); } catch (err) { console.error(err); }
+    });
+    document.getElementById("btn-result-action").focus();
   }
 
   removeExistingModal() {

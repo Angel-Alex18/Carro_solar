@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "carro-solar/estado-v1",
+  "title": "Estado del carro solar (v1)",
+  "description": "Contrato de estado del carro (src/core/estado-carro.js). configuracion = decisiones; montaje = piezas por id estable; resultados = mediciones; aprendizaje = evidencia educativa. La identidad la asigna el servidor.",
+  "type": "object",
+  "required": [
+    "esquema",
+    "version",
+    "configuracion",
+    "montaje"
+  ],
+  "properties": {
+    "esquema": {
+      "const": "carro-solar/estado"
+    },
+    "version": {
+      "const": 1
+    },
+    "configuracion": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "transmision": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "relacion": {
+              "type": "number",
+              "minimum": 2,
+              "maximum": 8
+            }
+          }
+        },
+        "solar": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "irradiancia": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1200
+            },
+            "elevacionDeg": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 90
+            },
+            "temperaturaCeldaC": {
+              "type": "number",
+              "minimum": -10,
+              "maximum": 90
+            }
+          }
+        },
+        "ambiente": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "vientoMs": {
+              "type": "number",
+              "minimum": -15,
+              "maximum": 15
+            },
+            "pendienteRad": {
+              "type": "number",
+              "minimum": -0.35,
+              "maximum": 0.35
+            },
+            "sombra": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "bms": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "vMaxCelda": {
+              "type": "number",
+              "minimum": 3.4,
+              "maximum": 3.65
+            },
+            "vMinCelda": {
+              "type": "number",
+              "minimum": 2.5,
+              "maximum": 3.0
+            },
+            "regen": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.9
+            }
+          }
+        },
+        "carroceria": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "concepto": {
+              "enum": [
+                "bullet",
+                "catamaran",
+                "highdownforce"
+              ]
+            },
+            "color": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            }
+          }
+        }
+      }
+    },
+    "montaje": {
+      "type": "object",
+      "properties": {
+        "piezas": {
+          "type": "array",
+          "maxItems": 24,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "estado"
+            ],
+            "properties": {
+              "id": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 24
+              },
+              "estado": {
+                "enum": [
+                  "mesa",
+                  "montada",
+                  "desprendida"
+                ]
+              },
+              "por": {
+                "enum": [
+                  "alumno",
+                  "automatico",
+                  null
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "resultados": {
+      "type": "object",
+      "properties": {
+        "ultimaConduccion": {
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      }
+    },
+    "aprendizaje": {
+      "type": "object",
+      "properties": {
+        "faseActual": {
+          "enum": [
+            "M",
+            "S",
+            "E",
+            "T",
+            "A"
+          ]
+        },
+        "fases": {
+          "type": "object"
+        },
+        "cuestionario": {
+          "type": "object"
+        },
+        "bitacora": {
+          "type": "array",
+          "maxItems": 200
+        },
+        "lecciones": {
+          "type": "array",
+          "maxItems": 200
+        },
+        "experimentos": {
+          "type": "array",
+          "maxItems": 200
+        }
+      }
+    }
+  }
+}

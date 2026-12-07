@@ -1,0 +1,11 @@
+{
+  "_nota": "Cuentas de DEMOSTRACIÓN del servidor local (server/servidor.mjs). En STEAM la identidad y los roles los da la plataforma.",
+  "usuarios": [
+    { "id": "alumno-demo", "nombre": "Alumno de demostración", "rol": "alumno", "grupo": "grupo-a" },
+    { "id": "alumna-2", "nombre": "Alumna 2", "rol": "alumno", "grupo": "grupo-a" },
+    { "id": "alumno-b1", "nombre": "Alumno del grupo B", "rol": "alumno", "grupo": "grupo-b" },
+    { "id": "docente-demo", "nombre": "Docente de demostración", "rol": "docente", "grupos": ["grupo-a"] },
+    { "id": "docente-b", "nombre": "Docente del grupo B", "rol": "docente", "grupos": ["grupo-b"] },
+    { "id": "admin-demo", "nombre": "Administración", "rol": "administrador" }
+  ]
+}

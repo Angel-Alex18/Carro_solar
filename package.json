@@ -1,7 +1,7 @@
 {
-  "name": "carro_solar",
-  "version": "1.0.0",
-  "description": "Crear un simulador de como armar un carro de carreras desde 0",
+  "name": "carro-solar",
+  "version": "2.0.0",
+  "description": "Simulador educativo 3D (Babylon.js) para diseñar, ensamblar y probar un vehículo solar con fases STEAM (M-S-E-T-A).",
   "homepage": "https://github.com/Angel-Alex18/Carro_solar#readme",
   "bugs": {
     "url": "https://github.com/Angel-Alex18/Carro_solar/issues"
@@ -10,14 +10,20 @@
     "type": "git",
     "url": "git+https://github.com/Angel-Alex18/Carro_solar.git"
   },
-  
   "license": "ISC",
   "author": "",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.js",
+    "servidor": "node server/servidor.mjs",
+    "demo": "node server/servidor.mjs",
+    "demo:dist": "CARRO_MODO=dist node server/servidor.mjs",
+    "auditar": "node tools/auditar-repo.mjs",
+    "validar": "npm run auditar && npm test && npm run build",
+    "e2e": "python3 tools/e2e_navegador.py"
   },
   "dependencies": {
     "@babylonjs/core": "^9.32.1",
@@ -25,5 +31,9 @@
   },
   "devDependencies": {
     "vite": "^8.3.5"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0",
+    "npm": ">=10"
   }
 }

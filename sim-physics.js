@@ -1,4 +1,16 @@
-import { Vector3 } from "@babylonjs/core";
+import { Vector3 } from "@babylonjs/core/Maths/math.vector.js"; // importación profunda: también funciona en Node (pruebas)
+
+/** Valor numérico de una opción: acepta 0 como válido y rechaza NaN/Infinity (SUB-14.01, 14.02). */
+export function opcionNumerica(valor, defecto, nombre = "valor") {
+  if (valor === undefined || valor === null) return defecto;
+  const n = Number(valor);
+  if (!Number.isFinite(n)) throw new RangeError(`${nombre} debe ser un número finito (recibido: ${valor})`);
+  return n;
+}
+const finito = (v, nombre) => { const n = Number(v); if (!Number.isFinite(n)) throw new RangeError(`${nombre} debe ser un número finito (recibido: ${v})`); return n; };
+
+/** Química del pack (SUB-16.01): el modelo 12 es LiFePO4 → 3,2 V nominal, ventana segura 2,5–3,65 V por celda. */
+export const QUIMICA_LFP = Object.freeze({ nombre: "LiFePO4", vNominalCelda: 3.2, vMinCelda: 2.5, vMaxCelda: 3.65, fuente: "Hojas de datos típicas LFP (p. ej. A123/CATL): 3,2 V nominal; corte 2,5 V; carga 3,65 V" });
 
 /**
  * Motor Físico y de Dinámica Vehicular de Competición (World Solar Challenge)
@@ -13,81 +25,85 @@ import { Vector3 } from "@babylonjs/core";
 
 export class SolarVehiclePhysics {
   constructor(options = {}) {
-    this.mass = options.mass || 285.0;
-    this.wheelRadius = options.wheelRadius || 0.28;
-    this.wheelbase = options.wheelbase || 1.95;
-    this.trackWidth = options.trackWidth || 1.35;
-    this.cgHeight = options.cgHeight || 0.38;
-    this.gravity = options.gravity || 9.81;
-    this.forwardAxis = options.forwardAxis || "z";
+    this.mass = opcionNumerica(options.mass, 285.0, "mass");
+    this.wheelRadius = opcionNumerica(options.wheelRadius, 0.28, "wheelRadius");
+    this.wheelbase = opcionNumerica(options.wheelbase, 1.95, "wheelbase");
+    this.trackWidth = opcionNumerica(options.trackWidth, 1.35, "trackWidth");
+    this.cgHeight = opcionNumerica(options.cgHeight, 0.38, "cgHeight");
+    this.gravity = opcionNumerica(options.gravity, 9.81, "gravity");
+    this.forwardAxis = options.forwardAxis === "x" ? "x" : "z";
 
-    this.wheelInertia = options.wheelInertia || 0.18;
-    this.motorRotorInertia = options.motorRotorInertia || 0.016;
-    this.gearRatio = options.gearRatio || 4.2;
-    this.transEfficiency = options.transEfficiency || 0.96;
+    this.wheelInertia = opcionNumerica(options.wheelInertia, 0.18, "wheelInertia");
+    this.motorRotorInertia = opcionNumerica(options.motorRotorInertia, 0.016, "motorRotorInertia");
+    this.gearRatio = opcionNumerica(options.gearRatio, 4.2, "gearRatio");
+    this.transEfficiency = opcionNumerica(options.transEfficiency, 0.96, "transEfficiency");
 
-    this.crr = options.crr || 0.0035;
-    this.tireFrictionCoeff = options.tireFrictionCoeff || 0.92;
-    this.roadSlopeAngle = options.roadSlopeAngle || 0.0;
+    this.crr = opcionNumerica(options.crr, 0.0035, "crr");
+    this.tireFrictionCoeff = opcionNumerica(options.tireFrictionCoeff, 0.92, "tireFrictionCoeff");
+    this.roadSlopeAngle = opcionNumerica(options.roadSlopeAngle, 0.0, "roadSlopeAngle");
     this.mechDriveFactor = 1.0;
     this.mechGripFactor = 1.0;
 
-    this.baseCd = options.baseCd !== undefined ? options.baseCd : 0.135;
-    this.baseFrontalArea = options.baseFrontalArea !== undefined ? options.baseFrontalArea : 0.88;
+    this.baseCd = opcionNumerica(options.baseCd, 0.135, "baseCd");
+    this.baseFrontalArea = opcionNumerica(options.baseFrontalArea, 0.88, "baseFrontalArea");
     this.cd = this.baseCd;
     this.frontalArea = this.baseFrontalArea;
     this.cdA = this.cd * this.frontalArea;
-    this.airDensity = options.airDensity || 1.204;
-    this.headwindSpeed = options.headwindSpeed || 0.0;
+    this.airDensity = opcionNumerica(options.airDensity, 1.204, "airDensity");
+    this.headwindSpeed = opcionNumerica(options.headwindSpeed, 0.0, "headwindSpeed");
     this.assembledAeroDeltas = new Map();
 
-    this.maxTorque = options.maxTorque || 82.0;
-    this.maxMotorPower = options.maxMotorPower || 4000.0;
-    this.maxRpm = options.maxRpm || 4800.0;
-    this.maxReverseSpeed = options.maxReverseSpeed || 5.0;
+    this.maxTorque = opcionNumerica(options.maxTorque, 82.0, "maxTorque");
+    this.maxMotorPower = opcionNumerica(options.maxMotorPower, 4000.0, "maxMotorPower");
+    this.maxRpm = opcionNumerica(options.maxRpm, 4800.0, "maxRpm");
+    this.maxReverseSpeed = opcionNumerica(options.maxReverseSpeed, 5.0, "maxReverseSpeed");
     this.kt = 0.58;
     this.rm = 0.038;
-    this.inverterEfficiency = options.inverterEfficiency || 0.96;
-    this.motorThermalCapacity = options.motorThermalCapacity || 2800.0;
-    this.motorThermalResistance = options.motorThermalResistance || 0.42;
+    this.inverterEfficiency = opcionNumerica(options.inverterEfficiency, 0.96, "inverterEfficiency");
+    this.motorThermalCapacity = opcionNumerica(options.motorThermalCapacity, 2800.0, "motorThermalCapacity");
+    this.motorThermalResistance = opcionNumerica(options.motorThermalResistance, 0.42, "motorThermalResistance");
     this.motorTempC = 30.0;
+    this.maxMotorRpmUsable = this.maxRpm; // limitador de régimen (SUB-17.05)
 
-    this.batteryCapacityKwh = options.batteryCapacityKwh || 5.2;
-    this.nominalVoltage = options.nominalVoltage || 96.0;
-    this.seriesCells = options.seriesCells || 30;
+    this.batteryCapacityKwh = opcionNumerica(options.batteryCapacityKwh, 5.2, "batteryCapacityKwh");
+    this.nominalVoltage = opcionNumerica(options.nominalVoltage, 96.0, "nominalVoltage");
+    this.seriesCells = opcionNumerica(options.seriesCells, 30, "seriesCells");
     this.capacityAh = (this.batteryCapacityKwh * 1000.0) / this.nominalVoltage;
-    this.soc = options.initialSoc !== undefined ? options.initialSoc : 88.0;
-    this.coulombicEfficiency = options.coulombicEfficiency || 0.995;
-    this.internalResistanceRef = options.internalResistance || 0.065;
+    this.soc = opcionNumerica(options.initialSoc, 88.0, "initialSoc");
+    this.coulombicEfficiency = opcionNumerica(options.coulombicEfficiency, 0.995, "coulombicEfficiency");
+    this.internalResistanceRef = opcionNumerica(options.internalResistance, 0.065, "internalResistance");
     this.alphaR = -0.004;
     this.batteryTempC = 27.5;
 
     this.maxContinuousDischargeCurrent = 160.0;
     this.maxChargeCurrent = 75.0;
-    this.cellVMin = 2.80;
-    this.cellVMax = 4.20;
+    this.quimica = QUIMICA_LFP;
+    this.cellVMin = QUIMICA_LFP.vMinCelda;
+    this.cellVMax = QUIMICA_LFP.vMaxCelda;
     this.bmsUndervoltageThreshold = this.cellVMin;
     this.bmsOvervoltageThreshold = this.cellVMax;
 
-    this.regenBrakeRatio = options.regenBrakeRatio || 0.50;
-    this.maxRegenTorque = options.maxRegenTorque || 28.0;
-    this.maxRegenPower = options.maxRegenPower || 2800.0;
-    this.regenEfficiency = options.regenEfficiency || 0.74;
+    this.regenBrakeRatio = opcionNumerica(options.regenBrakeRatio, 0.50, "regenBrakeRatio");
+    this.maxRegenTorque = opcionNumerica(options.maxRegenTorque, 28.0, "maxRegenTorque");
+    this.maxRegenPower = opcionNumerica(options.maxRegenPower, 2800.0, "maxRegenPower");
+    this.regenEfficiency = opcionNumerica(options.regenEfficiency, 0.74, "regenEfficiency");
     this.minRegenVelocity = 1.0;
+    // Freno de emergencia (SUB-13.08): fricción máxima y SIN regeneración; el freno normal mezcla regeneración + fricción.
+    this.frenoEmergencia = false;
     this.regenActive = false;
     this.regenPowerW = 0.0;
 
-    this.solarIrradiance = options.solarIrradiance || 1000.0;
-    this.diffuseIrradiance = options.diffuseIrradiance || 140.0;
+    this.solarIrradiance = opcionNumerica(options.solarIrradiance, 1000.0, "solarIrradiance");
+    this.diffuseIrradiance = opcionNumerica(options.diffuseIrradiance, 140.0, "diffuseIrradiance");
     this.sunElevationAngleDeg = 65.0;
-    this.panelArea = options.panelArea || 4.0;
+    this.panelArea = opcionNumerica(options.panelArea, 4.0, "panelArea");
     this.hasSolarPanels = true;
-    this.cellEfficiency = options.cellEfficiency || 0.238;
-    this.cellTempCoeff = options.cellTempCoeff || -0.0036;
+    this.cellEfficiency = opcionNumerica(options.cellEfficiency, 0.238, "cellEfficiency");
+    this.cellTempCoeff = opcionNumerica(options.cellTempCoeff, -0.0036, "cellTempCoeff");
     this.cellTemperature = 35.0;
-    this.noct = options.noct || 45.0;
-    this.mpptEfficiency = options.mpptEfficiency || 0.97;
-    this.dirtFactor = options.dirtFactor || 0.98;
+    this.noct = opcionNumerica(options.noct, 45.0, "noct");
+    this.mpptEfficiency = opcionNumerica(options.mpptEfficiency, 0.97, "mpptEfficiency");
+    this.dirtFactor = opcionNumerica(options.dirtFactor, 0.98, "dirtFactor");
     this.shadowFraction = 1.0;
     this.groundAlbedo = 0.20;
 
@@ -108,8 +124,29 @@ export class SolarVehiclePhysics {
     this.lapTime = 0.0;
     this.missionSuccess = false;
     this.missionFailed = false;
+    this.missionResolved = false; // cerrojo: el resultado de la misión se anuncia UNA sola vez por recorrido
+    this.bmsProteccion = null;
+    this.reiniciarContadoresEnergia();
 
     this.telemetry = this.getInitialTelemetry();
+  }
+
+  /**
+   * Contadores de energía (SUB-15.09, 16.09, 18.06–18.09). Todos en Wh salvo indicación.
+   * - solarWh: energía eléctrica entregada por el MPPT.
+   * - traccionWh: energía eléctrica consumida por el inversor/motor.
+   * - perdidasMotorWh: parte de la anterior que se pierde en cobre, hierro e inversor.
+   * - regeneradaWh: energía eléctrica devuelta a la batería al frenar.
+   * - frenadoDisipadoWh: energía cinética que retiraron los frenos (regenerativo + fricción): DENOMINADOR del % recuperado.
+   * - bateriaNetaWh: energía neta que salió de la batería (positivo = descarga).
+   */
+  reiniciarContadoresEnergia() {
+    this.energia = { solarWh: 0, traccionWh: 0, perdidasMotorWh: 0, regeneradaWh: 0, frenadoDisipadoWh: 0, bateriaNetaWh: 0 };
+  }
+
+  /** % recuperado = energía regenerada ÷ energía cinética disipada por los frenos (SUB-18.06). null si no se ha frenado. */
+  get porcentajeRecuperado() {
+    return this.energia.frenadoDisipadoWh > 1e-6 ? (this.energia.regeneradaWh / this.energia.frenadoDisipadoWh) * 100 : null;
   }
 
   get effectiveMass() {
@@ -119,6 +156,7 @@ export class SolarVehiclePhysics {
   }
 
   setInputs(throttle, brake, steer, reverse = 0.0) {
+    if (![throttle, brake, steer, reverse].every(Number.isFinite)) return; // entradas no finitas se ignoran (SUB-14.02)
     this.throttle = Math.max(0.0, Math.min(1.0, throttle));
     this.brake = Math.max(0.0, Math.min(1.0, brake));
     this.steeringAngle = Math.max(-0.45, Math.min(0.45, steer));
@@ -126,35 +164,44 @@ export class SolarVehiclePhysics {
   }
 
   setBodyworkCdA(cdA) {
+    cdA = finito(cdA, "cdA");
     this.cdA = Math.max(0.08, cdA);
     this.cd = this.cdA / Math.max(0.5, this.frontalArea);
   }
 
+  /**
+   * Umbrales del BMS por celda y fracción de freno regenerativo (SUB-16.07, 18.01).
+   * Rechaza umbrales invertidos o fuera de la ventana segura de la química; regenRatio = 0 es válido (sin regeneración).
+   */
   setBmsConfig(overV, underV, regenRatio) {
-    this.bmsOvervoltageThreshold = overV;
-    this.bmsUndervoltageThreshold = underV;
+    overV = finito(overV, "vMax"); underV = finito(underV, "vMin"); regenRatio = finito(regenRatio, "regenRatio");
+    if (underV >= overV) throw new RangeError(`El umbral inferior (${underV} V) debe ser menor que el superior (${overV} V)`);
+    this.bmsOvervoltageThreshold = Math.min(this.cellVMax, overV);
+    this.bmsUndervoltageThreshold = Math.max(this.cellVMin, underV);
     this.regenBrakeRatio = Math.max(0.0, Math.min(0.90, regenRatio));
   }
 
   setSolarEnvironment(irradiance, sunAngleDeg, cellTemp) {
+    irradiance = finito(irradiance, "irradiancia"); sunAngleDeg = finito(sunAngleDeg, "elevación solar"); cellTemp = finito(cellTemp, "temperatura de celda");
     this.solarIrradiance = Math.max(0.0, irradiance);
     this.sunElevationAngleDeg = Math.max(0.0, Math.min(90.0, sunAngleDeg));
     this.cellTemperature = Math.max(0.0, cellTemp);
   }
 
+  /** headwindSpeed en m/s (positivo = viento de frente), roadSlopeAngle en radianes, shadowFraction 0 (sombra total) … 1 (sin sombra). */
   setEnvironment({ headwindSpeed, roadSlopeAngle, shadowFraction } = {}) {
-    if (headwindSpeed !== undefined) this.headwindSpeed = headwindSpeed;
-    if (roadSlopeAngle !== undefined) this.roadSlopeAngle = roadSlopeAngle;
-    if (shadowFraction !== undefined) this.shadowFraction = Math.max(0.0, Math.min(1.0, shadowFraction));
+    if (headwindSpeed !== undefined) this.headwindSpeed = finito(headwindSpeed, "viento");
+    if (roadSlopeAngle !== undefined) this.roadSlopeAngle = Math.max(-0.35, Math.min(0.35, finito(roadSlopeAngle, "pendiente")));
+    if (shadowFraction !== undefined) this.shadowFraction = Math.max(0.0, Math.min(1.0, finito(shadowFraction, "sombra")));
   }
 
   setVehicleSpecs({ mass, capacityKwh, panelArea, hasSolarPanels } = {}) {
-    if (mass !== undefined) this.mass = Math.max(80.0, mass);
-    if (capacityKwh !== undefined && capacityKwh > 0) {
+    if (mass !== undefined) this.mass = Math.max(80.0, finito(mass, "masa"));
+    if (capacityKwh !== undefined && finito(capacityKwh, "capacidad") > 0) {
       this.batteryCapacityKwh = capacityKwh;
       this.capacityAh = (this.batteryCapacityKwh * 1000.0) / this.nominalVoltage;
     }
-    if (panelArea !== undefined) this.panelArea = Math.max(0.0, panelArea);
+    if (panelArea !== undefined) this.panelArea = Math.max(0.0, finito(panelArea, "área de paneles"));
     if (hasSolarPanels !== undefined) this.hasSolarPanels = !!hasSolarPanels;
   }
 
@@ -163,8 +210,9 @@ export class SolarVehiclePhysics {
     this.mechGripFactor = Math.max(0.25, Math.min(1.0, gripFactor));
   }
 
+  /** Registra la contribución aerodinámica de una pieza. Idempotente: restaurar dos veces no la duplica (SUB-06.03). */
   updateAssembledAeroPart(partId, deltaCd, deltaAf) {
-    this.assembledAeroDeltas.set(partId, { deltaCd, deltaAf });
+    this.assembledAeroDeltas.set(partId, { deltaCd: finito(deltaCd ?? 0, "deltaCd"), deltaAf: finito(deltaAf ?? 0, "deltaAf") });
     this.recalculateAeroParameters();
   }
 
@@ -254,8 +302,20 @@ export class SolarVehiclePhysics {
     return Math.max(0.72, Math.min(0.95, baseEff + sweetSpot - lowSpeedPenalty));
   }
 
+  /**
+   * Avanza un intervalo de tiempo con subpasos fijos (SUB-14.03, 14.04, 14.05): el resultado casi no depende de los FPS
+   * y una pausa larga del navegador no produce un salto (se limita a maxTotal y se integra en pasos de `paso`).
+   */
+  avanzar(dtTotal, { paso = 1 / 120, maxTotal = 0.25 } = {}) {
+    if (!Number.isFinite(dtTotal) || dtTotal <= 0) return this.telemetry;
+    let restante = Math.min(dtTotal, maxTotal);
+    while (restante > 1e-9) { const h = Math.min(paso, restante); this.update(h); restante -= h; }
+    return this.telemetry;
+  }
+
   update(dt) {
-    if (dt <= 0 || dt > 0.1) dt = 0.016;
+    if (!Number.isFinite(dt) || dt <= 0) return this.telemetry;
+    if (dt > 0.1) dt = 0.1; // un único paso nunca supera 100 ms
 
     const absSpeed = Math.abs(this.velocity);
 
@@ -280,7 +340,9 @@ export class SolarVehiclePhysics {
     let motorTorque = 0.0;
     let driveSign = 1.0;
 
-    if (this.throttle > 0.01 && this.velocity >= -0.25) {
+    const rpmSinLimite = wheelRpm * this.gearRatio;
+    const limitadorRegimen = rpmSinLimite >= this.maxMotorRpmUsable; // corte de inyección eléctrico al régimen máximo (SUB-17.05)
+    if (this.throttle > 0.01 && this.velocity >= -0.25 && !limitadorRegimen) {
       motorTorque = this.throttle * availableMotorTorque;
       driveSign = 1.0;
     } else if (this.reverse > 0.01 && this.velocity <= 0.25 && absSpeed < this.maxReverseSpeed) {
@@ -288,7 +350,10 @@ export class SolarVehiclePhysics {
       driveSign = -1.0;
     }
 
-    if (this.soc <= 0.8) motorTorque = 0.0;
+    let proteccion = null;
+    if (this.sinBateria) { motorTorque = 0.0; proteccion = "sin_bateria"; }
+    else if (this.soc <= 0.8) { motorTorque = 0.0; proteccion = "soc_agotado"; }
+    else if (motorTorque > 0 && maxDischargeCurrent <= 1.0) proteccion = "subtension";
 
     const motorMechPower = motorTorque * motorAngularVel;
     const statorCurrent = motorTorque > 0.0 ? Math.min(160.0, motorTorque / this.kt) : 0.0;
@@ -322,14 +387,18 @@ export class SolarVehiclePhysics {
 
     let regenForce = 0.0;
     let regenElecPowerW = 0.0;
-    const isRegenPermitted = this.soc < 98.2 && absSpeed >= this.minRegenVelocity && maxChargeCurrent > 1.0;
+    const isRegenPermitted = !this.frenoEmergencia && this.regenBrakeRatio > 0 && this.soc < 98.2 && absSpeed >= this.minRegenVelocity && maxChargeCurrent > 1.0;
+    if (this.brake > 0.02 && absSpeed >= this.minRegenVelocity && this.regenBrakeRatio > 0 && (this.soc >= 98.2 || maxChargeCurrent <= 1.0)) proteccion = "sobretension";
 
     if (effectiveBrakeCmd > 0.02 && isRegenPermitted) {
-      const requestedRegenTorque = effectiveBrakeCmd * this.regenBrakeRatio * this.maxRegenTorque;
+      // Complemento regenerativo/fricción (SUB-18.04): la fracción `regenBrakeRatio` de la fuerza de frenado pedida la intenta
+      // dar el motor como generador; lo que no puede (límite de par del motor × G, potencia máxima o carga de la batería) lo da la fricción.
+      // maxRegenTorque es par en el EJE DEL MOTOR (antes se aplicaba en la rueda y la regeneración quedaba en ~1 %).
+      const requestedRegenTorque = requestedBrakeForce * this.regenBrakeRatio * this.wheelRadius; // par en rueda
       const batteryMaxChargePower = voc * maxChargeCurrent;
-      const maxAllowedRegenPower = Math.min(this.maxRegenPower, batteryMaxChargePower);
+      const maxAllowedRegenPower = Math.min(this.maxRegenPower, batteryMaxChargePower / Math.max(0.05, this.regenEfficiency));
 
-      const torqueLimitRegen = maxAllowedRegenPower / Math.max(1.0, wheelAngularVel);
+      const torqueLimitRegen = Math.min(this.maxRegenTorque * this.gearRatio, maxAllowedRegenPower / Math.max(1.0, wheelAngularVel));
       const appliedRegenTorque = Math.min(requestedRegenTorque, torqueLimitRegen);
 
       const regenMechPower = appliedRegenTorque * wheelAngularVel;
@@ -369,6 +438,9 @@ export class SolarVehiclePhysics {
       nextVel = 0.0;
     }
     this.velocity = nextVel;
+    // Energía cinética que retiraron los frenos en este paso (denominador del % recuperado).
+    const vMedia = Math.abs(prevVel + nextVel) / 2;
+    const fuerzaFrenos = Math.abs(totalBrakeForce);
 
     const solarPowerW = this.calculateSolarPower();
     const netBatteryPower = motorElecPower - solarPowerW - regenElecPowerW;
@@ -389,6 +461,15 @@ export class SolarVehiclePhysics {
     const etaCoulomb = currentA < 0 ? this.coulombicEfficiency : 1.0;
     const deltaSoc = ((currentA * etaCoulomb * dt) / (3600.0 * this.capacityAh)) * 100.0;
     this.soc = Math.max(0.0, Math.min(100.0, this.soc - deltaSoc));
+    this.bmsProteccion = proteccion;
+
+    const h = dt / 3600;
+    this.energia.solarWh += solarPowerW * h;
+    this.energia.traccionWh += motorElecPower * h;
+    this.energia.perdidasMotorWh += motorLossW * h;
+    this.energia.regeneradaWh += regenElecPowerW * h;
+    this.energia.frenadoDisipadoWh += fuerzaFrenos * vMedia * h;
+    this.energia.bateriaNetaWh += currentA * terminalVoltageEstimada(voc, currentA, r0) * h;
 
     const jouleHeatW = Math.pow(currentA, 2) * r0;
     const convectiveCoolingW = (this.batteryTempC - 25.0) * (1.1 + absSpeed * 0.40);
@@ -423,11 +504,16 @@ export class SolarVehiclePhysics {
     this.distanceTraveled += absSpeed * dt;
     this.lapTime += dt;
 
-    if (this.distanceTraveled >= 450.0 && this.soc > 10.0 && !this.missionSuccess) {
-      this.missionSuccess = true;
-    }
-    if (this.soc <= 0.6 && absSpeed < 0.1 && !this.missionFailed && !this.missionSuccess) {
-      this.missionFailed = true;
+    // Cerrojo missionResolved: la interfaz consume (pone a false) missionSuccess/missionFailed al mostrar el aviso;
+    // sin cerrojo la condición seguía cumpliéndose y el aviso se reconstruía en cada paso, por lo que el botón no recibía el clic.
+    if (!this.missionResolved) {
+      if (this.distanceTraveled >= 450.0 && this.soc > 10.0) {
+        this.missionSuccess = true;
+        this.missionResolved = true;
+      } else if (this.soc <= 0.6 && absSpeed < 0.1) {
+        this.missionFailed = true;
+        this.missionResolved = true;
+      }
     }
 
     this.telemetry = {
@@ -456,7 +542,12 @@ export class SolarVehiclePhysics {
       gForceLat: Math.round((this.accelLateral / this.gravity) * 100.0) / 100.0,
       pitchDeg: Math.round((this.pitchAngle * 180.0 / Math.PI) * 10.0) / 10.0,
       rollDeg: Math.round((this.rollAngle * 180.0 / Math.PI) * 10.0) / 10.0,
-      lateralSlip: Math.round(this.lateralSlip * 100.0) / 100.0
+      lateralSlip: Math.round(this.lateralSlip * 100.0) / 100.0,
+      bmsProteccion: this.bmsProteccion,
+      limitadorRegimen,
+      gradeForceN: Math.round(F_grade * 10.0) / 10.0,
+      energia: { ...this.energia },
+      porcentajeRecuperado: this.porcentajeRecuperado
     };
 
     return this.telemetry;
@@ -489,7 +580,12 @@ export class SolarVehiclePhysics {
       gForceLat: 0,
       pitchDeg: 0,
       rollDeg: 0,
-      lateralSlip: 0
+      lateralSlip: 0,
+      bmsProteccion: null,
+      limitadorRegimen: false,
+      gradeForceN: 0,
+      energia: { ...this.energia },
+      porcentajeRecuperado: null
     };
   }
 
@@ -510,7 +606,19 @@ export class SolarVehiclePhysics {
     this.lapTime = 0.0;
     this.missionSuccess = false;
     this.missionFailed = false;
+    this.missionResolved = false;
     this.regenActive = false;
     this.regenPowerW = 0.0;
   }
 }
+
+function terminalVoltageEstimada(voc, i, r0) { return voc - i * r0; }
+
+/** Unidades de cada magnitud intercambiada (SUB-14.08). */
+export const UNIDADES_TELEMETRIA = Object.freeze({
+  speedKmh: "km/h", signedSpeedKmh: "km/h", motorRpm: "rpm", motorTorqueNm: "N·m", motorPowerW: "W", motorEfficiency: "1",
+  motorTempC: "°C", batterySoc: "%", batteryVoltage: "V", batteryCurrentA: "A", batteryTempC: "°C", solarPowerW: "W",
+  panelTempC: "°C", aeroDragN: "N", rollingResistN: "N", netForceN: "N", distanceM: "m", throttlePct: "%", brakePct: "%",
+  regenPowerW: "W", gForceLong: "g", gForceLat: "g", pitchDeg: "°", rollDeg: "°", lateralSlip: "1", gradeForceN: "N",
+  porcentajeRecuperado: "%", "energia.*": "Wh"
+});

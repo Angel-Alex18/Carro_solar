@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Laboratorio 3D Auto Solar UPV STEAM — Taller, STL 3D y Física Real | Babylon.js</title>
+  <link rel="icon" href="data:," />
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
@@ -28,10 +29,14 @@
       <button id="pill-T" class="steam-pill" tabindex="0">💻 T: Tecnología</button>
       <button id="pill-A" class="steam-pill" tabindex="0">🎨 A: Arte</button>
       <button id="btn-curriculum" class="steam-pill theory" tabindex="0" title="Ver lecciones teóricas, objetivos y rúbrica">📚 Teoría & Quiz</button>
+      <button id="btn-reto" class="steam-pill theory" type="button" title="Enunciado del reto, ruta y modo">🎯 Reto</button>
+      <button id="btn-laboratorio" class="steam-pill theory" type="button" title="Experimentos con predicción [L]">🧪 Laboratorio</button>
+      <button id="btn-bitacora" class="steam-pill theory" type="button" title="Bitácora y lecciones aprendidas">📓 Bitácora</button>
+      <button id="btn-entrega" class="steam-pill theory" type="button" title="Entregar el proyecto">📤 Entrega</button>
     </nav>
 
     <div class="top-right-actions">
-      <div id="autosave-status" class="autosave-pill" title="El avance de ensamblaje se guarda automáticamente en localStorage">
+      <div id="autosave-status" class="autosave-pill" title="Estado del guardado en el servidor">
         <span class="autosave-dot saved"></span>
         <span id="autosave-text">Guardado ✓</span>
       </div>
@@ -39,6 +44,7 @@
       <button id="btn-export-csv" class="btn-storage" title="Exportar tabla técnica en .CSV para Excel" tabindex="0">📊 CSV</button>
       <button id="btn-import-json" class="btn-storage" title="Cargar progreso desde archivo .JSON" tabindex="0">📂 Cargar</button>
       <input type="file" id="input-import-json" accept=".json,application/json" style="display:none;" />
+      <button id="btn-despejar" class="badge-role" type="button" tabindex="0" title="Ocultar todos los paneles y herramientas para ver la escena despejada [V]" aria-pressed="false">🖥️ Despejar [V]</button>
       <button id="btn-toggle-audio" class="badge-role" tabindex="0" title="Activar/Silenciar audio sintético">🔊 Audio</button>
       <button id="btn-toggle-role" class="badge-role" tabindex="0">👨‍🎓 Alumno</button>
       <button id="btn-lang-toggle" class="badge-role" tabindex="0">🌐 ES</button>
@@ -131,6 +137,14 @@
           <span><b id="telem-cda" class="telem-val">0.119</b><span class="telem-unit">m²</span> • <b id="telem-mass">285</b>kg</span>
         </div>
         <div class="telem-row">
+          <span class="telem-label">Protección:</span>
+          <b id="telem-bms" class="telem-val" role="status">BMS: normal</b>
+        </div>
+        <div class="telem-row telem-row-ancha">
+          <span class="telem-label">Energía del recorrido:</span>
+          <small id="telem-energia">—</small>
+        </div>
+        <div class="telem-row">
           <span class="telem-label" id="lbl-distance">Distancia:</span>
           <span><b id="telem-distance" class="telem-val">0</b><span class="telem-unit">m</span></span>
         </div>
@@ -157,10 +171,17 @@
       <button id="btn-porton" class="bar-btn"><kbd>G</kbd> Portón</button>
       <button id="btn-camara" class="bar-btn"><kbd>C</kbd> Cámara (4 vistas)</button>
       <span class="bar-info"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Conducir</span>
-      <span class="bar-info"><kbd>Espacio</kbd> Freno</span>
+      <span class="bar-info" title="S: freno normal (regenera según el BMS y completa con fricción). Espacio: emergencia, fricción máxima sin regenerar."><kbd>S</kbd> Freno · <kbd>Espacio</kbd> Emergencia</span>
       <button id="btn-repair-footer" class="bar-btn"><kbd>T</kbd> Taller</button>
+      <span class="bar-info"><kbd>F</kbd> Centrar cámara</span>
+      <span class="bar-info"><kbd>V</kbd> Despejar pantalla</span>
+      <span class="bar-info"><kbd>Ctrl</kbd>+<kbd>Z</kbd>/<kbd>Y</kbd> Deshacer/Rehacer</span>
+      <label class="bar-info" for="sel-calidad">Calidad <select id="sel-calidad"><option value="1">Alta</option><option value="1.5">Media</option><option value="2">Baja</option></select></label>
+      <label class="bar-info" for="rng-sensibilidad">Giro <input id="rng-sensibilidad" type="range" min="0.5" max="1.5" step="0.1" value="1" aria-label="Sensibilidad de la dirección" /></label>
     </div>
   </footer>
+
+  <button id="btn-mostrar-ui" class="btn-mostrar-ui" type="button" title="Volver a mostrar paneles y herramientas [V]" aria-label="Mostrar la interfaz" hidden>👁️ Mostrar interfaz [V]</button>
 
   <div id="toast-alerta" class="toast hidden"></div>
 

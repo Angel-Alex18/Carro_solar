@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo · Carro Solar STEAM</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./src/ui/paginas.css" />
+</head>
+<body>
+  <main class="pagina">
+    <header class="fila-entre">
+      <h1>Catálogo de proyectos</h1>
+      <div id="usuario" class="nota"></div>
+    </header>
+    <section id="panel" aria-labelledby="t-proyecto">
+      <h2 id="t-proyecto">☀️ Carro Solar (MSETA)</h2>
+      <p>Diseña, ensambla y prueba un vehículo solar: transmisión, celdas fotovoltaicas, montaje de 24 piezas, BMS LiFePO4 y aerodinámica.</p>
+      <p id="estado-proyecto" role="status">Cargando…</p>
+      <div id="acciones" class="fila"></div>
+    </section>
+    <section id="docente" aria-labelledby="t-docente" hidden>
+      <h2 id="t-docente">Alumnos de mis grupos</h2>
+      <table class="tabla"><thead><tr><th>Alumno</th><th>Grupo</th><th>Estado</th><th></th></tr></thead><tbody id="alumnos"></tbody></table>
+    </section>
+    <p><button id="salir" type="button">Salir</button></p>
+  </main>
+  <script type="module" src="./src/ui/catalogo.js"></script>
+</body>
+</html>

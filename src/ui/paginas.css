@@ -1,0 +1,13 @@
+/* Páginas de sesión y catálogo de la DEMOSTRACIÓN (no se usan dentro de STEAM). */
+body { margin: 0; font: 15px/1.5 system-ui, sans-serif; background: #071223; color: #e2e8f0; }
+.pagina { max-width: 860px; margin: 0 auto; padding: 24px 16px; }
+h1 { color: #facc15; font-size: 24px; } h2 { color: #38bdf8; font-size: 18px; }
+.nota { color: #94a3b8; font-size: 13px; }
+.fila { display: flex; gap: 8px; flex-wrap: wrap; } .fila-entre { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+button, a.boton { background: #38bdf8; color: #071223; border: 0; border-radius: 8px; padding: 8px 14px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-block; }
+button.secundario, a.secundario { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; }
+button:focus-visible, a:focus-visible { outline: 3px solid #facc15; outline-offset: 2px; }
+.lista-cuentas { list-style: none; padding: 0; display: grid; gap: 8px; }
+.lista-cuentas button { width: 100%; text-align: left; }
+.tabla { width: 100%; border-collapse: collapse; } .tabla th, .tabla td { border-bottom: 1px solid #1e293b; padding: 6px; text-align: left; }
+section { background: rgba(255,255,255,0.04); border: 1px solid #1e293b; border-radius: 12px; padding: 14px 16px; margin: 14px 0; }
